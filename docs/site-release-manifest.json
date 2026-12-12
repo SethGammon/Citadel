@@ -4,8 +4,8 @@
   "files": [
     {
       "path": "404.html",
-      "bytes": 5888,
-      "digest": "sha256:9774c3408cf99522b1b9fbc335dd1e976f76b3faf89d9e44383852c164f47218"
+      "bytes": 5474,
+      "digest": "sha256:44f4176e3836870b25dc26449c812c4d16b7cdeb6de677920f3fbfcb731a11e2"
     },
     {
       "path": "EVIDENCE_MANIFEST.md",
@@ -54,8 +54,8 @@
     },
     {
       "path": "assets/citadel-overview.png",
-      "bytes": 934402,
-      "digest": "sha256:5e5aaa2072dffa700c7bf622fa8ed63eaf8dc64a287f890d9c41e09658b5dfb6"
+      "bytes": 928579,
+      "digest": "sha256:7ab969681903be7f057f5df4fe0288e584c9a8422604ada7e27a0d1fcdc68756"
     },
     {
       "path": "assets/citadel-social-preview.png",
@@ -68,19 +68,34 @@
       "digest": "sha256:e2446da8ff8adcd1dc984eb2b58f1f617c94bb77287b314cd750c86386254568"
     },
     {
+      "path": "assets/guide.css",
+      "bytes": 6286,
+      "digest": "sha256:6a4fe7a14d636886fe9a6495f6c26170671a0db2759beb03ef3af78c2b2050f6"
+    },
+    {
       "path": "assets/keep.svg",
       "bytes": 387,
       "digest": "sha256:34868cdeacec793c053c0720ff7a84ad0eb769b157ef5216a573066bdbfe8f91"
     },
     {
       "path": "assets/library.css",
-      "bytes": 14769,
-      "digest": "sha256:feebcbcacf5eada68155431503421ee8e4f3c09168fc8d6c7816cda263d913c5"
+      "bytes": 23792,
+      "digest": "sha256:321b46588689514c55a1ae14a0993d87243c72aab01a0ce969331a823859e034"
     },
     {
       "path": "assets/observatory.webp",
       "bytes": 416090,
       "digest": "sha256:c05e954a2d76815e681dea5c4f9e0e8a309368a1723f93357b7a963a8dc14555"
+    },
+    {
+      "path": "assets/recovery-trace.js",
+      "bytes": 47411,
+      "digest": "sha256:103dce868bacbdc343996359932d929202c3c79de7b92c68a91edad1afc66a1d"
+    },
+    {
+      "path": "assets/recovery.js",
+      "bytes": 9634,
+      "digest": "sha256:37753e52c187ce302cb0f23c6cbcc6b740054ebdc66905e663b1faa96a26288e"
     },
     {
       "path": "assets/sunrise.webp",
@@ -128,14 +143,24 @@
       "digest": "sha256:d957a1b3fb4983951e666cc6c65c02165795c0cb6ea13ea52d6c55aed87f9b0a"
     },
     {
+      "path": "assets/walkthrough.css",
+      "bytes": 8643,
+      "digest": "sha256:92b4a319eb5f32c9822e9349b65140583ebeb43585b512a83b0293bd1bfcb935"
+    },
+    {
+      "path": "assets/workbench.js",
+      "bytes": 16130,
+      "digest": "sha256:26e150ecea6d393d56f0d39356f045be36d5e046212cacc218af63a41da34c9c"
+    },
+    {
       "path": "evidence-manifest.json",
       "bytes": 17203,
       "digest": "sha256:3e3fc8468b46b63be19aaaaffabe1ac111faacf777488b0b51a357d0a1e51367"
     },
     {
       "path": "evidence.html",
-      "bytes": 24059,
-      "digest": "sha256:72ea71560d8d451ed8eadb409aabdbda31119cba1381be07c1c14dc6d9618bfb"
+      "bytes": 31606,
+      "digest": "sha256:6c2b1833ccb8aac9200cd2fde2c1db6fec5ca0826c8227039778dbe8ad4b2fa7"
     },
     {
       "path": "grants/APPLICANT_AND_ADOPTION.md",
@@ -218,24 +243,29 @@
       "digest": "sha256:c0efa3a4ea5bb25b732ad533094bef67dd1e4217b38c88690e8473fc2ffbe53c"
     },
     {
+      "path": "guide.html",
+      "bytes": 18477,
+      "digest": "sha256:932a36190e4d57a05f958c1c7a5c54f3912f6f39d6df163f396b96f740a7d6b3"
+    },
+    {
       "path": "index.html",
-      "bytes": 89938,
-      "digest": "sha256:20d765cecd9560d4a6597fa08473d108a418c3b680db10fa55f953e73771efcb"
+      "bytes": 70854,
+      "digest": "sha256:05ae84a12e690a0ac15ed5692193648f9a75a04eba877c041da510bb3456238f"
     },
     {
       "path": "operation-control.html",
-      "bytes": 18114,
-      "digest": "sha256:7351a84c3be653849436a09bd364f0e66f4b07023932593496aa3ebed5828b44"
+      "bytes": 18506,
+      "digest": "sha256:aa8f8070c6082026ca29802e3d4c6d7f28fbed12f4db3e155d10659cc8217172"
     },
     {
       "path": "optimizer.html",
-      "bytes": 25296,
-      "digest": "sha256:a471259a6f20f4b0702e5a8583c4ed4fd7ce55b9ae632e656910dc7e4c8436c5"
+      "bytes": 26046,
+      "digest": "sha256:4b44946331d9223f67875d352fbc6f867fa1e885f506dd7efa3e7a79718d1ae2"
     },
     {
       "path": "research.html",
-      "bytes": 20419,
-      "digest": "sha256:ad1100dad6d5d81db6161833f3290938dd4e35ffd7c9a4e0e8a8006473c40e8e"
+      "bytes": 20369,
+      "digest": "sha256:ddacb175120ae6ec885e2064cadd260304c1fc8e9d426063deaec00f7ff08c8e"
     },
     {
       "path": "robots.txt",
@@ -244,13 +274,13 @@
     },
     {
       "path": "site-system.css",
-      "bytes": 24188,
-      "digest": "sha256:66582a734daf4f668212564070c395998ecef86766d3924248ed49d16934f083"
+      "bytes": 33518,
+      "digest": "sha256:408919212baf25fe80e0424ecc5fff231ab120f4fbfc33835f225bcba5ba0f79"
     },
     {
       "path": "site-system.js",
-      "bytes": 2128,
-      "digest": "sha256:2498c648d2c2adb92443f04c4bdc16f77f07217b7b43d42c67373363a7ab23b4"
+      "bytes": 1436,
+      "digest": "sha256:05679de90f47323c22842db8be01423376141383c4630b1140f76dd7b3491127"
     },
     {
       "path": "site.webmanifest",
@@ -259,14 +289,14 @@
     },
     {
       "path": "sitemap.xml",
-      "bytes": 704,
-      "digest": "sha256:906188a24cca31f5f9c27fcc8083e8f595a9469514f304ffc6405a0a1e376e5a"
+      "bytes": 800,
+      "digest": "sha256:de8e921d666c538b3b172a25001d3599064260f41439274d77365adaf7875b69"
     },
     {
       "path": "walkthrough.html",
-      "bytes": 11478,
-      "digest": "sha256:8eb2a68db31e327f4bef867e6bece861ea4a932bf27a896df6bd21fad22c41ba"
+      "bytes": 16632,
+      "digest": "sha256:cb69ad27feed59280134a7190bafac9431a3f8b7cd88406098a86b53a8fd72d6"
     }
   ],
-  "source_digest": "sha256:f8fefef7c0dbc374468ad3f95e9989819de70a630546bcb284d4436a210cbda8"
+  "source_digest": "sha256:5cb0ff246d149b70b9dcb293dd87408deb1dddb72608f31271105839f1ad85c5"
 }

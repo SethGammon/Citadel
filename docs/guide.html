@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf8f2" />
+  <meta name="description" content="Use Citadel with Claude Code or OpenAI Codex. Follow a failing test through review, carry work into another session and inspect or remove the plugin." />
+  <link rel="canonical" href="https://sethgammon.github.io/Citadel/guide.html" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Citadel" />
+  <meta property="og:title" content="Citadel Guide | Your first Citadel session" />
+  <meta property="og:description" content="Take one failing test from reproduction to handoff. Inspect permissions, resume work and learn when to stop." />
+  <meta property="og:url" content="https://sethgammon.github.io/Citadel/guide.html" />
+  <meta property="og:image" content="https://sethgammon.github.io/Citadel/assets/citadel-overview.png" />
+  <meta property="og:image:alt" content="Citadel. End the session. Keep the work. A blue citadel rises above clouds at sunrise." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://sethgammon.github.io/Citadel/assets/citadel-overview.png" />
+  <title>Citadel Guide | Your first Citadel session</title>
+  <link rel="icon" type="image/svg+xml" href="assets/keep.svg" />
+  <link rel="stylesheet" href="site-system.css?v=20261211-2" />
+  <link rel="stylesheet" href="assets/guide.css" />
+</head>
+<body class="site-page">
+  <a class="site-skip-link" href="#main-content">Skip to content</a>
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="site-nav-inner">
+      <a class="site-brand" href="index.html"><img src="assets/keep.svg" width="40" height="42" alt="">Citadel</a>
+      <div class="site-nav-links">
+        <a href="index.html#product-story">Demo</a>
+        <a href="index.html#do-demo">Playground</a>
+        <a href="index.html#proof">Results</a>
+        <a href="walkthrough.html">Walkthrough</a>
+        <a href="guide.html" aria-current="page">Docs</a>
+      </div>
+      <div class="site-nav-actions">
+        <a class="repo-link" href="https://github.com/SethGammon/Citadel"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.2-3.1 0 0 1-.3 3.2 1.2a11.7 11.7 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.7.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg> GitHub <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+        <a class="nav-install" href="index.html#install-section">Install</a>
+        <button type="button" data-site-nav-toggle aria-expanded="false" aria-controls="site-nav-mobile">Menu</button>
+      </div>
+    </div>
+    <div id="site-nav-mobile" data-site-nav-mobile hidden>
+        <a href="index.html#product-story">Demo</a>
+        <a href="index.html#do-demo">Playground</a>
+        <a href="index.html#proof">Results</a>
+        <a href="walkthrough.html">Walkthrough</a>
+        <a href="guide.html" aria-current="page">Docs</a>
+        <a href="https://github.com/SethGammon/Citadel"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.2-3.1 0 0 1-.3 3.2 1.2a11.7 11.7 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.7.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg> GitHub <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+    </div>
+  </nav>
+  <main class="field-guide" id="main-content" tabindex="-1">
+    <header class="guide-cover">
+      <div>
+        <p class="guide-label">Field guide</p>
+        <h1>Your first <em>Citadel session.</em></h1>
+        <p>Fix a test, inspect the change and leave a handoff another agent can use. Choose Claude Code or OpenAI Codex. Either one works on its own.</p>
+        <a class="guide-start" href="index.html#install-section">Install Citadel <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></a>
+      </div>
+      <svg class="guide-art" viewBox="0 0 506 258" role="img" aria-labelledby="guide-art-title">
+        <title id="guide-art-title">A failing test becomes a passing check. A handoff carries the result to a second terminal.</title>
+        <defs>
+          <pattern id="guide-dots" width="14" height="14" patternUnits="userSpaceOnUse">
+            <circle cx="3" cy="3" r="1" fill="#b5bbad"/>
+          </pattern>
+          <pattern id="guide-hatch" width="5" height="5" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+            <path d="M0 0V5" stroke="#698a89" stroke-width="2"/>
+          </pattern>
+        </defs>
+        <rect width="488" height="224" x="9" y="17" rx="20" fill="url(#guide-dots)"/>
+        <g stroke-linecap="round" stroke-linejoin="round" stroke="#102d40" stroke-width="2.2">
+          <path d="M73 143v46q0 13 13 13h130M302 55h101q13 0 13 13v33" fill="none" stroke="#006763" stroke-dasharray="6 7"/>
+          <path d="m200 194 10 8-10 8m208-127 8 10 8-10" fill="none" stroke="#006763" stroke-width="3"/>
+          <rect x="21" y="43" width="200" height="117" rx="11" fill="url(#guide-hatch)" stroke="none"/>
+          <rect x="12" y="34" width="200" height="117" rx="11" fill="#102d40"/>
+          <path d="M12 62V45q0-11 11-11h178q11 0 11 11v17Z" fill="#fdf9ee"/>
+          <circle cx="28" cy="48" r="3" fill="#e35d27" stroke="none"/><circle cx="39" cy="48" r="3" fill="#006763" stroke="none"/>
+          <path d="M30 81l7 6-7 6m16-6h33m9 0h28m10 0h30M49 124h57" fill="none" stroke="#f7f3e7" stroke-width="3"/>
+          <path d="m29 119 10 10m0-10-10 10M118 124h11" stroke="#ff9265" stroke-width="3"/>
+          <rect x="300" y="115" width="196" height="116" rx="11" fill="url(#guide-hatch)" stroke="none"/>
+          <rect x="291" y="106" width="196" height="116" rx="11" fill="#102d40"/>
+          <path d="M291 134v-17q0-11 11-11h174q11 0 11 11v17Z" fill="#fdf9ee"/>
+          <circle cx="359" cy="120" r="3" fill="#e35d27" stroke="none"/><circle cx="370" cy="120" r="3" fill="#006763" stroke="none"/>
+          <path d="M362 157h28m11 0h39m-78 17h72m9 0h23" fill="none" stroke="#f7f3e7" stroke-width="3"/>
+          <path d="m361 195 5 5 9-11m12 6h62" fill="none" stroke="#95ebd5" stroke-width="3"/>
+          <g transform="rotate(-8 250 125)">
+            <rect x="188" y="38" width="150" height="186" rx="6" fill="#e3e5da"/>
+            <rect x="181" y="31" width="150" height="186" rx="6" fill="#fdf9ee"/>
+            <rect x="174" y="24" width="150" height="186" rx="6" fill="#fdf9ee"/>
+            <path d="M276 24v51l13-10 13 10V24Z" fill="#e35d27"/>
+            <path d="M197 52h48m-48 11h30" stroke-width="4"/>
+            <path d="M197 90h102m-102 13h78m-78 13h97m-97 13h62" stroke="#698a89"/>
+            <circle cx="215" cy="169" r="18" fill="#d6eee3" stroke="#006763"/>
+            <path d="m206 169 6 6 12-14" fill="none" stroke="#006763" stroke-width="3.5"/>
+            <path d="M249 166h54m-54 10h29"/>
+          </g>
+        </g>
+      </svg>
+    </header>
+
+    <div class="guide-layout">
+      <nav class="guide-index" aria-label="Guide chapters">
+        <a href="#first-task">First task</a>
+        <a href="#resume">Handoff or campaign?</a>
+        <a href="#commands">Command reference</a>
+        <a href="#permissions">Hooks and permissions</a>
+        <a href="#remove">Removal and rollback</a>
+        <a href="#reference">Further reading</a>
+      </nav>
+      <div class="guide-chapters">
+        <section id="first-task">
+          <h2>Fix one failing test.</h2>
+          <p>Open a repository where you can reproduce a failure. Send the request in your agent’s chat. If your project is green, try the <a href="#commands">read-only review</a> instead.</p>
+          <figure class="guide-request">
+            <figcaption>Claude Code</figcaption>
+            <pre><code>/do Fix one failing test.
+Reproduce it first or stop.
+Keep all existing assertions.
+Run the related tests.
+Show the before and after.
+Leave changes local for review.</code></pre>
+            <p>In Codex, replace the opening <code>/do</code> with <code>$citadel.do</code>.</p>
+          </figure>
+          <h3>What to look for</h3>
+          <p>Read the diff. Check that the original assertions remain in place and compare the failing output with the rerun. If the agent cannot reproduce the failure, it should stop and tell you what it tried.</p>
+          <aside class="guide-example">
+            <h3>Example · An empty cart</h3>
+            <ol>
+              <li><strong>Before</strong><span>An empty cart returns an undefined total. One of eight tests fails.</span></li>
+              <li><strong>After</strong><span>The total defaults to zero. All eight cart tests pass.</span></li>
+              <li><strong>Still open</strong><span>Nobody has checked the checkout page in a browser yet.</span></li>
+            </ol>
+          </aside>
+        </section>
+        <section id="resume">
+          <h2>Carry work into the next session.</h2>
+          <h3>For a single task, copy the handoff.</h3>
+          <p>Run <code>/session-handoff</code> in Claude Code or <code>$citadel.session-handoff</code> in Codex. Read the summary, then paste it into a fresh session. Include the outstanding browser check, even when all the tests pass.</p>
+          <h3>For a registered campaign, read the saved plan.</h3>
+          <p>Citadel keeps campaign files in <code>.planning/campaigns/</code>. Open the same repository, inspect the next action with the operator command below and check any blockers before continuing.</p>
+          <a class="guide-link" href="https://github.com/SethGammon/Citadel/blob/main/docs/CAMPAIGNS.md">How campaigns work <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></a>
+        </section>
+        <section id="commands">
+          <h2>Command reference.</h2>
+          <p>Use the command for your agent. A preview checks built-in matches. Your agent considers the project and its current state before choosing what to run.</p>
+          <dl class="guide-commands">
+            <dt>Review a file</dt>
+            <dd><span>Claude Code</span><code>/do review README.md</code></dd>
+            <dd><span>OpenAI Codex</span><code>$citadel.do review README.md</code></dd>
+            <dt>Preview a possible route</dt>
+            <dd><span>Claude Code</span><code>/do preview build a caching layer</code></dd>
+            <dd><span>OpenAI Codex</span><code>$citadel.do preview build a caching layer</code></dd>
+            <dt>Inspect the next action without running it</dt>
+            <dd><span>Claude Code</span><code>/do operator</code></dd>
+            <dd><span>OpenAI Codex</span><code>$citadel.do operator</code></dd>
+            <dt>Resume a registered campaign or fleet</dt>
+            <dd><span>Claude Code</span><code>/do continue</code></dd>
+            <dd><span>OpenAI Codex</span><code>$citadel.do continue</code></dd>
+          </dl>
+          <p><strong>Check before proceeding.</strong> The <code>next</code> command can run local repairs. Use <code>operator</code> to inspect only.</p>
+        </section>
+        <section id="permissions">
+          <h2>Review hooks and permissions.</h2>
+          <p>Citadel uses your agent’s permissions. Keep sandbox settings, branch protections and human review in place. Project state and telemetry stay local by default. Review the <a href="https://github.com/SethGammon/Citadel/blob/main/PRIVACY.md">privacy policy</a> before using a sensitive repository.</p>
+          <h3>Claude Code</h3>
+          <p>Local registration applies to you in this repository. For project hooks, run <code>/do setup</code>. Check the changes to <code>.claude/settings.json</code>, which can include absolute paths. Start a fresh session and inspect <code>/hooks</code>.</p>
+          <h3>OpenAI Codex</h3>
+          <p>Start a new task and inspect the bundled hooks with <code>/hooks</code>. To check the installed version and source, run <code>codex plugin list --json</code> and <code>codex plugin marketplace list --json</code> in a terminal.</p>
+          <p>A successful review confirms the skill loaded. Check the hook list separately. Inspect local project changes before committing them.</p>
+        </section>
+        <section id="remove">
+          <h2>Remove Citadel or roll back.</h2>
+          <p>Preserve the plans, handoffs and evidence you need. If you ran setup, ask Citadel’s <code>unharness</code> skill for a preview before removing the plugin. Review the plan and any remaining project hooks.</p>
+          <p>For an installation managed with <code>adopt.js</code>, use the <a href="https://github.com/SethGammon/Citadel/blob/main/INSTALL.md#manage-a-governed-adoption">rollback or leave plan</a>. For a marketplace plugin, use the matching terminal command below.</p>
+          <h3>Claude Code · local scope</h3>
+          <p>Run this from the same repository to keep the plugin’s data directory.</p>
+          <pre><code>claude plugin uninstall citadel@citadel-local --scope local --keep-data
+claude plugin list</code></pre>
+          <h3>OpenAI Codex</h3>
+          <p>Check whether other projects use the plugin before removing it from local configuration and cache.</p>
+          <pre><code>codex plugin remove citadel@citadel-local
+codex plugin list</code></pre>
+          <p>Open a fresh session and check <code>/hooks</code>. Removing the plugin leaves marketplace registration and separate project changes in place.</p>
+        </section>
+        <section id="reference">
+          <h2>Further reading.</h2>
+          <p>Open the full guides on GitHub.</p>
+          <div class="guide-resources">
+            <a class="guide-link" href="https://github.com/SethGammon/Citadel/blob/main/docs/CLAUDE_INSTALLATION_GUIDE.md">Claude Code installation <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></a>
+            <a class="guide-link" href="https://github.com/SethGammon/Citadel/blob/main/docs/CODEX_INSTALLATION_GUIDE.md">Codex installation <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></a>
+            <a class="guide-link" href="https://github.com/SethGammon/Citadel/blob/main/INSTALL.md#update-rollback-restore-and-leave">Update and removal <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></a>
+            <a class="guide-link" href="https://github.com/SethGammon/Citadel/blob/main/docs/CLI.md">CLI reference <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></a>
+            <a class="guide-link" href="https://github.com/SethGammon/Citadel/blob/main/SECURITY.md">Security policy <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></a>
+            <a class="guide-link" href="https://github.com/SethGammon/Citadel/blob/main/docs/ARCHITECTURE.md">Architecture <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-end">
+    <div class="end-inner">
+      <div><a class="site-brand" href="index.html"><img src="assets/keep.svg" width="40" height="42" alt="">Citadel</a><p>Open source under the <a href="https://github.com/SethGammon/Citadel/blob/main/LICENSE">MIT license</a>.<br>Built by <a href="https://github.com/SethGammon">Seth Gammon</a>.</p></div>
+      <div><strong>Get started</strong>
+        <a href="guide.html">Documentation</a>
+        <a href="index.html#install-section">Installation</a>
+        <a href="walkthrough.html">Guided tour</a>
+        <a href="index.html#fleet">Fleet example</a>
+        <a href="index.html#inspect-pr">PR inspector</a>
+      </div>
+      <div><strong>Research</strong>
+        <a href="evidence.html">Evidence index</a>
+        <a href="operation-control.html">Operation Proof</a>
+        <a href="optimizer.html">Optimizer Proof</a>
+        <a href="research.html">Research archive</a>
+      </div>
+      <div><strong>Project</strong>
+        <a href="https://github.com/SethGammon/Citadel">GitHub <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+        <a href="https://github.com/SethGammon/Citadel/blob/main/docs/ARCHITECTURE.md">Architecture</a>
+        <a href="https://github.com/SethGammon/Citadel/releases">Releases</a>
+        <a href="https://github.com/SethGammon/Citadel/issues">Report an issue</a>
+      </div>
+    </div>
+  </footer>
+  <script src="site-system.js?v=20261211-2"></script>
+</body>
+</html>

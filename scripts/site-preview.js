@@ -25,20 +25,61 @@ function value(flag, fallback) {
 const root = fs.realpathSync(path.resolve(value('--root', 'docs')));
 const port = Number(value('--port', '4191'));
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new TypeError('Invalid preview port');
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png' };
+const types = {
+  '.css': 'text/css; charset=utf-8',
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
+  '.mp4': 'video/mp4',
+  '.pdf': 'application/pdf',
+  '.png': 'image/png',
+  '.svg': 'image/svg+xml',
+  '.txt': 'text/plain; charset=utf-8',
+  '.vtt': 'text/vtt; charset=utf-8',
+  '.webm': 'video/webm',
+  '.webmanifest': 'application/manifest+json',
+  '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
+  '.xml': 'application/xml; charset=utf-8',
+};
+
+function insideRoot(filename) {
+  const relative = path.relative(root, filename);
+  return relative !== '..' && !relative.startsWith('..' + path.sep) && !path.isAbsolute(relative);
+}
+
+function fileInRoot(relative) {
+  const filename = path.resolve(root, relative);
+  if (!insideRoot(filename)) return null;
+  const stat = fs.lstatSync(filename, { throwIfNoEntry: false });
+  if (!stat?.isFile()) return null;
+  const real = fs.realpathSync(filename);
+  return insideRoot(real) ? real : null;
+}
 
 const server = http.createServer((request, response) => {
-  const url = new URL(request.url, 'http://127.0.0.1');
-  const relative = decodeURIComponent(url.pathname === '/' ? 'index.html' : url.pathname.slice(1));
-  const target = path.resolve(root, relative);
-  const inside = target === root || (!path.relative(root, target).startsWith('..') && !path.isAbsolute(path.relative(root, target)));
-  if (!inside || !fs.existsSync(target)) { response.writeHead(404).end('not found'); return; }
-  const stat = fs.lstatSync(target);
-  if (!stat.isFile() || stat.isSymbolicLink()) { response.writeHead(404).end('not found'); return; }
-  response.writeHead(200, { 'content-type': types[path.extname(target)] || 'application/octet-stream',
-    'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });
-  fs.createReadStream(target).pipe(response);
+  let target;
+  try {
+    const url = new URL(request.url, 'http://127.0.0.1');
+    if (url.pathname === '/Citadel') {
+      response.writeHead(302, { location: '/Citadel/' + url.search }).end();
+      return;
+    }
+    const relative = decodeURIComponent(url.pathname).replace(/^\/(?:Citadel\/)?/, '');
+    target = fileInRoot(relative || 'index.html');
+  } catch {
+    response.writeHead(400).end('bad request');
+    return;
+  }
+  const file = target || fileInRoot('404.html');
+  if (!file) { response.writeHead(404).end('not found'); return; }
+  response.writeHead(target ? 200 : 404, {
+    'content-type': types[path.extname(file).toLowerCase()] || 'application/octet-stream',
+    'cache-control': 'no-store',
+    'x-content-type-options': 'nosniff',
+  });
+  fs.createReadStream(file).on('error', () => response.destroy()).pipe(response);
 });
 
 server.listen(port, '127.0.0.1', () => {

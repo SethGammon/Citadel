@@ -9,12 +9,13 @@ const { chromium } = require('playwright');
 const BASE_URL = String(process.env.CITADEL_SITE_URL || 'https://sethgammon.github.io/Citadel').replace(/\/$/, '');
 const LOCAL_RELEASE = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'docs', 'site-release-manifest.json'), 'utf8'));
 const EXPECTED = Object.freeze([
-  { path: '/', title: 'Citadel |', phrase: 'Coding agents.' },
+  { path: '/', title: 'Citadel |', phrase: 'End the session.' },
+  { path: '/guide.html', title: 'Citadel Guide |', phrase: 'Your first' },
   { path: '/evidence.html', title: 'Citadel Evidence |', phrase: 'Inspect the claim' },
   { path: '/operation-control.html', title: 'Citadel Operation Control |', phrase: 'Control the operation' },
   { path: '/optimizer.html', title: 'Citadel Optimizer |', phrase: 'Route by evidence' },
   { path: '/research.html', title: 'Citadel Research Program |', phrase: 'Make agent optimization' },
-  { path: '/walkthrough.html', title: 'Citadel | Two-minute', phrase: 'Start with the product' },
+  { path: '/walkthrough.html', title: 'Citadel | Recovery', phrase: 'Did it run' },
 ]);
 
 async function waitForDeployment(page) {
@@ -38,6 +39,7 @@ async function inspectPage(browser, spec, viewport) {
   page.on('pageerror', (error) => consoleErrors.push(error.message));
   const response = await page.goto(`${BASE_URL}${spec.path}`, { waitUntil: 'load' });
   assert(response && response.ok(), `${spec.path} returned ${response ? response.status() : 'no response'}`);
+  await page.evaluate(() => document.fonts.ready);
   const facts = await page.evaluate(() => ({
     title: document.title,
     h1: document.querySelector('h1')?.innerText || '',
@@ -74,6 +76,34 @@ async function inspectPage(browser, spec, viewport) {
   return { path: spec.path, viewport, facts, console_errors: consoleErrors };
 }
 
+// A nested 404 has an expected HTTP console error. Check the rendered recovery
+// path independently so ordinary pages still reject every console error.
+async function inspectNotFound(browser, viewport) {
+  const context = await browser.newContext({ viewport });
+  try {
+    const page = await context.newPage();
+    const nested = '/guides/missing-page';
+    const response = await page.goto(BASE_URL + nested, { waitUntil: 'load' });
+    assert.strictEqual(response?.status(), 404, 'Missing nested route did not return 404');
+    const facts = await page.evaluate(() => ({
+      title: document.title,
+      base: document.baseURI,
+      home: document.querySelector('main a[href="index.html"]')?.href,
+      stylesheet: [...document.styleSheets].some(sheet => sheet.href?.includes('/site-system.css')),
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+    }));
+    assert.strictEqual(facts.title, 'Page not found | Citadel');
+    assert.strictEqual(facts.base, BASE_URL + '/');
+    assert.strictEqual(facts.home, BASE_URL + '/index.html');
+    assert(facts.stylesheet, 'Nested 404 failed to load site styles');
+    assert(facts.scrollWidth <= facts.clientWidth + 1, 'Nested 404 has horizontal overflow');
+    return { path: nested, viewport, facts, status: 404 };
+  } finally {
+    await context.close();
+  }
+}
+
 async function main() {
   const browser = await chromium.launch({ headless: true });
   const warmup = await browser.newPage();
@@ -83,6 +113,7 @@ async function main() {
   try {
     for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
       for (const spec of EXPECTED) results.push(await inspectPage(browser, spec, viewport));
+      results.push(await inspectNotFound(browser, viewport));
     }
   } finally { await browser.close(); }
   process.stdout.write(`${JSON.stringify({ schema: 1, status: 'passed', base_url: BASE_URL, checks: results.length, results }, null, 2)}\n`);
@@ -90,4 +121,4 @@ async function main() {
 
 if (require.main === module) main().catch((error) => { process.stderr.write(`hosted site smoke failed: ${error.stack || error.message}\n`); process.exitCode = 1; });
 
-module.exports = Object.freeze({ BASE_URL, EXPECTED, inspectPage, waitForDeployment });
+module.exports = Object.freeze({ BASE_URL, EXPECTED, inspectPage, inspectNotFound, waitForDeployment });

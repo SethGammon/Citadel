@@ -11,6 +11,7 @@ const ROOT = path.resolve(__dirname, '..');
 const DEFAULT_OUTPUT = path.join(ROOT, 'output', 'playwright', 'site-visual-audit');
 const PAGES = Object.freeze([
   { id: 'home', path: '/' },
+  { id: 'guide', path: '/guide.html' },
   { id: 'evidence', path: '/evidence.html' },
   { id: 'operation-control', path: '/operation-control.html' },
   { id: 'optimizer', path: '/optimizer.html' },
@@ -165,7 +166,7 @@ async function capturePage(browser, baseUrl, outputRoot, pageSpec, viewport, reu
     const slices = [];
     for (let index = 0; index < positions.length; index += 1) {
       const y = positions[index];
-      await page.evaluate((offset) => window.scrollTo(0, offset), y);
+      await page.evaluate((offset) => window.scrollTo({ top: offset, behavior: 'instant' }), y);
       const filename = `slice-${String(index + 1).padStart(3, '0')}.png`;
       const target = path.join(pageRoot, filename);
       if (reuse && fs.existsSync(target)) await page.waitForTimeout(0);

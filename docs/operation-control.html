@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Citadel controls complete coding-agent operations, preserves failures, and independently verifies what actually ran. Inspect the prospective runtime cell and signed evidence history." />
+  <meta name="description" content="Follow three attempts to add a regression test on a public repository. Inspect the published patch, independent verification and the two failures." />
   <meta name="theme-color" content="#faf8f2" />
   <link rel="canonical" href="https://sethgammon.github.io/Citadel/operation-control.html" />
   <link rel="manifest" href="site.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Citadel" />
-  <meta property="og:title" content="Citadel Operation Control | Real-runtime proof" />
-  <meta property="og:description" content="Inspect how Citadel binds requested execution to observed runtime facts, model-external verification, and signed receipts." />
+  <meta property="og:title" content="Citadel Operation Control | What a passing check can prove" />
+  <meta property="og:description" content="Follow three attempts to add a regression test on a public repository. Inspect the published patch, independent verification and the two failures." />
   <meta property="og:url" content="https://sethgammon.github.io/Citadel/operation-control.html" />
   <meta property="og:image" content="https://sethgammon.github.io/Citadel/assets/citadel-overview.png" />
-  <meta property="og:image:alt" content="Citadel. Coding agents. One shared plan. A blue citadel rises above clouds at sunrise." />
+  <meta property="og:image:alt" content="Citadel. End the session. Keep the work. A blue citadel rises above clouds at sunrise." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://sethgammon.github.io/Citadel/assets/citadel-overview.png" />
-  <meta name="twitter:image:alt" content="Citadel. Coding agents. One shared plan. A blue citadel rises above clouds at sunrise." />
+  <meta name="twitter:image:alt" content="Citadel. End the session. Keep the work. A blue citadel rises above clouds at sunrise." />
 
-  <title>Citadel Operation Control | Real-runtime proof</title>
+  <title>Citadel Operation Control | What a passing check can prove</title>
   <link rel="icon" type="image/svg+xml" href="assets/keep.svg" />
-  <link rel="stylesheet" href="site-system.css?v=20261211-1" />
-  <link rel="stylesheet" href="assets/library.css" />
+  <link rel="stylesheet" href="site-system.css?v=20261211-2" />
+  <link rel="stylesheet" href="assets/library.css?v=20261211-2" />
 </head>
 <body class="site-page site-proof site-operation">
   <a class="site-skip-link" href="#main-content">Skip to content</a>
@@ -29,11 +29,11 @@
     <div class="site-nav-inner">
       <a class="site-brand" href="index.html"><img src="assets/keep.svg" width="40" height="42" alt="">Citadel</a>
       <div class="site-nav-links">
-        <a href="index.html#product-story">How it works</a>
+        <a href="index.html#product-story">Demo</a>
         <a href="index.html#do-demo">Playground</a>
-        <a href="evidence.html">Evidence</a>
-        <a href="research.html">Research</a>
-        <a href="https://github.com/SethGammon/Citadel#readme">Docs<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+        <a href="index.html#proof">Results</a>
+        <a href="walkthrough.html">Walkthrough</a>
+        <a href="guide.html">Docs</a>
       </div>
       <div class="site-nav-actions">
         <a class="repo-link" href="https://github.com/SethGammon/Citadel"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.2-3.1 0 0 1-.3 3.2 1.2a11.7 11.7 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.7.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg> GitHub <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
@@ -42,28 +42,37 @@
       </div>
     </div>
     <div id="site-nav-mobile" data-site-nav-mobile hidden>
-        <a href="index.html#product-story">How it works</a>
+        <a href="index.html#product-story">Demo</a>
         <a href="index.html#do-demo">Playground</a>
-        <a href="evidence.html">Evidence</a>
-        <a href="research.html">Research</a>
-        <a href="https://github.com/SethGammon/Citadel#readme">Docs<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+        <a href="index.html#proof">Results</a>
         <a href="walkthrough.html">Walkthrough</a>
+        <a href="guide.html">Docs</a>
         <a href="https://github.com/SethGammon/Citadel"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.2-3.1 0 0 1-.3 3.2 1.2a11.7 11.7 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.7.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg> GitHub <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
     </div>
-    <div class="site-scroll-progress" aria-hidden="true"><span></span></div>
   </nav>
   <main class="library" id="main-content" tabindex="-1">
-    <header class="folio">
+    <header class="folio study">
       <div>
-        <div class="folio-kicker">Operation control</div>
+        <div class="folio-kicker"><a href="research.html">Research archive</a> / Verification</div>
         <h1>Control the operation.</h1>
-        <p>An agent says a task is done. How can you tell? Citadel records the model, tools and files that changed. A separate check decides whether the work meets the original request.</p>
+        <p>A receipt can confirm the cost of a run and still leave the model’s name unknown. Can a coding agent catch that edge case?</p>
+        <p>Citadel asked for a regression test. Only one of three attempts reached the independent check.</p>
+        <a href="#prospective" class="study-action">Trace the three attempts ↓</a>
       </div>
-      <img src="assets/sunrise.webp" width="360" height="270" alt="" />
+      <figure class="study-patch">
+        <figcaption><span>Attempt 03 / 03</span><span>✓ Verified</span></figcaption>
+        <div class="patch-file">scripts/test-executor-profiles.js <strong>+46</strong></div>
+        <div class="patch-lines">
+          <code>assert.equal(blindState.model_status, <b>'unknown'</b>);</code>
+          <code>assert.equal(blindState.observed_model, <b>null</b>);</code>
+          <code>assert.equal(blindState.cost_status, <b>'known'</b>);</code>
+        </div>
+        <div class="patch-bottom"><span>Selected assertions</span><a href="https://github.com/SethGammon/Citadel/blob/main/benchmarks/operation-control-v2/prospective/claude-attempt-3.patch">Open full patch ↗</a></div>
+      </figure>
     </header>
     <div class="chapter-links" role="navigation" aria-label="On this page">
       <span>On this page</span>
-      <a href="#prospective">Live attempts</a>
+      <a href="#prospective">Three attempts</a>
       <a href="#control">How it works</a>
       <a href="#result">Test results</a>
       <a href="#boundary">Limits</a>
@@ -72,8 +81,8 @@
     <aside class="claim-card" aria-label="Current claim boundary">
       <div>
         <div class="claim-label">First results</div>
-        <h2>One of three attempts passed.</h2>
-        <p>Claude Code completed the task on a fresh clone. Two other attempts failed before any model work was recorded. A later trial on test repositories found no false passes, but missed both cost targets.</p>
+        <h2>The new test passed on a fresh clone.</h2>
+        <p>Claude Code changed only the requested test file. An independent check passed in 230 milliseconds. This establishes one successful integration. The run cannot establish a general cost advantage.</p>
       </div>
       <code>runtime prospective: 1 / 3 passed<br />repository pilot: 24 signed cells<br />economic target: not demonstrated</code>
     </aside>
@@ -105,7 +114,7 @@
           <article class="attempt-card passed">
             <span class="attempt-state">Passed</span>
             <h3>Claude on a fresh public clone</h3>
-            <p>Exact model and topology matched, the required artifact changed, and the model-external repository verifier exited zero.</p>
+            <p>The model and runtime matched the plan. The required file changed and the repository check exited successfully.</p>
           </article>
         </div>
         <div class="evidence-note">
@@ -122,11 +131,11 @@
         <p>Each step leaves a record. Compare it with the original plan to see which choices changed, where the cost came from and what the checks covered.</p>
       </div>
       <div class="control-flow" aria-label="Citadel operation control flow">
-        <article class="flow-step"><small>01 / REQUEST</small><h3>Set the task</h3><p>Task, repository commit, required artifacts, executor profiles, attempt limits, and verifier are fixed before work.</p></article>
-        <article class="flow-step"><small>02 / SELECT</small><h3>Set limits</h3><p>Requested model, topology, tools, worktree, timeouts, privacy, and cost lens become an inspectable contract.</p></article>
-        <article class="flow-step"><small>03 / EXECUTE</small><h3>Run the agent</h3><p>Claude Code, Codex, ROMA, or another adapter does the work without Citadel impersonating its planning logic.</p></article>
-        <article class="flow-step"><small>04 / OBSERVE</small><h3>Check the record</h3><p>Requested and observed model, receipts, changed paths, duration, tokens, and available cost evidence are compared.</p></article>
-        <article class="flow-step"><small>05 / VERIFY</small><h3>Test the result</h3><p>A repository verifier outside the routed model and a signed report decide whether the operation passed, failed, or remains unknown.</p></article>
+        <article class="flow-step"><small>01 / REQUEST</small><h3>Set the task</h3><p>Record the task, commit, expected files, available agents, attempt limit and tests before work starts.</p></article>
+        <article class="flow-step"><small>02 / SELECT</small><h3>Set limits</h3><p>Choose the model, agent setup, tools and worktree. Set timeouts, privacy rules and how to count costs.</p></article>
+        <article class="flow-step"><small>03 / EXECUTE</small><h3>Run the agent</h3><p>The adapter hands the work to Claude Code, Codex or ROMA. Each agent plans its own steps.</p></article>
+        <article class="flow-step"><small>04 / OBSERVE</small><h3>Check the record</h3><p>Compare the requested model with the one that ran. Check receipts, changed files, duration, tokens and recorded costs.</p></article>
+        <article class="flow-step"><small>05 / VERIFY</small><h3>Test the result</h3><p>Run repository checks independently of the model. Sign the result as passed, failed or unknown.</p></article>
       </div>
     </section>
 
@@ -234,20 +243,21 @@
       </aside>
     </section>
   </main>
-
   <footer class="site-end">
     <div class="end-inner">
       <div><a class="site-brand" href="index.html"><img src="assets/keep.svg" width="40" height="42" alt="">Citadel</a><p>Open source under the <a href="https://github.com/SethGammon/Citadel/blob/main/LICENSE">MIT license</a>.<br>Built by <a href="https://github.com/SethGammon">Seth Gammon</a>.</p></div>
       <div><strong>Get started</strong>
+        <a href="guide.html">Documentation</a>
         <a href="index.html#install-section">Installation</a>
-        <a href="walkthrough.html">Video walkthrough</a>
+        <a href="walkthrough.html">Guided tour</a>
+        <a href="index.html#fleet">Fleet example</a>
         <a href="index.html#inspect-pr">PR inspector</a>
       </div>
       <div><strong>Research</strong>
         <a href="evidence.html">Evidence index</a>
         <a href="operation-control.html">Operation Proof</a>
         <a href="optimizer.html">Optimizer Proof</a>
-        <a href="research.html">Research program</a>
+        <a href="research.html">Research archive</a>
       </div>
       <div><strong>Project</strong>
         <a href="https://github.com/SethGammon/Citadel">GitHub <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
@@ -257,6 +267,6 @@
       </div>
     </div>
   </footer>
-  <script src="site-system.js?v=20261211-1"></script>
+  <script src="site-system.js?v=20261211-2"></script>
 </body>
 </html>

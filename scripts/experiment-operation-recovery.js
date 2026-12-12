@@ -84,7 +84,7 @@ function naiveAttempt(faultAt, effect) {
   return { status: 'completed', execution: 'naive_rerun' };
 }
 
-function runControlTrial(workload, boundary) {
+function runControlTrial(workload, boundary, onTrial) {
   let effectAttempts = 0;
   const effect = () => { effectAttempts += 1; };
   let injectedFaultObserved = false;
@@ -95,7 +95,9 @@ function runControlTrial(workload, boundary) {
     assert.equal(error.boundary, boundary);
     injectedFaultObserved = true;
   }
+  const attemptsBefore = effectAttempts;
   const recovered = naiveAttempt(null, effect);
+  if (onTrial) onTrial({ attemptsBefore, before: [], after: [] });
   const duplicateEffects = workload.id === 'nonrepeatable'
     ? Math.max(0, effectAttempts - 1)
     : 0;
@@ -116,7 +118,7 @@ function runControlTrial(workload, boundary) {
   };
 }
 
-function runTreatmentTrial(workload, boundary) {
+function runTreatmentTrial(workload, boundary, onTrial) {
   const journalDir = fs.mkdtempSync(path.join(os.tmpdir(), 'citadel-operation-ab-'));
   try {
     let effectAttempts = 0;
@@ -134,8 +136,11 @@ function runTreatmentTrial(workload, boundary) {
     }
 
     const plan = planRecovery(journalDir);
+    const attemptsBefore = effectAttempts;
+    const before = onTrial ? readJournal(journalDir).entries : null;
     const recovered = recoverStepAttempt(trialOptions(journalDir, workload, boundary, effect));
     const journal = readJournal(journalDir);
+    if (onTrial) onTrial({ attemptsBefore, before, after: journal.entries });
     const duplicateEffects = workload.id === 'nonrepeatable'
       ? Math.max(0, effectAttempts - 1)
       : 0;
@@ -248,12 +253,13 @@ function gate(id, expected, observed, pass) {
   return { id, expected, observed, pass };
 }
 
-function buildEvidence() {
+// Optionally inspect the synthetic checkpoints before fixture cleanup, outside the raw evidence.
+function buildEvidence(onTrial) {
   const trials = [];
   for (const boundary of FAULT_BOUNDARIES) {
     for (const workload of WORKLOADS) {
-      trials.push(runControlTrial(workload, boundary));
-      trials.push(runTreatmentTrial(workload, boundary));
+      trials.push(runControlTrial(workload, boundary, onTrial));
+      trials.push(runTreatmentTrial(workload, boundary, onTrial));
     }
   }
   const tamperTrials = runTamperTrials();

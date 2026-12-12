@@ -9,8 +9,9 @@
   --border: #1e2632;
   --border-strong: #2b3a55;
   --text: #e6edf3;
-  --muted: #8b949e;
-  --dim: #5a6a85;
+  --muted: #acbdc8;
+  --dim: #93a8bb;
+  --wordmark: #fffbef;
   --skill: #00d2ff;
   --marshal: #58a6ff;
   --archon: #f0883e;
@@ -31,8 +32,18 @@
     --border: #d0d7de;
     --border-strong: #a8b3c1;
     --text: #1f2328;
-    --muted: #57606a;
-    --dim: #6e7b8a;
+    --muted: #465762;
+    --dim: #526473;
+    --wordmark: #102d40;
+    /* Darker shades keep the same tier and status cues on pale cards and tinted badges. */
+    --skill: #00627a;
+    --marshal: #174fa8;
+    --archon: #9a3e0a;
+    --fleet: #66349e;
+    --ok: #156532;
+    --warn: #795100;
+    --danger: #a81f28;
+    --accent-grad: linear-gradient(90deg, var(--skill), var(--marshal) 55%, var(--fleet));
   }
 }
 
@@ -71,17 +82,15 @@ html, body {
   border-bottom: 1px solid var(--border);
 }
 
-.brand-mark { width: 22px; height: 22px; color: #38bdf8; }
+.brand-mark { width: 28px; height: 29px; color: var(--wordmark); }
 
 .brand-name {
-  font-weight: 800;
-  letter-spacing: 3px;
-  font-size: 13px;
-  background: var(--accent-grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font: 700 25px/1 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.045em;
+  text-transform: lowercase;
+  color: var(--wordmark);
 }
+.brand-name::first-letter { text-transform: uppercase; }
 
 .nav { display: flex; flex-direction: column; padding: 10px 8px; gap: 2px; }
 

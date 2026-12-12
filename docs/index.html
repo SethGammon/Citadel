@@ -9,22 +9,22 @@
   <link rel="manifest" href="site.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Citadel" />
-  <meta property="og:title" content="Citadel | Coding agents. One shared plan." />
+  <meta property="og:title" content="Citadel | End the session. Keep the work." />
   <meta property="og:description" content="Give your agent a task, inspect the checks, and pick up the work in another session. Open source for Claude Code and OpenAI Codex." />
   <meta property="og:url" content="https://sethgammon.github.io/Citadel/" />
   <meta property="og:image" content="https://sethgammon.github.io/Citadel/assets/citadel-overview.png" />
-  <meta property="og:image:alt" content="Citadel. Coding agents. One shared plan. A blue citadel rises above clouds at sunrise." />
+  <meta property="og:image:alt" content="Citadel. End the session. Keep the work. A blue citadel rises above clouds at sunrise." />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Citadel | Coding agents. One shared plan." />
+  <meta name="twitter:title" content="Citadel | End the session. Keep the work." />
   <meta name="twitter:description" content="Keep decisions, checks and handoffs in your repository across Claude Code and OpenAI Codex sessions." />
   <meta name="twitter:image" content="https://sethgammon.github.io/Citadel/assets/citadel-overview.png" />
-  <meta name="twitter:image:alt" content="Citadel. Coding agents. One shared plan. A blue citadel rises above clouds at sunrise." />
+  <meta name="twitter:image:alt" content="Citadel. End the session. Keep the work. A blue citadel rises above clouds at sunrise." />
   <link rel="icon" type="image/svg+xml" href="assets/keep.svg" />
-  <title>Citadel | Coding agents. One shared plan.</title>
+  <title>Citadel | End the session. Keep the work.</title>
   <link rel="preload" as="font" href="assets/type/newsreader-latin-wght-normal.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site-system.css?v=20261211-1" />
+  <link rel="stylesheet" href="site-system.css?v=20261211-2" />
 </head>
 <body class="site-page site-home">
   <a class="site-skip-link" href="#main-content">Skip to content</a>
@@ -32,11 +32,11 @@
     <div class="site-nav-inner">
       <a class="site-brand" href="index.html"><img src="assets/keep.svg" width="40" height="42" alt="">Citadel</a>
       <div class="site-nav-links">
-        <a href="#product-story">How it works</a>
+        <a href="#product-story">Demo</a>
         <a href="#do-demo">Playground</a>
-        <a href="evidence.html">Evidence</a>
-        <a href="research.html">Research</a>
-        <a href="https://github.com/SethGammon/Citadel#readme">Docs<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+        <a href="#proof">Results</a>
+        <a href="walkthrough.html">Walkthrough</a>
+        <a href="guide.html">Docs</a>
       </div>
       <div class="site-nav-actions">
         <a class="repo-link" href="https://github.com/SethGammon/Citadel"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.2-3.1 0 0 1-.3 3.2 1.2a11.7 11.7 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.7.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg> GitHub <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
@@ -45,297 +45,420 @@
       </div>
     </div>
     <div id="site-nav-mobile" data-site-nav-mobile hidden>
-        <a href="#product-story">How it works</a>
+        <a href="#product-story">Demo</a>
         <a href="#do-demo">Playground</a>
-        <a href="evidence.html">Evidence</a>
-        <a href="research.html">Research</a>
-        <a href="https://github.com/SethGammon/Citadel#readme">Docs<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+        <a href="#proof">Results</a>
         <a href="walkthrough.html">Walkthrough</a>
+        <a href="guide.html">Docs</a>
         <a href="https://github.com/SethGammon/Citadel"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.2-3.1 0 0 1-.3 3.2 1.2a11.7 11.7 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.7.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg> GitHub <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
     </div>
-    <div class="site-scroll-progress" aria-hidden="true"><span></span></div>
   </nav>
   <main id="main-content" tabindex="-1">
     <section class="vista">
       <img class="panorama" fetchpriority="high" src="assets/sunrise.webp" width="1922" height="818" alt="">
       <div class="wrap">
-        <div class="overline">Open source agent orchestration</div>
-        <h1>Coding agents.<br><em>One shared plan.</em></h1>
-        <p>Citadel helps Claude Code and OpenAI Codex work together. Plans, decisions, and checks stay in your repository between sessions.</p>
+        <div class="overline">Open source · Claude Code or Codex</div>
+        <h1>End the session.<br><em>Keep the work.</em></h1>
+        <p>Give your coding agent a job. Citadel keeps the plan, decisions and checks in your repository so a fresh agent can pick up where you stopped.</p>
         <div class="actions">
-          <a class="btn solid" href="#install-section">Get started <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-          <a class="btn" href="#product-story"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m4 2 11 7-11 7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="none"/></svg> Try the demo</a>
+          <a class="btn solid" data-run href="#product-story"><svg width="17" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2 16 9 4 16Z" fill="currentColor"/></svg> Run the demo</a>
+          <a class="btn" href="#install-section">Get started <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
-    <div class="features wrap">
-      <a href="#do-demo">
-        <svg class="emblem" viewBox="0 0 64 64" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="34" r="23"/><circle cx="32" cy="34" r="19"/><path d="M32 11V4m-3 1h6M8 34h7m34 0h7M32 12v6m0 32v6M17 19l3 3m24 24 3 3M16 50l4-4M44 22l4-4"/><path fill="#dc501c" stroke="#dc501c" d="m43 22-6 16-10-9z"/><path d="m21 46 6-17 10 9z"/><circle cx="32" cy="34" r="2" fill="#fff"/></svg>
-        <div><h2>Route a task <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h2><p>Start with <code>/do</code> and see which skills match your request.</p></div>
-      </a>
-      <a href="#product-story" data-journey="campaign">
-        <svg class="emblem" viewBox="0 0 64 64" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 17Q22 9 7 13v34q14-3 25 5 11-8 25-5V13q-13-4-25 4v35M7 18H3v34q12-2 25 3h8q13-5 25-3V18h-4M13 21q6-1 13 2m-13 4q6-1 13 2m-13 4q6-1 13 2m-13 4q5-1 9 1m16-1q5-2 13-2m-13 7q5-2 13-2"/><path d="M40 12V32l5-4 5 3V11Z" fill="#dc501c" stroke="#dc501c"/></svg>
-        <div><h2>Resume a session <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h2><p>Follow a saved plan from one coding session to the next.</p></div>
-      </a>
-      <a href="#product-story" data-journey="fleet">
-        <svg class="emblem" viewBox="0 0 64 64" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 48q7-4 14 0t14 0 14 0 13 0M8 54q7-4 13 0t13 0 13 0 10 0M18 44l-5-8h38l-5 8M30 36V5m-3 8L16 32h11zm6 0q11 8 13 19H33zM5 32v-9m0 6L1 37h10zm0 8v4m-3 0h10m45-9V22m-3 14h8l-5-8zm-2 5h7"/><path fill="#dc501c" stroke="#dc501c" d="M30 4q5-2 13 2L30 9Z"/></svg>
-        <div><h2>Run a fleet <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h2><p>Give parallel agents their own Git worktrees and share findings.</p></div>
-      </a>
-    </div>
-    <section id="do-demo" class="band">
-      <div class="wrap try">
-        <div>
-          <div class="kicker"><span>01</span> Playground</div>
-          <h2>Where would <em>your task</em> go?</h2>
-          <p>Try a command or describe a task. This preview checks for exact commands and matching skills in your browser. It can’t read your files or run commands.</p>
-          <a href="#skill-guide">Explore the skills <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-        </div>
-        <div class="console">
-          <div class="console-title"><span>Routing preview</span> <small>Local only</small></div>
-          <form id="preview-form">
-            <label for="cmd-input">/do</label>
-            <input id="cmd-input" type="text" aria-label="Engineering task to preview" maxlength="400" autocomplete="off" spellcheck="false" placeholder="Describe a task…" value="review README.md" required>
-            <button id="enter-key" type="submit" aria-label="Preview routing" title="Preview (Enter)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-          </form>
-          <div class="generators" aria-label="Cycle through examples">
-            <button data-pool="instant">Command</button>
-            <button data-pool="skill">Skill</button>
-            <button data-pool="campaign">Campaign</button>
-            <button data-pool="fleet">Fleet</button>
-          </div>
-          <div id="result-panel" role="status">
-            <strong id="route-title"></strong><p id="route-reason">Preview only. No agent runs on this page.</p>
-          </div>
-          <small>Preview only · Press ↑ or ↓ for history and Esc to clear.</small>
-        </div>
-      </div>
-    </section>
-    <section id="product-story" class="wrap chapter">
-      <div class="kicker"><span>02</span> Interactive demo</div>
-      <div class="section-head">
-        <h2>What survives <em>a session?</em></h2>
-        <p>Pick an example and step through the files it leaves behind. These are simulations. The merge replay uses recorded trial counts.</p>
-      </div>
-    <div class="story-shell">
-      <div class="story-toolbar">
-        <div class="story-scenarios" role="tablist" aria-label="Citadel journey scenarios">
-          <button class="story-scenario" role="tab" aria-controls="story-content" aria-selected="true" data-story-scenario="campaign">Saved plan</button>
-          <button class="story-scenario" role="tab" aria-controls="story-content" aria-selected="false" data-story-scenario="review">Focused review</button>
-          <button class="story-scenario" role="tab" aria-controls="story-content" aria-selected="false" data-story-scenario="fleet">Fleet migration</button>
-          <button class="story-scenario" role="tab" aria-controls="story-content" aria-selected="false" data-story-scenario="evidence">Missing evidence</button>
-          <button class="story-scenario" role="tab" aria-controls="story-content" aria-selected="false" data-story-scenario="deploy">15 PRs</button>
-        </div>
-        <div class="story-controls" aria-label="Journey playback controls">
-          <button class="story-control" id="story-prev" aria-label="Previous step">←</button>
-          <button class="story-control primary" id="story-play">Play</button>
-          <button class="story-control" id="story-next" aria-label="Next step">→</button>
-          <button class="story-control" id="story-reset" aria-label="Reset journey">↺</button>
-        </div>
-      </div>
-      <div class="story-progress"><div class="story-progress-bar" id="story-progress-bar"></div></div>
-      <div class="story-layout" role="tabpanel" id="story-content" aria-label="Scenario details">
-        <aside class="story-timeline" id="story-timeline" aria-label="Journey steps"></aside>
-        <div class="story-stage" aria-live="polite">
-          <div class="story-status" id="story-status">Ready</div>
-          <h3 id="story-stage-title">Start an authentication overhaul</h3>
-          <p class="story-stage-copy" id="story-stage-copy">The request describes the outcome. Citadel helps the agent choose a workflow.</p>
-          <div class="story-command" id="story-command">/do rework authentication across the application</div>
-          <div class="story-source" id="story-source"></div>
-        </div>
-        <aside class="story-inspector" aria-label="Repository state inspector">
-          <div class="story-inspector-label">Repository state</div>
-          <div class="story-file-tabs" id="story-file-tabs" role="tablist" aria-label="Repository files"></div>
-          <div class="story-file" tabindex="0" id="story-file" role="tabpanel" aria-label="File contents"></div>
-        </aside>
-      </div>
-    </div>
-      <div class="after-story"><a class="text-link" href="walkthrough.html">Watch the two-minute walkthrough <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-      <a class="text-link" href="CAMPAIGNS.md">Read the campaign guide <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a></div>
-    </section>
-
-    <section class="comparison" id="operation-fork" aria-labelledby="operation-fork-title">
+    <section class="night" id="product-story" aria-label="Interactive recovery demo">
       <div class="wrap">
-        <div class="kicker"><span>03</span> Compare results</div>
-        <div class="section-head">
-          <h2 id="operation-fork-title">Can you trust <em>the result?</em></h2>
-          <p>One objective. Two runtimes. One proof standard. Both agents start at the same commit. Remove one verification record to see how the verdict changes.</p>
-        </div>
-      <div class="operation-fork-shell">
-        <div class="operation-fork-contract">
+        <div class="ops-intro">
           <div>
-            <div class="operation-fork-command">Find and eliminate the authentication race</div>
-            <div class="operation-fork-contract-meta">Example from the source checkout · Identical checks on both branches</div>
+            <div class="eyeline">Interactive demo</div>
+            <h2>Pull the plug <em>mid-task.</em></h2>
           </div>
-          <div class="operation-fork-controls" aria-label="Comparison evidence modes">
-            <button class="operation-fork-control" data-fork-mode="verified" aria-pressed="true">Both verified</button>
-            <button class="operation-fork-control" data-fork-mode="missing" aria-pressed="false">Remove one record</button>
+          <p>Three agents fix a cart bug. Interrupt the release note and see what a fresh session can safely do.</p>
+        </div>
+        <div class="machine" data-phase="0" data-active="false">
+          <div class="controls">
+            <div class="file-tag"><i></i><span id="op-id">cart / empty-total</span></div>
+            <div class="trackpad">
+              <button id="op-back" aria-label="Previous step" title="Previous step" disabled>←</button>
+              <button id="op-action" class="act">Run example</button>
+              <button id="op-forward" aria-label="Next step" title="Next step">→</button>
+              <button id="op-reset" aria-label="Reset demo" title="Reset demo">↺</button>
+            </div>
+          </div>
+          <div class="stage">
+            <div class="map-frame">
+              <svg class="operation-map" viewBox="0 0 660 270" aria-hidden="true">
+                <defs>
+                  <linearGradient id="sea" x2="0.2" y2="1">
+                    <stop stop-color="#225168"/><stop offset="1" stop-color="#0e2b3f"/>
+                  </linearGradient>
+                  <linearGradient id="wall" x2=".55" y2="1">
+                    <stop stop-color="#ffebad"/><stop offset="1" stop-color="#c69355"/>
+                  </linearGradient>
+                  <radialGradient id="glow"><stop stop-color="#46f3cf" stop-opacity=".29"/><stop offset="1" stop-color="#46f3cf" stop-opacity="0"/></radialGradient>
+                  <pattern id="stars" width="67" height="57" patternUnits="userSpaceOnUse">
+                    <path d="M12 12h2m27 27h1M59 5h1" stroke="#a9d6e2" stroke-linecap="round" opacity=".6"/>
+                  </pattern>
+                  <g id="watch" stroke="#0b2131" stroke-linejoin="round" stroke-width="1.1">
+                    <path d="m-20 2 20-9 20 9v9L0 21l-20-10z" fill="#1c6479"/>
+                    <path d="m-20 2 20 10 20-10L0-8Z" fill="#65969e"/>
+                    <path d="M-12-31 0-25V9l-12-6Z" fill="url(#wall)"/>
+                    <path d="M12-31 0-25V9l12-6Z" fill="#24748b"/>
+                    <path d="M-15-31 0-55l15 24-15 8Z" fill="#d96636"/>
+                    <path d="M0-55v32l15-8Z" fill="#702f2c"/>
+                    <path d="M0-55v-12" stroke="#f8ce94"/>
+                    <path d="M0-67c5-3 9 2 17-1-7 8-11 3-17 7" fill="#fe7945" stroke="none"/>
+                    <path d="M-8-20v7m4-5v7" stroke-width="2"/>
+                    <path d="M5-19v7m4-9v7" stroke="#ffe490" stroke-width="2"/>
+                  </g>
+                  <g id="outpost">
+                    <ellipse cy="3" rx="38" ry="17" fill="url(#sea)" stroke="#92b4b6"/>
+                    <ellipse cy="-1" rx="37" ry="15" fill="#21546a" stroke="#74b7b3"/>
+                    <use href="#watch" transform="translate(-13 -3) scale(.65)"/>
+                    <use href="#watch" transform="translate(9 0) scale(.93)"/>
+                  </g>
+                  <path id="p1" d="M112 139C169 139 166 48 249 48H390C457 48 457 139 522 139"/>
+                  <path id="p2" d="M112 139H522"/>
+                  <path id="p3" d="M112 139C169 139 166 230 249 230H390C457 230 457 139 522 139"/>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#stars)"/>
+                <g fill="none" stroke="#658a9a" stroke-width="1" opacity=".3">
+                  <path d="M0 46 38 20l19 12 14-5 72 46 30-20 28 19M396 215l39-37 12 3 29-20 44 21 35-20 13 6 92-64"/>
+                  <path d="M0 219l43-35 28 15 21-4 58 45 41-33m240-111 48-34 14 5 20-24 23 18 16-8 86 84 22 2"/>
+                  <path d="M0 232l43-34 28 13 20-5 48 36m303-141 37-31 16 6 18-21 22 16 15-6 86 79"/>
+                  <ellipse cx="560" cy="132" rx="93" ry="44"/><ellipse cx="560" cy="132" rx="83" ry="39"/>
+                </g>
+                <g class="lanes" stroke="#517888" fill="none">
+                  <use href="#p1"/><use href="#p2"/><use href="#p3"/>
+                  <use class="trail" href="#p1"/><use class="trail" href="#p2"/><use class="trail" href="#p3"/>
+                </g>
+                <g class="team">
+                  <g transform="translate(77 138)"><use href="#outpost"/><text y="48">Cart</text></g>
+                  <g class="worker" transform="translate(320 48)">
+                    <rect x="-97" y="-29" width="194" height="58" rx="10"/>
+                    <path d="M-62 15V5q0-5-7-5t-7-6v-8m14 19q0-5 7-5t7-5v-9m-14 0v16" stroke="#8bb4c6" stroke-width="2" fill="none"/>
+                    <text x="12" y="7">Tests</text><circle cx="74" r="6"/>
+                  </g>
+                  <g class="worker" transform="translate(320 139)">
+                    <rect x="-97" y="-29" width="194" height="58" rx="10"/>
+                    <path d="m-70-10-11 10 11 10m18-20 11 10-11 10m-6-23-7 26" stroke="#8bb4c6" stroke-width="2" fill="none"/>
+                    <text x="12" y="7">Patch</text><circle cx="74" r="6"/>
+                  </g>
+                  <g class="worker" transform="translate(320 230)">
+                    <rect x="-97" y="-29" width="194" height="58" rx="10"/>
+                    <path d="m-77-10 15-6 15 6q1 20-15 26-16-6-15-26Zm7 8 6 6 10-10" stroke="#8bb4c6" stroke-width="2" fill="none"/>
+                    <text x="12" y="7">Review</text><circle cx="74" r="6"/>
+                  </g>
+                </g>
+                <g class="relay" stroke="#ffc17b" fill="none" stroke-width="3">
+                  <path d="M296 77V110m-6-7 6 7 6-7M350 168v33m-6-7 6 7 6-7"/>
+                </g>
+                <g class="keep" transform="translate(562 135)">
+                  <circle r="110" fill="url(#glow)"/>
+                  <g transform="scale(1.6)"><use href="#outpost"/></g>
+                  <use href="#watch" transform="translate(40 7) scale(.72)"/>
+                  <use href="#watch" transform="translate(-36 10) scale(.74)"/>
+                  <path d="m-25 12 25 12 25-12v14L0 38l-25-12Z" fill="#428499" stroke="#112e41"/>
+                  <path d="M-7 35V22a7 7 0 0 1 14 0v13l-7 3Z" fill="#ffe299"/>
+                  <text y="67">Journal</text>
+                </g>
+              </svg>
+              <div id="verdict" hidden>
+                <div class="fork-title">One interruption · two recoveries</div>
+                <div class="fork-results">
+                  <div><span>Blind restart</span><b id="blind"></b><small id="blind-note"></small></div>
+                  <div><span>Citadel</span><b id="protected"></b><small id="protected-note"></small></div>
+                </div>
+              </div>
+              <div class="scene-info" aria-live="polite" aria-atomic="true">
+                <strong id="scene-name">A failing test</strong>
+                <span id="scene-desc">Empty carts crash at checkout. Trace the failure across three branches.</span>
+              </div>
+            </div>
+            <div class="artifact" role="region" aria-label="Repository state inspector">
+              <div class="artifact-top"><span id="artifact-path">cart.test.ts</span><span id="artifact-type">Test</span></div>
+              <pre id="artifact-text">expect(total([])).toBe(0)
+
+Received  TypeError
+Expected  0</pre>
+              <div class="recovery-actions"><button id="retry-blind" hidden>Retry blindly →</button><button id="inspect-current" hidden>Inspect saved journal ↓</button></div>
+            </div>
+          </div>
+          <div class="stops" role="group" aria-label="Jump to step">
+            <button data-frame="0" aria-current="step">Bug</button>
+            <button data-frame="1">Trace</button>
+            <button data-frame="2">Patch</button>
+            <button data-frame="3">Verify</button>
+            <button data-frame="4">Post</button>
+            <button data-frame="5">Cut</button>
+            <button data-frame="6">Restart</button>
           </div>
         </div>
-        <div class="operation-fork-lineage" aria-hidden="true"></div>
-        <div class="operation-fork-runtimes">
-          <article class="operation-fork-runtime" data-fork-runtime="claude">
-            <div class="operation-fork-runtime-head"><span class="operation-fork-runtime-name">Claude Code</span><span class="operation-fork-runtime-state">verified</span></div>
-            <div class="operation-fork-metrics">
-              <div class="operation-fork-metric"><span class="operation-fork-value">2/2</span><span class="operation-fork-label">evidence</span></div>
-              <div class="operation-fork-metric"><span class="operation-fork-value">1</span><span class="operation-fork-label">file</span></div>
-              <div class="operation-fork-metric"><span class="operation-fork-value">1.0s</span><span class="operation-fork-label">test time</span></div>
-              <div class="operation-fork-metric"><span class="operation-fork-value">unknown</span><span class="operation-fork-label">cost</span></div>
-            </div>
-          </article>
-          <article class="operation-fork-runtime" data-fork-runtime="codex">
-            <div class="operation-fork-runtime-head"><span class="operation-fork-runtime-name">Codex</span><span class="operation-fork-runtime-state">verified</span></div>
-            <div class="operation-fork-metrics">
-              <div class="operation-fork-metric"><span class="operation-fork-value" data-fork-evidence>2/2</span><span class="operation-fork-label">evidence</span></div>
-              <div class="operation-fork-metric"><span class="operation-fork-value">1</span><span class="operation-fork-label">file</span></div>
-              <div class="operation-fork-metric"><span class="operation-fork-value">1.0s</span><span class="operation-fork-label">test time</span></div>
-              <div class="operation-fork-metric"><span class="operation-fork-value">unknown</span><span class="operation-fork-label">cost</span></div>
-            </div>
-            <div class="operation-fork-reason">The verification record is missing.</div>
-          </article>
+        <div class="note-row">
+          <span>Illustrated cart. Recovery replays a <a href="https://github.com/SethGammon/Citadel/blob/main/scripts/experiment-operation-recovery.js">recorded local test</a>. Only steps run through the <a href="https://github.com/SethGammon/Citadel/blob/main/docs/OPERATION_RECOVERY.md">operation runner</a> get this journal. No live agents or posts.</span>
+          <a href="walkthrough.html">Guided tour →</a>
         </div>
-        <div class="operation-fork-verdict" id="operation-fork-verdict" aria-live="polite">
-          <strong>Verified tie</strong>
-          <span>Both branches satisfy the shared verifier. Neither speed nor cost breaks the tie.</span>
+        <noscript><p>Open the <a href="walkthrough.html">illustrated walkthrough</a> to follow the steps without JavaScript.</p></noscript>
+        <details id="journal">
+          <summary>Inspect the journal <span>6 interruption points</span></summary>
+          <div class="lab">
+            <div>
+              <label for="cut-at">Interrupt the example</label>
+              <select id="cut-at">
+                <option>Before writing the journal</option>
+                <option>After writing pending</option>
+                <option>Just before the post</option>
+                <option selected>Just after the post</option>
+                <option>Before saving confirmation</option>
+                <option>After saving confirmation</option>
+              </select>
+              <p id="cut-result" role="status"></p>
+              <p>A local counter stands in for posting once. The runner injected faults in one process using a fixed clock. Each point also tested a repeatable action.</p>
+              <a href="https://github.com/SethGammon/Citadel/blob/main/docs/OPERATION_RECOVERY.md">Read the protocol ↗</a>
+            </div>
+            <div>
+              <div class="pair" role="group" aria-label="Inspect the recorded journal">
+                <button data-snapshot="before" aria-pressed="true">At interruption</button>
+                <button data-snapshot="after" aria-pressed="false">After restart</button>
+              </div>
+              <pre id="snapshot" tabindex="0"></pre>
+              <span id="hash-match"></span>
+            </div>
+          </div>
+        </details>
+        <div class="trial-figures">
+          <div><b>3</b> duplicates on blind restart</div>
+          <div><b>0</b> duplicates with Citadel</div>
+          <div><b>4</b> pauses for uncertain actions</div>
         </div>
-      </div>
-        <a class="text-link" href="operation-control.html">Read the operation study <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <p class="scope">24 local trials · 6 interruption points × 2 action types × 2 restart policies. <a href="https://github.com/SethGammon/Citadel/blob/main/docs/EXPERIMENTS.md">Study limits ↗</a></p>
       </div>
     </section>
-    <section class="wrap chapter proof" id="proof">
-      <div>
-        <div class="kicker"><span>04</span> Evidence</div>
-        <h2>Behind <em>the numbers.</em></h2>
-        <p>Each result includes the test, its source, and the limits on what it can tell you.</p>
-        <a href="evidence.html" class="text-link">Explore the evidence <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-        <img class="observatory" loading="lazy" width="1536" height="1024" alt="" src="assets/observatory.webp">
+    <section class="wrap spread" id="do-demo">
+      <div class="lead">
+        <div class="eyeline">Task playground</div>
+        <h2>Try <em>your own task.</em></h2>
+        <p>Start with <code>/do</code> in Claude Code or <code>$citadel.do</code> in Codex. Try a request, choose how to handle it, then take the plan into your own project.</p>
+        <p class="fine">Local preview. Your input stays in this tab. The agent makes the final routing decision in your repository.</p>
+        <a class="text-link" href="#skill-guide">Browse the skills ↓</a>
       </div>
-      <div class="results">
-        <details name="proof" class="proof-card" open>
-            <summary><span>Mainline coordination</span><strong>45 / 45 merged</strong></summary>
-          <p class="proof-card-claim">Both approaches merged every PR in three matched trials. Serializing merges avoided 106 failed attempts and 315 stale updates.</p>
-          <div class="proof-card-boundary">Boundary: disposable GitHub repositories and deployment records. An interrupted trial is documented separately.</div>
-          <a href="https://github.com/SethGammon/Citadel/blob/main/docs/CASE_STUDY_DEPLOY_STEWARD.md">Inspect the matched trials →</a>
-        </details>
-        <details name="proof" class="proof-card">
-            <summary><span>Installation to rollback</span><strong>30 / 30 passed</strong></summary>
-          <p class="proof-card-claim">A v1.1.0 fixture matrix covered install, routing, verification, handoff, resume and rollback on three operating systems.</p>
-          <div class="proof-card-boundary">Boundary: scripted journeys with deterministic agents. Human adoption remains unmeasured.</div>
-          <a href="GOLDEN_PATH.md">Inspect matrix contract →</a>
-        </details>
-        <details name="proof" class="proof-card">
-            <summary><span>Evidence integrity</span><strong>Missing data stays visible</strong></summary>
-          <p class="proof-card-claim">Removing an expected telemetry source changes the status to unknown.</p>
-          <div class="proof-card-boundary">Boundary: controlled source-health demonstration.</div>
-          <a href="DASHBOARD_SPEC.md">Inspect evidence contract →</a>
-        </details>
-        <details name="proof" class="proof-card">
-            <summary><span>Resuming work</span><strong>Saved in the repository</strong></summary>
-          <p class="proof-card-claim">Campaign direction, evidence, decisions, and next action reload from repository files.</p>
-          <div class="proof-card-boundary">Boundary: file-backed state cannot replace missing project-specific judgment.</div>
-          <a href="CAMPAIGNS.md">Inspect campaign contract →</a>
-        </details>
-        <details name="proof" class="proof-card">
-            <summary><span>Release integrity</span><strong>v1.4.5 release</strong></summary>
-          <p class="proof-card-claim">The release includes an archive, a file manifest and a SHA-256 checksum. Compare all three before extracting.</p>
-          <div class="proof-card-boundary">Boundary: matching bytes establish archive integrity. Verify the installed plugin in your own project.</div>
-          <a href="https://github.com/SethGammon/Citadel/releases/tag/v1.4.5">Inspect the release →</a>
-        </details>
-        <details name="proof" class="proof-card">
-            <summary><span>Model comparison</span><strong>3 / 16 verified</strong></summary>
-          <p class="proof-card-claim">In an outside-authored holdout, the controller verified three tasks and direct Claude verified two. The baseline missed the study's minimum completion rate.</p>
-          <div class="proof-card-boundary">Boundary: this study cannot support a general savings or reliability claim.</div>
-          <a href="evidence.html">Inspect the evidence index →</a>
-        </details>
+      <div class="bench">
+        <form id="preview-form">
+          <div class="preview-title"><label for="cmd-input">Request</label><select id="preview-agent" aria-label="Agent for this request"><option value="/do">Claude Code</option><option value="$citadel.do">OpenAI Codex</option></select></div>
+          <div class="prompt-field">
+            <textarea id="cmd-input" rows="1" maxlength="400" required autocomplete="off" placeholder="Describe a task" aria-label="Request to preview">Fix empty cart</textarea>
+            <button id="enter-key" aria-label="Preview task" title="Preview task">→</button>
+          </div>
+        </form>
+        <div class="examples"><b>Examples</b>
+          <button data-pool="instant">Status</button><button data-pool="skill">Review</button>
+          <button data-pool="campaign">Campaign</button><button data-pool="fleet">Fleet</button>
+        </div>
+        <div id="route-info" role="status"></div>
+        <div id="choices" aria-label="Choose a workflow" role="group"></div>
+        <div class="plan">
+          <div id="plan-title"></div><p id="task-name"></p><ol id="plan-steps"></ol>
+        </div>
+        <div class="copy-line"><button id="save-task">Save handoff</button><button id="copy-task">Copy plan</button><span id="copy-state" role="status"></span></div>
+        <pre id="task-copy" hidden></pre>
+        <div class="saved-task" hidden>
+          <b>handoff.md · preview</b>
+          <p id="handoff-status" role="status"></p>
+          <button id="new-task">Restore in a fresh session →</button>
+        </div>
       </div>
     </section>
-    <section class="install-section band" id="install-section">
+    <section id="fleet" class="paper-band">
       <div class="wrap">
-        <div class="kicker"><span>05</span> Get started</div>
-        <div class="install-inner">
-          <div class="install-left">
-            <h2>Install <em>Citadel.</em></h2>
-            <p>Use Node.js 22+ and run these commands from the Git repository where you work. Both plugins use the <a href="https://github.com/SethGammon/Citadel/releases/tag/v1.4.5">v1.4.5 release</a>.</p>
-            <div class="install-aside" id="inspect-pr">
-              <div class="section-kicker">Source checkout only</div>
-              <p>Have a checkout of <a href="https://github.com/SethGammon/Citadel">the source</a>? Inspect a sample pull request offline without installing either plugin.</p>
-              <div class="install-code-row">
-                <code class="install-code" id="inspect-demo">node scripts/inspect-pr.js --demo</code>
-                <button class="install-copy" type="button" data-copy="inspect-demo" aria-label="Copy offline demo command">Copy</button>
-              </div>
-              <p>Two checks passed on the PR. See which check was skipped after the merge. <a href="https://github.com/SethGammon/Citadel/blob/main/docs/INSPECT_PR.md">Try your own PR →</a></p>
-            </div>
+        <div class="opener">
+          <div><div class="eyeline">Fleet · worked example</div><h2>Three branches. <em>One catch.</em></h2></div>
+          <p>While tightening TypeScript checks, one agent discovers that a shared price can be missing. Pass that finding to the other two before they merge.</p>
+        </div>
+        <div class="branches" data-wave="0">
+          <div class="trunk"><code>main</code><span>strict-mode migration</span></div>
+          <svg aria-hidden="true" viewBox="0 0 900 60" preserveAspectRatio="none">
+            <path d="M450 0V60M450 0C450 40 150 10 150 60M450 0C450 40 750 10 750 60"/>
+            <path class="relay-path" d="M150 60C150 10 450 40 450 0V60M450 0C450 40 750 10 750 60"/>
+          </svg>
+          <div class="worktrees">
+            <article><span>API</span><code>wt-fleet-api</code><strong>Type found</strong></article>
+            <article><span>Components</span><code>wt-fleet-components</code><strong>Waiting</strong></article>
+            <article><span>Utilities</span><code>wt-fleet-utils</code><strong>Waiting</strong></article>
           </div>
-          <div class="install-right">
-            <div class="runtime-tabs" role="tablist" aria-label="Choose your coding agent runtime">
-              <button class="runtime-tab" id="runtime-tab-claude" role="tab" aria-selected="true" aria-controls="runtime-panel-claude" tabindex="0" data-runtime="claude">Claude Code</button>
-              <button class="runtime-tab" id="runtime-tab-codex" role="tab" aria-selected="false" aria-controls="runtime-panel-codex" tabindex="-1" data-runtime="codex">OpenAI Codex</button>
-            </div>
-            <div class="runtime-path" id="runtime-panel-claude" role="tabpanel" aria-labelledby="runtime-tab-claude" data-runtime-path="claude">
-              <div class="install-steps">
-                <div class="install-step"><div class="install-step-num">1</div><div class="install-step-body">
-                  <div class="install-step-label">Register the marketplace for this repository</div>
-                  <div class="install-code-row">
-                    <code class="install-code" id="claude-marketplace">claude plugin marketplace add SethGammon/Citadel@v1.4.5 --scope local</code>
-                    <button class="install-copy" type="button" data-copy="claude-marketplace" aria-label="Copy Claude Code marketplace command">Copy</button>
-                  </div>
-                </div></div>
-                <div class="install-step"><div class="install-step-num">2</div><div class="install-step-body">
-                  <div class="install-step-label">Install the Claude Code plugin</div>
-                  <div class="install-code-row">
-                    <code class="install-code" id="claude-plugin">claude plugin install citadel@citadel-local --scope local</code>
-                    <button class="install-copy" type="button" data-copy="claude-plugin" aria-label="Copy Claude Code plugin command">Copy</button>
-                  </div>
-                </div></div>
-                <div class="install-step"><div class="install-step-num">3</div><div class="install-step-body">
-                  <div class="install-step-label">Reload Claude Code and check your setup</div>
-                  <p class="install-note">If Claude Code is open, run <code>/reload-plugins</code>. To configure project hooks, run <code>/do setup</code>, start a fresh session and review <code>/hooks</code> before relying on them.</p>
-                </div></div>
-              </div>
-              <a class="install-guide-link" href="CLAUDE_INSTALLATION_GUIDE.md">Claude Code install guide →</a>
-              <div class="install-success"><strong>After the review</strong>, run <code>/session-handoff</code>. Copy the handoff text into a fresh session. For a registered campaign, inspect the next step with <code>/do operator</code> and resume with <code>/do continue</code>.</div>
-            </div>
-            <div class="runtime-path" id="runtime-panel-codex" role="tabpanel" aria-labelledby="runtime-tab-codex" data-runtime-path="codex" hidden>
-              <div class="install-steps">
-                <div class="install-step"><div class="install-step-num">1</div><div class="install-step-body">
-                  <div class="install-step-label">Register the pinned marketplace</div>
-                  <div class="install-code-row">
-                    <code class="install-code" id="codex-marketplace">codex plugin marketplace add SethGammon/Citadel --ref v1.4.5</code>
-                    <button class="install-copy" type="button" data-copy="codex-marketplace" aria-label="Copy Codex marketplace command">Copy</button>
-                  </div>
-                </div></div>
-                <div class="install-step"><div class="install-step-num">2</div><div class="install-step-body">
-                  <div class="install-step-label">Install the Codex plugin</div>
-                  <div class="install-code-row">
-                    <code class="install-code" id="codex-plugin">codex plugin add citadel@citadel-local</code>
-                    <button class="install-copy" type="button" data-copy="codex-plugin" aria-label="Copy Codex plugin command">Copy</button>
-                  </div>
-                </div></div>
-                <div class="install-step"><div class="install-step-num">3</div><div class="install-step-body">
-                  <div class="install-step-label">Start a new Codex task</div>
-                  <p class="install-note">Open <code>/hooks</code> and review the Citadel hooks for this project.</p>
-                </div></div>
-              </div>
-              <a class="install-guide-link" href="CODEX_INSTALLATION_GUIDE.md">OpenAI Codex install guide →</a>
-              <div class="install-success"><strong>After the review</strong>, ask for a handoff and paste the text into a new task. For a registered campaign, inspect the next step with <code>$citadel.do operator</code> and resume with <code>$citadel.do continue</code>.</div>
-            </div>
-            <!-- Final CTA follows the selected runtime. -->
-            <div class="final-cta">
-              <div data-runtime-path="claude">
-                <div class="final-cta-label">Copy your first Claude Code request</div>
-                <button class="final-cta-cmd" type="button" data-copy="first-request">
-                  <span id="first-request">/do review README.md</span>
-                  <span class="final-cta-copy" aria-hidden="true">copy</span>
-                </button>
-              </div>
-              <div data-runtime-path="codex" hidden>
-                <div class="final-cta-label">Copy your first Codex request</div>
-                <button class="final-cta-cmd" type="button" data-copy="first-request-codex">
-                  <span id="first-request-codex">$citadel.do review README.md</span>
-                  <span class="final-cta-copy" aria-hidden="true">copy</span>
-                </button>
-              </div>
-            </div>
+          <div class="change">
+            <div aria-live="polite"><b id="conflict-title">The API permits null prices.</b>
+            <p id="conflict-desc">The other worktrees still assume a number. Share the type before either branch changes the UI.</p></div>
+            <pre id="conflict-code">  // shared/price.ts
+− type Price = number
++ type Price = number | null</pre>
           </div>
+          <div class="change-actions">
+            <button id="share">Relay discovery →</button>
+            <button id="fleet-reset">Reset</button>
+            <a href="https://github.com/SethGammon/Citadel/blob/main/docs/FLEET.md">Fleet guide ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap spread" id="inspect-pr">
+      <div class="lead">
+        <div class="eyeline">PR inspector · offline example</div>
+        <h2>Two green checks.<br><em>Look again.</em></h2>
+        <p>The pull request passed. Did the same checks run on the revision that actually merged?</p>
+        <p class="fine">Run this example from a <a href="https://github.com/SethGammon/Citadel">source checkout</a>. It checks CI results. Approval and deployment need separate verification.</p>
+        <div class="demo-code"><code id="inspect-demo">node scripts/inspect-pr.js --demo</code><button data-copy="inspect-demo">Copy</button></div>
+        <span id="pr-status" role="status"></span>
+        <a class="text-link" href="https://github.com/SethGammon/Citadel/blob/main/docs/INSPECT_PR.md">Inspect your own PR ↗</a>
+      </div>
+      <div class="pr-pane">
+        <div class="check-table" role="table" aria-label="Checks by revision">
+          <div role="row"><b role="columnheader">Check</b><span role="columnheader">PR head<br><code>a1b2c3d4</code></span><span role="columnheader">Merge<br><code>f3e2d1c0</code></span></div>
+          <div role="row"><b role="rowheader">Build</b><span role="cell">✓ Passed</span><span role="cell" data-after="✓ Passed">?</span></div>
+          <div role="row"><b role="rowheader">Checkout journey</b><span role="cell">✓ Passed</span><span role="cell" data-after="Skipped">?</span></div>
+        </div>
+        <div class="check-findings">
+          <p id="pr-outcome" role="status">The pull request and merge have different commit IDs.</p>
+          <button id="inspect-toggle" aria-expanded="false">Inspect the merge →</button>
+        </div>
+      </div>
+    </section>
+    <section id="proof" class="paper-band">
+      <div class="wrap">
+        <div class="opener">
+          <div><div class="eyeline">Three matched GitHub trials</div><h2>106 failed attempts.<br><em>Then zero.</em></h2></div>
+          <p>Both approaches merged 45 of 45 pull requests across disposable GitHub repositories. Giving one steward control of the queue avoided 106 failed merge attempts and 315 stale branch updates.</p>
+        </div>
+        <table class="paired-chart" aria-label="Cost of merging 45 pull requests">
+          <thead><tr><th scope="col">Queue control</th><th scope="col">Failed attempts</th><th scope="col">Stale updates</th><th scope="col">Merged</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Independent agents</th><td>106</td><td>315</td><td>45</td></tr>
+            <tr><th scope="row">One steward</th><td>0</td><td>0</td><td>45</td></tr>
+          </tbody>
+        </table>
+        <p class="fine">The trials used GitHub deployment records. They did not measure release speed or production rollout. <a href="https://github.com/SethGammon/Citadel/blob/main/docs/CASE_STUDY_DEPLOY_STEWARD.md">Inspect all three trials ↗</a></p>
+        <details class="disclosure" id="deploy">
+          <summary>Replay a separate 15-PR queue</summary>
+          <p>One steward landed 15 changes in sequence. The earlier trial recorded 14 branch updates, 59 CI waits and 15 simulated deployments. This diagram illustrates the order without reproducing the polling delays.</p>
+          <div id="queue" aria-hidden="true"></div>
+          <div class="change-actions"><button id="land">Replay queue</button><span id="landed" role="status">0 of 15 merged</span><a href="https://github.com/SethGammon/Citadel/blob/main/docs/archive/LAB_REPORT.md">Trial report ↗</a></div>
+        </details>
+        <details class="disclosure" id="operation-fork">
+          <summary>Remove a verification record</summary>
+          <p>Two branches start at the same commit and fix the same authentication race in a test fixture. Both pass the same two checks. What happens if one result disappears?</p>
+          <div class="evidence-pair">
+            <span>Claude Code <b>2 / 2 verified</b></span>
+            <span>Codex <b id="codex-proof">2 / 2 verified</b></span>
+          </div>
+          <div class="change-actions"><button id="evidence-toggle" aria-pressed="false">Remove record</button><span id="verdict-proof" role="status">Verified tie. Both branches passed.</span></div>
+          <a class="text-link" href="operation-control.html">Read the operation study →</a>
+        </details>
+        <details class="disclosure">
+          <summary>More tests and their limits</summary>
+          <ul class="receipts">
+            <li><a href="https://github.com/SethGammon/Citadel/blob/main/docs/GOLDEN_PATH.md">30/30 scripted journeys</a> covered installation through rollback on three operating systems in v1.1.0. They used deterministic agents.</li>
+            <li><a href="https://github.com/SethGammon/Citadel/blob/main/docs/DASHBOARD_SPEC.md">Missing telemetry</a> leaves the dashboard result unknown. The demonstration tests source health.</li>
+            <li><a href="guide.html#resume">Campaign files</a> retain plans and decisions. A new session still needs the current state of the project.</li>
+            <li><a href="https://github.com/SethGammon/Citadel/releases/tag/v1.4.5">Release checksums</a> establish archive integrity. Verify the installed plugin in your own repository.</li>
+            <li><a href="evidence.html">Three of 16 outside tasks passed</a> under the controller and two with direct Claude. The study could not support a general savings claim.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+    <section id="install-section" class="setup" aria-labelledby="setup-title">
+      <div class="wrap setup-grid">
+        <div class="setup-intro">
+          <a class="setup-version" href="https://github.com/SethGammon/Citadel/releases/tag/v1.4.5">Release v1.4.5 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></a>
+          <h2 id="setup-title">Install <em>Citadel.</em></h2>
+          <p>Choose one agent. Use a Git repository, Node.js 22 or newer and your agent’s CLI. The first example uses a failing test.</p>
+          <aside class="setup-trust">
+            <h3>Before you install</h3>
+            <p>Citadel runs with your agent’s permissions. Keep your sandbox and approval settings in place. Review the hooks before trusting them.</p>
+            <div><a href="guide.html#permissions">What changes</a><a href="guide.html#remove">Remove or roll back</a></div>
+          </aside>
+          <a class="setup-link" href="guide.html#first-task">Read the guide <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></a>
+        </div>
+        <div class="setup-steps">
+          <div class="runtime-tabs" role="tablist" aria-label="Choose your coding agent">
+            <button type="button" class="runtime-tab" id="runtime-tab-claude" role="tab" aria-selected="true" aria-controls="runtime-panel-claude" tabindex="0" data-runtime="claude">Claude Code</button>
+            <button type="button" class="runtime-tab" id="runtime-tab-codex" role="tab" aria-selected="false" aria-controls="runtime-panel-codex" tabindex="-1" data-runtime="codex">OpenAI Codex</button>
+          </div>
+        <div class="setup-path" id="runtime-panel-claude" role="tabpanel" aria-labelledby="runtime-tab-claude" data-runtime-path="claude">
+          <div class="setup-step">
+            <h3>Install from your terminal</h3>
+            <div class="setup-code">
+              <div class="setup-row">
+                <code id="claude-marketplace">claude plugin marketplace add SethGammon/Citadel@v1.4.5 --scope local</code>
+                <button class="install-copy" type="button" data-copy="claude-marketplace" aria-label="Copy Claude Code marketplace command">Copy</button>
+              </div>
+              <div class="setup-row">
+                <code id="claude-plugin">claude plugin install citadel@citadel-local --scope local</code>
+                <button class="install-copy" type="button" data-copy="claude-plugin" aria-label="Copy Claude Code install command">Copy</button>
+              </div>
+            </div>
+            <p class="setup-feedback" role="status" data-hint="Run the two commands in order.">Run the two commands in order.</p>
+          </div>
+          <div class="setup-step">
+            <h3>Open Claude Code</h3>
+            <p>Already open? Run <code>/reload-plugins</code>. For project hooks, run <code>/do setup</code>, start a fresh session and inspect <code>/hooks</code>.</p>
+          </div>
+          <div class="setup-step">
+            <h3>Give Claude Code one failing test</h3>
+            <div class="setup-code">
+              <div class="setup-row">
+                <code id="first-request">/do Fix one failing test.
+Reproduce it first or stop.
+Keep all existing assertions.
+Run the related tests.
+Show the before and after.
+Leave changes local for review.</code>
+                <button class="install-copy" type="button" data-copy="first-request" aria-label="Copy Claude Code first request">Copy</button>
+              </div>
+            </div>
+            <p class="setup-feedback" role="status" data-hint="Paste the request into Claude Code.">Paste the request into Claude Code.</p>
+          </div>
+          <div class="setup-next">
+            <p><strong>Check the diff and both test results.</strong> Run <code>/session-handoff</code> for a summary. Copy the handoff text into your next session.</p>
+          </div>
+        </div>
+        <div class="setup-path" id="runtime-panel-codex" role="tabpanel" aria-labelledby="runtime-tab-codex" data-runtime-path="codex" hidden>
+          <div class="setup-step">
+            <h3>Install from your terminal</h3>
+            <div class="setup-code">
+              <div class="setup-row">
+                <code id="codex-marketplace">codex plugin marketplace add SethGammon/Citadel --ref v1.4.5</code>
+                <button class="install-copy" type="button" data-copy="codex-marketplace" aria-label="Copy OpenAI Codex marketplace command">Copy</button>
+              </div>
+              <div class="setup-row">
+                <code id="codex-plugin">codex plugin add citadel@citadel-local</code>
+                <button class="install-copy" type="button" data-copy="codex-plugin" aria-label="Copy OpenAI Codex install command">Copy</button>
+              </div>
+            </div>
+            <p class="setup-feedback" role="status" data-hint="Run the two commands in order.">Run the two commands in order.</p>
+          </div>
+          <div class="setup-step">
+            <h3>Open OpenAI Codex</h3>
+            <p>Start a new task in this repository. Open <code>/hooks</code> to inspect the bundled Citadel hooks.</p>
+          </div>
+          <div class="setup-step">
+            <h3>Give OpenAI Codex one failing test</h3>
+            <div class="setup-code">
+              <div class="setup-row">
+                <code id="first-request-codex">$citadel.do Fix one failing test.
+Reproduce it first or stop.
+Keep all existing assertions.
+Run the related tests.
+Show the before and after.
+Leave changes local for review.</code>
+                <button class="install-copy" type="button" data-copy="first-request-codex" aria-label="Copy OpenAI Codex first request">Copy</button>
+              </div>
+            </div>
+            <p class="setup-feedback" role="status" data-hint="Paste the request into OpenAI Codex.">Paste the request into OpenAI Codex.</p>
+          </div>
+          <div class="setup-next">
+            <p><strong>Check the diff and both test results.</strong> Use <code>$citadel.session-handoff</code> for a summary. Copy the handoff text into your next task.</p>
+          </div>
+        </div>
+          <a class="setup-link" href="guide.html#resume">Resuming a registered campaign? <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></a>
         </div>
       </div>
     </section>
@@ -403,7 +526,7 @@
         <details>
           <summary>How does a handoff work?</summary>
           <p>For a single task, ask for a summary of the change, what passed, and what still needs checking. Copy the handoff into a new session. Longer projects can save a campaign file under <code>.planning/campaigns/</code> so the next session can read the plan and check its progress.</p>
-          <a href="CAMPAIGNS.md" class="text-link">Campaign guide <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          <a href="guide.html#resume" class="text-link">Campaign guide <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </details>
         <details>
           <summary>What comes with the full source?</summary>
@@ -417,15 +540,17 @@
     <div class="end-inner">
       <div><a class="site-brand" href="index.html"><img src="assets/keep.svg" width="40" height="42" alt="">Citadel</a><p>Open source under the <a href="https://github.com/SethGammon/Citadel/blob/main/LICENSE">MIT license</a>.<br>Built by <a href="https://github.com/SethGammon">Seth Gammon</a>.</p></div>
       <div><strong>Get started</strong>
+        <a href="guide.html">Documentation</a>
         <a href="index.html#install-section">Installation</a>
-        <a href="walkthrough.html">Video walkthrough</a>
+        <a href="walkthrough.html">Guided tour</a>
+        <a href="index.html#fleet">Fleet example</a>
         <a href="index.html#inspect-pr">PR inspector</a>
       </div>
       <div><strong>Research</strong>
         <a href="evidence.html">Evidence index</a>
         <a href="operation-control.html">Operation Proof</a>
         <a href="optimizer.html">Optimizer Proof</a>
-        <a href="research.html">Research program</a>
+        <a href="research.html">Research archive</a>
       </div>
       <div><strong>Project</strong>
         <a href="https://github.com/SethGammon/Citadel">GitHub <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
@@ -435,186 +560,9 @@
       </div>
     </div>
   </footer>
+  <script src="assets/recovery-trace.js"></script>
+  <script src="assets/recovery.js"></script>
   <script>
-    const storyScenarios = {
-      campaign: [
-        ['Request','request received','Start an authentication overhaul','Describe the outcome and let the agent choose the workflow.','/do rework authentication across the application','Example request. No agent runs on this page.',{'request.txt':'rework authentication across the application'}],
-        ['Route','tier 3 selected','The agent chooses a campaign for multi-session work','Pattern, active-state, and keyword checks do not resolve the request. The runtime agent selects Archon because the work spans files and sessions.','Tier 0  no exact command\nTier 1  no active campaign\nTier 2  no registered skill candidate\nTier 3  → Archon','Illustrative semantic decision, not a route computed by this page.',{'routing.json':'{\n  "scope": "application",\n  "complexity": 4,\n  "persistence": true,\n  "route": "archon"\n}'}],
-        ['Contract','state written','Save the plan in the repository','Direction, phases, end conditions, decisions, and the next action are written before long-running work advances.','Created .planning/campaigns/auth-overhaul.md\nPhase 1: map boundary\nPhase 2: implement rotation\nPhase 3: verify security\nPhase 4: package handoff','Campaign contract: docs/CAMPAIGNS.md', {'.planning/campaigns/auth-overhaul.md':'status: active\ncurrent_phase: 2\n\n✓ map current auth boundary\n→ implement token rotation\n○ verify security\n○ package handoff','.planning/discoveries/auth-boundary.md':'Decision: keep the old session path available until verification passes.'}],
-        ['Verify','evidence recorded','Check each claim against a source','Tests and source health update the contract. A missing source remains unknown instead of becoming a pass.','rotation-tests     PASS\nboundary-map       PASS\nexternal-review    BLOCKED\nproduction-source  UNKNOWN','Evidence contract: docs/DASHBOARD_SPEC.md',{'.planning/campaigns/auth-overhaul.md':'rotation-tests: pass\nboundary-map: pass\nexternal-review: blocked\nproduction-telemetry: unknown'}],
-        ['Close','conversation closed','Close the session with a written handoff','Chat context disappears. Campaign state, decisions, evidence, and the next action remain in repository files.','SESSION A CLOSED\n\nChat context: discarded\nRepository state: preserved','Deterministic representation of file-backed campaign state.',{'.planning/handoffs/latest.md':'Completed: token rotation implementation\nNext: independent security verification\nRisk: old session path must remain available'}],
-        ['Resume','fresh process restored','A fresh session knows what comes next','The next agent reads the active campaign and restores the next useful action without relying on the previous conversation.','FRESH SESSION\n\n/do next\n→ Resume auth-overhaul\n→ Next: independent security verification','Operating-loop proof: docs/OPERATING_LOOP_PROOF.md',{'.planning/campaigns/auth-overhaul.md':'status: active\ncurrent_phase: 3\nnext_action: independent security verification','.planning/handoffs/latest.md':'The next session continues from this file-backed handoff.'}]
-      ],
-      review: [
-        ['Request','request received','A focused review stays focused','The request names a known workflow and does not need campaign machinery.','/do review the authentication module','Generated candidate visualization; the page does not execute a router.',{'request.txt':'review the authentication module'}],
-        ['Route','tier 2 candidate','Known language narrows the runtime decision','The registered review keyword produces candidate evidence. The runtime agent still checks active state, project skills, intent, and activation before dispatch.','Tier 0  no exact command\nTier 1  runtime-only\nTier 2  candidate: /review\nTier 3  semantic confirmation required','Illustrative runtime decision, not a route computed by this page.',{'routing.json':'{ "keyword": "review", "candidate": "/review", "final": false }'}],
-        ['Inspect','five passes running','The workflow applies a bounded review contract','Correctness, security, performance, readability, and consistency run against the named scope.','correctness   PASS\nsecurity      1 issue\nperformance   PASS\nreadability   2 notes\nconsistency   PASS','skills/review/SKILL.md',{'.planning/handoffs/review.md':'Scope: src/auth/\nBlocking: token expiry unchecked\nNotes: 2 style findings'}],
-        ['Verify','evidence recorded','Findings point to files and verification','The handoff distinguishes blocking findings from notes and records whether tests regressed.','3 findings\n1 blocking security issue\n0 test regressions','skills/review/SKILL.md',{'.planning/handoffs/review.md':'Blocking: verify token expiry before merge\nTests: no regressions detected'}]
-      ],
-      fleet: [
-        ['Request','request received','Platform-wide work earns parallel coordination','The objective spans independent areas and can benefit from isolated work.','/do migrate the platform to TypeScript strict mode','Illustrative scenario input; the page does not execute a router.',{'request.txt':'migrate the platform to TypeScript strict mode'}],
-        ['Route','/fleet --quick selected','Runtime scope and parallelism select Fleet','After active-state, project-skill, and semantic checks, the runtime agent may choose coordinated waves instead of several operator-managed terminals.','scope: platform\ncomplexity: 5\nparallel: true\nroute: /fleet --quick','Illustrative runtime decision, not a route computed by this page.',{'.planning/fleet/session.json':'{ "objective": "strict mode", "wave": 1, "agents": 3 }'}],
-        ['Isolate','three worktrees ready','Each agent owns an isolated worktree','API, components, and utilities advance independently without sharing one branch.','Agent A  wt-fleet-api\nAgent B  wt-fleet-components\nAgent C  wt-fleet-utils','docs/worktree-isolation.md',{'.planning/fleet/session.json':'A: wt-fleet-api\nB: wt-fleet-components\nC: wt-fleet-utils'}],
-        ['Relay','discovery shared','One discovery changes the rest of the wave','Agent A finds shared implicit casts. Citadel relays the discovery before the next wave compounds it.','Agent A discovered 12 implicit any casts\n→ relayed to Agents B and C','docs/FLEET.md',{'.planning/discoveries/shared-types.md':'12 implicit any casts found in shared types. Apply before Wave 2.'}],
-        ['Merge','two merged, one blocked','Conflict remains visible instead of becoming green','Two worktrees merge. One conflict stays pending for reconciliation.','Agent A  MERGED\nAgent B  MERGED\nAgent C  BLOCKED: shared type conflict','docs/FLEET.md',{'.planning/fleet/session.json':'A: merged\nB: merged\nC: blocked\nreason: shared type conflict'}]
-      ],
-      evidence: [
-        ['Healthy','sources present','Evidence begins with named sources','Citadel can show a passing state because the expected verification and telemetry sources are present.','tests             PASS\nhandoff           PRESENT\ntelemetry source  HEALTHY\nstatus            VERIFIED','docs/DASHBOARD_SPEC.md',{'.planning/evidence/receipt.json':'{\n  "tests": "pass",\n  "handoff": "present",\n  "telemetry": "healthy",\n  "status": "verified"\n}'}],
-        ['Remove','source removed','Now remove the telemetry source','The challenge changes the source state itself. It does not toggle a decorative warning.','REMOVE .planning/telemetry/agent-runs.jsonl','Controlled deterministic challenge. No local file is actually deleted.',{'.planning/evidence/receipt.json':'expected_source: .planning/telemetry/agent-runs.jsonl\nobserved: absent'}],
-        ['Unknown','certainty refused','Missing evidence becomes unknown','Citadel refuses to infer success from silence. The missing source is named and the status remains unresolved.','tests             PASS\nhandoff           PRESENT\ntelemetry source  ABSENT\nstatus            UNKNOWN','docs/DASHBOARD_SPEC.md',{'.planning/evidence/receipt.json':'{\n  "telemetry": "unknown",\n  "reason": "expected source absent",\n  "status": "unknown"\n}'}],
-        ['Restore','source restored','Restore the source and verify again','The status can advance only after the source returns and the evidence is evaluated.','RESTORE telemetry source\nVERIFY schema and latest event\nstatus  VERIFIED','Controlled deterministic challenge.',{'.planning/telemetry/agent-runs.jsonl':'{"event":"verification","status":"pass","schema":1}','.planning/evidence/receipt.json':'status: verified\nsource: healthy'}]
-      ],
-      deploy: [
-        ['Queue','15 PRs ready','Fifteen PRs enter one protected landing lane','Other agents can keep producing, but one steward owns the serialized path through main, CI and simulated deployment.','queued: 15\nlanded: 0\nmainline lease: steward','public deploy-steward proof repository',{'.agent-steward/queue.json':'queued: pr-1 through pr-15\npolicy: one landing candidate at a time'}],
-        ['Update','branches refreshed','Fourteen stale branches update against moving main','After the first merge, each remaining branch must absorb the new mainline before its checks can be trusted.','branch updates  14\nrepair tasks     0','retained steward receipt',{'.planning/live-proof/receipt.json':'updatedBranchEvents: 14\nrepairEvents: 0'}],
-        ['Wait','CI remains the gate','The steward waits instead of guessing','Fifty-nine waits represent real mergeability and CI polling. Waiting is visible operating work, not a hidden delay.','CI waits  59\nforced merges  0\nbypasses       0','retained steward receipt',{'.planning/live-proof/receipt.json':'waitingEvents: 59\npolicyBypasses: 0'}],
-        ['Land','15 merged in the trial','Every PR clears the serialized lane','All fifteen PRs merged in this earlier public stress test. The deployment step used a simulation.','PRs       15 / 15 merged\ndeploys   15 / 15 simulated\nupdates   14\nCI waits  59\nrepairs   0','github.com/SethGammon/agents-md-deploy-steward-proof',{'.planning/live-proof/receipt.json':'mergedPrs: 15\ndeploys: 15\nupdatedBranchEvents: 14\nwaitingEvents: 59\nrepairEvents: 0'}]
-      ]
-    };
-
-    let storyScenario = 'campaign';
-    let storyIndex = 0;
-    let storyTimer = null;
-    let storySelectedFile = null;
-
-    function storyRender() {
-      const steps = storyScenarios[storyScenario];
-      const step = steps[storyIndex];
-      const timeline = document.getElementById('story-timeline');
-      if (!timeline) return;
-      timeline.innerHTML = '<div class="story-timeline-label">Steps</div>' + steps.map((item, index) => {
-        const state = index < storyIndex ? 'complete' : index === storyIndex ? 'active' : '';
-        const marker = index < storyIndex ? '✓' : String(index + 1);
-        return `<button type="button" data-step="${index}" aria-current="${index === storyIndex ? 'step' : 'false'}" class="story-step ${state}"><span class="story-step-dot">${marker}</span><span class="story-step-name">${item[0]}</span></button>`;
-      }).join('');
-      document.getElementById('story-status').textContent = step[1];
-      document.getElementById('story-stage-title').textContent = step[2];
-      document.getElementById('story-stage-copy').textContent = step[3];
-      document.getElementById('story-command').textContent = step[4];
-      document.getElementById('story-source').textContent = `Source: ${step[5]}`;
-      document.getElementById('story-progress-bar').style.width = `${((storyIndex + 1) / steps.length) * 100}%`;
-      const files = Object.keys(step[6]);
-      if (!storySelectedFile || !step[6][storySelectedFile]) storySelectedFile = files[0];
-      document.getElementById('story-file-tabs').innerHTML = files.map(file => `<button class="story-file-tab" role="tab" aria-controls="story-file" tabindex="${file === storySelectedFile ? 0 : -1}" aria-selected="${file === storySelectedFile}" data-story-file="${file}">${file}</button>`).join('');
-      document.getElementById('story-file').textContent = step[6][storySelectedFile];
-      document.querySelectorAll('[data-story-file]').forEach(button => button.addEventListener('click', () => { storyStop(); storySelectedFile = button.dataset.storyFile; storyRender(); document.querySelector('[data-story-file][aria-selected="true"]').focus({ preventScroll: true }); }));
-      document.getElementById('story-prev').disabled = storyIndex === 0;
-      document.getElementById('story-next').disabled = storyIndex === steps.length - 1;
-    }
-
-    function storyStop() {
-      if (storyTimer) clearInterval(storyTimer);
-      storyTimer = null;
-      const play = document.getElementById('story-play');
-      if (play) play.textContent = 'Play';
-    }
-
-    function storyPlay() {
-      if (storyTimer) { storyStop(); return; }
-      if (storyIndex === storyScenarios[storyScenario].length - 1) { storyIndex = 0; storySelectedFile = null; storyRender(); }
-      document.getElementById('story-play').textContent = 'Pause';
-      storyTimer = setInterval(() => {
-        const last = storyScenarios[storyScenario].length - 1;
-        if (storyIndex >= last) { storyStop(); return; }
-        storyIndex += 1;
-        storySelectedFile = null;
-        storyRender();
-        if (storyIndex === last) storyStop();
-      }, 5000);
-    }
-
-    function renderOperationFork(mode) {
-      const codex = document.querySelector('[data-fork-runtime="codex"]');
-      const verdict = document.getElementById('operation-fork-verdict');
-      if (!codex || !verdict) return;
-      const missing = mode === 'missing';
-      codex.classList.toggle('is-unknown', missing);
-      codex.querySelector('.operation-fork-runtime-state').textContent = missing ? 'unknown' : 'verified';
-      codex.querySelector('[data-fork-evidence]').textContent = missing ? '0/2' : '2/2';
-      verdict.classList.toggle('is-unknown', missing);
-      verdict.querySelector('strong').textContent = missing ? 'Insufficient evidence' : 'Verified tie';
-      verdict.querySelector('span').textContent = missing
-        ? 'Only one branch has a complete record. Citadel cannot select a winner.'
-        : 'Both branches satisfy the shared verifier. Neither speed nor cost breaks the tie.';
-      document.querySelectorAll('[data-fork-mode]').forEach(button => {
-        button.setAttribute('aria-pressed', String(button.dataset.forkMode === mode));
-      });
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('[data-story-scenario]').forEach(button => button.addEventListener('click', () => {
-        storyStop();
-        storyScenario = button.dataset.storyScenario;
-        storyIndex = 0;
-        storySelectedFile = null;
-        document.querySelectorAll('[data-story-scenario]').forEach(item => {
-          item.tabIndex = item === button ? 0 : -1;
-          item.setAttribute('aria-selected', String(item === button));
-        });
-        storyRender();
-      }));
-      document.getElementById('story-prev').addEventListener('click', () => { storyStop(); storyIndex = Math.max(0, storyIndex - 1); storySelectedFile = null; storyRender(); });
-      document.getElementById('story-next').addEventListener('click', () => { storyStop(); storyIndex = Math.min(storyScenarios[storyScenario].length - 1, storyIndex + 1); storySelectedFile = null; storyRender(); });
-      document.getElementById('story-reset').addEventListener('click', () => { storyStop(); storyIndex = 0; storySelectedFile = null; storyRender(); });
-      document.getElementById('story-play').addEventListener('click', storyPlay);
-      document.querySelectorAll('[data-runtime]').forEach(tab => tab.addEventListener('click', () => {
-        const runtime = tab.dataset.runtime;
-        document.querySelectorAll('[data-runtime]').forEach(item => {
-          item.setAttribute('aria-selected', String(item === tab));
-          item.tabIndex = item === tab ? 0 : -1;
-        });
-        document.querySelectorAll('[data-runtime-path]').forEach(path => { path.hidden = path.dataset.runtimePath !== runtime; });
-      }));
-      document.querySelectorAll('.runtime-tabs, .story-scenarios, .story-file-tabs').forEach(tablist => tablist.addEventListener('keydown', event => {
-        if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
-        const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
-        const current = Math.max(0, tabs.indexOf(document.activeElement));
-        const next = event.key === 'ArrowRight' ? (current + 1) % tabs.length : (current - 1 + tabs.length) % tabs.length;
-        event.preventDefault();
-        tabs[next].focus();
-        tabs[next].click();
-      }));
-      document.querySelectorAll('[data-copy]').forEach(button => {
-        let timer;
-        const label = button.querySelector('.final-cta-copy');
-        const target = document.getElementById(button.dataset.copy);
-        const notice = document.createElement('div');
-        notice.className = 'install-note';
-        notice.setAttribute('role', 'status');
-        const row = button.closest('.install-code-row') || button;
-        row.after(notice);
-        button.addEventListener('click', async () => {
-          clearTimeout(timer);
-          try {
-            await navigator.clipboard.writeText(target.textContent.trim());
-            button.classList.add('is-copied');
-            if (label) label.textContent = 'copied';
-            else button.textContent = 'Copied';
-            notice.textContent = 'Copied to clipboard.';
-          } catch {
-            button.classList.remove('is-copied');
-            (label || button).textContent = 'Copy';
-            const range = document.createRange();
-            range.selectNodeContents(target);
-            const selection = window.getSelection();
-            selection.removeAllRanges();
-            selection.addRange(range);
-            notice.textContent = 'Clipboard unavailable. Copy the selected command manually.';
-          }
-          timer = setTimeout(() => {
-            button.classList.remove('is-copied');
-            if (label) label.textContent = 'copy';
-            else button.textContent = 'Copy';
-            notice.textContent = '';
-          }, 3000);
-        });
-      });
-      document.querySelectorAll('[data-fork-mode]').forEach(button => button.addEventListener('click', () => {
-        renderOperationFork(button.dataset.forkMode);
-      }));
-      storyRender();
-    });
-
     // ─── Routing logic ─────────────────────────────────────────────────────
     // <!-- BEGIN GENERATED: exact-command-data -->
     const TIER0 = [
@@ -827,89 +775,8 @@
         'coordinate multiple repos',
       ],
     };
-    const input = document.getElementById('cmd-input');
-    const historyItems = [];
-    let historyIndex = -1;
-    function preview(record = false) {
-      const task = input.value.trim();
-      const result = route(task);
-      const title = result.final ? result.tool
-        : result.candidates.length ? result.candidates.join(' · ')
-        : result.tier === 0 ? 'Check your project scripts' : 'Agent judgment needed';
-      document.getElementById('route-title').textContent = task ? title : 'Try a task above';
-      document.getElementById('route-reason').textContent = !task ? 'Choose an example or type a request.'
-        : result.candidates.length ? 'These skills match words in your request. Your agent checks the context before choosing a workflow.'
-        : result.tier === 3 ? 'No exact command or skill keyword matched. The agent will need to interpret the request.'
-        : result.desc;
-      if (record && task && historyItems[0] !== task) {
-        historyItems.unshift(task);
-        historyItems.length = Math.min(20, historyItems.length);
-        historyIndex = -1;
-      }
-    }
-    document.getElementById('preview-form').addEventListener('submit', event => {
-      event.preventDefault();
-      preview(true);
-    });
-    input.addEventListener('input', () => {
-      historyIndex = -1;
-      document.getElementById('route-title').textContent = '';
-      document.getElementById('route-reason').textContent = 'Press Enter to preview your task.';
-    });
-    input.addEventListener('keydown', event => {
-      if (event.key === 'Escape') historyIndex = -1;
-      else if (event.key === 'ArrowUp') historyIndex = Math.min(historyItems.length - 1, historyIndex + 1);
-      else if (event.key === 'ArrowDown') historyIndex = Math.max(-1, historyIndex - 1);
-      else return;
-      event.preventDefault();
-      input.value = historyItems[historyIndex] || '';
-      preview();
-    });
-    document.querySelectorAll('[data-pool]').forEach(button => {
-      const pool = POOLS[button.dataset.pool];
-      let next = 0;
-      button.addEventListener('click', () => {
-        if (pool[next] === input.value) next = (next + 1) % pool.length;
-        input.value = pool[next];
-        preview(true);
-      });
-    });
-    document.querySelectorAll('[data-journey]').forEach(link => link.addEventListener('click', () => {
-      document.querySelector('[data-story-scenario="' + link.dataset.journey + '"]').click();
-    }));
-    document.getElementById('story-timeline').addEventListener('click', event => {
-      const step = event.target.closest('[data-step]');
-      if (!step) return;
-      storyStop();
-      storyIndex = Number(step.dataset.step);
-      storySelectedFile = null;
-      storyRender();
-      document.querySelector('[aria-current="step"]').focus({ preventScroll: true });
-    });
-    document.querySelectorAll('[data-story-scenario][aria-selected="false"]').forEach(tab => { tab.tabIndex = -1; });
-    const guide = document.getElementById('skill-guide');
-    document.querySelector('[href="#skill-guide"]').addEventListener('click', () => {
-      guide.querySelector('details').open = true;
-    });
-    const search = document.getElementById('skill-search');
-    const skills = [...guide.querySelectorAll('.catalog li')];
-    const descriptions = new Map(TIER2.map(item => [item.skill, item.desc]));
-    skills.forEach(item => {
-      const description = descriptions.get(item.textContent);
-      if (description) item.querySelector('a').title = description;
-    });
-    search.addEventListener('input', () => {
-      const query = search.value.trim().toLowerCase();
-      let count = 0;
-      for (const item of skills) {
-        const description = descriptions.get(item.textContent) || '';
-        item.hidden = !(item.textContent + ' ' + description).toLowerCase().includes(query);
-        if (!item.hidden) count++;
-      }
-      document.getElementById('skill-count').textContent = query ? count + (count === 1 ? ' match' : ' matches') : '';
-    });
-    preview(true);
   </script>
-  <script src="site-system.js?v=20261211-1"></script>
+  <script src="assets/workbench.js"></script>
+  <script src="site-system.js?v=20261211-2"></script>
 </body>
 </html>
