@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220">
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-labelledby="card-archon-title">
+  <title id="card-archon-title">Archon (/archon). Breaks work into phases with clear goals. Checks results before moving to the next phase. Saves progress so you can resume in another session.</title>
   <defs>
     <linearGradient id="ca-bg" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
       <stop offset="0%" stop-color="#0a0e14"/>
@@ -72,7 +73,7 @@
   <text x="134" y="56" class="ca-sans" font-size="28" font-weight="900" fill="#e6edf3" letter-spacing="4">ARCHON</text>
 
   <!-- Role -->
-  <text x="134" y="76" class="ca-mono" font-size="10" fill="#f0883e" letter-spacing="2.5" opacity="0.85">AUTONOMOUS STRATEGIST</text>
+  <text x="134" y="76" class="ca-mono" font-size="10" fill="#f0883e" letter-spacing="2.5" opacity="0.85">CAMPAIGN PLANNER</text>
 
   <!-- Invoke badge -->
   <rect x="134" y="84" width="80" height="18" rx="9" fill="#160d02" stroke="#f0883e" stroke-width="1" stroke-opacity="0.5"/>
@@ -83,11 +84,11 @@
 
   <!-- Bullets -->
   <circle cx="136" cy="134" r="3.5" fill="#f0883e" opacity="0.85"/>
-  <text x="149" y="138" class="ca-sans" font-size="13" fill="#c9d1d9">Campaigns that survive across sessions</text>
+  <text x="149" y="138" class="ca-sans" font-size="13" fill="#c9d1d9">Breaks work into phases with clear goals</text>
 
   <circle cx="136" cy="160" r="3.5" fill="#f0883e" opacity="0.85"/>
-  <text x="149" y="164" class="ca-sans" font-size="13" fill="#c9d1d9">Self-corrects direction every 2 phases</text>
+  <text x="149" y="164" class="ca-sans" font-size="13" fill="#c9d1d9">Checks results before moving to the next phase</text>
 
   <circle cx="136" cy="186" r="3.5" fill="#f0883e" opacity="0.85"/>
-  <text x="149" y="190" class="ca-sans" font-size="13" fill="#c9d1d9">State written to disk · never lost</text>
+  <text x="149" y="190" class="ca-sans" font-size="13" fill="#c9d1d9">Saves progress so you can resume in another session</text>
 </svg>

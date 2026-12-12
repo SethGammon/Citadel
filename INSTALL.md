@@ -26,9 +26,10 @@ codex plugin marketplace add SethGammon/Citadel --ref v1.4.5
 codex plugin add citadel@citadel-local
 ```
 
-Start a new Codex task and review the installed hooks through `/hooks` when
-Codex asks. That native trust decision is intentional; Citadel must not bypass
-or duplicate it.
+Check `codex plugin list --json` for the installed version. Start a new
+Codex task in your repository, review the installed commands through
+`/hooks` and try `$citadel.do review README.md`. Where this guide uses
+`/do`, select Citadel's `do` skill in Codex.
 
 ### Claude Code
 
@@ -38,7 +39,15 @@ claude plugin install citadel@citadel-local --scope local
 ```
 
 Use `/reload-plugins` if Claude Code is already open. Local scope makes the
-plugin available only for you in this repository.
+plugin available only for you in this repository. Try `/do review README.md`
+to check that the skill loads.
+
+**For project hooks**, run `/do setup` from the target repository. The
+marketplace commands above register the plugin but leave Citadel's project
+hooks unconfigured on a fresh checkout. Setup writes resolved commands to
+`.claude/settings.json`. Open a fresh Claude Code session and inspect
+`/hooks` before relying on them. If that file is already tracked, review
+the diff and keep machine-specific paths out of commits.
 
 ### Prefer to have your agent install it?
 
@@ -68,8 +77,11 @@ platform installer rather than recreate a package manager from prose.
 
 ## Manual Install
 
-Run the commands below from the project you want Citadel to manage. Do not run
-them from the extracted Citadel directory unless Citadel itself is the target.
+Use this route if you need to inspect the archive or keep a record of
+project changes for rollback and removal. The archive contains a smaller
+skill set than the tagged repository. Download and extract it in a new
+directory **outside** the project, then switch to the project for adoption.
+Replace `X.Y.Z` throughout with the chosen release number.
 
 ### Acquire and verify a stable release
 
@@ -93,23 +105,35 @@ $citadelManifest = (Get-Content "${citadelArchive}.manifest.json" -Raw | Convert
 if ($citadelActual -ne $citadelSidecar -or $citadelActual -ne $citadelManifest) { throw 'Citadel release digest mismatch' }
 ```
 
-After that check succeeds, Windows users can extract, verify, and enter the
-supported governed lifecycle without translating Bash paths:
+After the digest check succeeds, extract and verify the archive in PowerShell.
+Replace the target path with your repository's absolute path.
 
 ```powershell
 tar -xzf "$citadelArchive"
+if ($LASTEXITCODE -ne 0) { throw 'Citadel extraction failed' }
 $env:CITADEL_ROOT = (Resolve-Path '.\citadel-X.Y.Z').Path
 node "$env:CITADEL_ROOT\scripts\release-verify.js" "$citadelArchive" --ref vX.Y.Z --version X.Y.Z
+if ($LASTEXITCODE -ne 0) { throw 'Citadel verification failed' }
 
-Set-Location 'C:\absolute\path\to\target-project'
+Set-Location -LiteralPath 'C:\absolute\path\to\target-project' -ErrorAction Stop
 node "$env:CITADEL_ROOT\scripts\adopt.js" plan "$env:CITADEL_ROOT" --target . --project-runtime codex --out ..\citadel-adoption.plan.json --json
-node "$env:CITADEL_ROOT\scripts\adopt.js" apply ..\citadel-adoption.plan.json --confirm <plan-token> --json
+if ($LASTEXITCODE -ne 0) { throw 'Citadel adoption plan failed' }
+```
+
+Review the proposed changes. To proceed, replace `TOKEN` with the value of
+`confirmation.token` in the plan JSON. Keep the plan outside the target repository.
+
+```powershell
+node "$env:CITADEL_ROOT\scripts\adopt.js" apply ..\citadel-adoption.plan.json --confirm TOKEN --json
+if ($LASTEXITCODE -ne 0) { throw 'Citadel adoption failed' }
 node "$env:CITADEL_ROOT\scripts\adopt.js" doctor --target . --json
+if ($LASTEXITCODE -ne 0) { throw 'Citadel adoption check failed' }
 node "$env:CITADEL_ROOT\scripts\install.js" --runtime codex --install
 ```
 
 Use `--project-runtime claude` plus the Claude installer flags shown below when
-Claude Code is the intended runtime.
+Claude Code is the intended runtime. After successful registration, skip to
+[First Run](#first-run).
 
 On Linux or macOS, verify the sidecar with `sha256sum -c` (or compare
 `shasum -a 256` output on macOS), then independently compare the result with
@@ -157,18 +181,20 @@ node "$CITADEL_ROOT/scripts/adopt.js" plan "$CITADEL_ROOT" \
   --json
 ```
 
-Write the plan outside the target repository. Creating a plan inside the target
+Use a fresh filename outside the target repository. Existing plans are
+never overwritten. Creating a plan inside the target
 changes the target after its preflight snapshot and invalidates apply with
 `TARGET_DRIFT`.
 
 Use `--project-runtime claude` for Claude Code or
 `--project-runtime both` when both projections are intentional. Review the
 owned/shared footprint and every external registration whose removal evidence
-is `unknown`. Then apply the exact saved plan:
+is `unknown`. Replace `TOKEN` with the saved plan's `confirmation.token` before
+applying it.
 
 ```bash
 node "$CITADEL_ROOT/scripts/adopt.js" apply ../citadel-adoption.plan.json \
-  --confirm <plan-token> \
+  --confirm TOKEN \
   --json
 
 node "$CITADEL_ROOT/scripts/adopt.js" doctor --target . --json
@@ -207,28 +233,33 @@ node "$CITADEL_ROOT/scripts/install.js" --runtime claude --install --scope local
 claude
 ```
 
-The compatibility installer validates the marketplace, registers the extracted
-release, and installs **Citadel Harness** in local scope. Native plugin hooks are
-loaded by Claude Code; direct writes to `.claude/settings.json` require the
-separate advanced `--install-hooks` flag.
+The compatibility installer's `--install` flag validates the marketplace,
+registers the extracted release, installs the plugin **and runs the project
+hook installer**. It writes resolved commands to `.claude/settings.json`.
+Use `--install-hooks` alone to refresh just the hooks. The `--scope local`
+flag controls registration. It does not prevent project settings changes.
 
-Alternative manual install from inside Claude Code:
+For plugin registration alone, run these commands inside Claude Code.
 
 ```text
 /plugin marketplace add /absolute/path/to/citadel-X.Y.Z
 /plugin install citadel@citadel-local --scope local
 ```
 
-For a one-session trial without registering the marketplace:
+For a one-session trial without registering the marketplace, use the same
+verified directory.
 
 ```bash
 claude --plugin-dir "$CITADEL_ROOT"
 ```
 
+Neither of these alternatives runs the project hook installer. See the
+[Claude Code setup steps](#claude-code) if you want hooks.
+
 To preview what the installer would write without changing anything:
 
 ```bash
-node "$CITADEL_ROOT/scripts/install.js" --runtime claude --install --dry-run --json
+node "$CITADEL_ROOT/scripts/install.js" --runtime claude --install --scope local --dry-run --json
 ```
 
 The installer output names every Claude-specific external enable step and its
@@ -251,7 +282,7 @@ task and review Citadel through `/hooks`.
 To preview what the installer would write without changing anything:
 
 ```bash
-node "$CITADEL_ROOT/scripts/install.js" --runtime codex --dry-run --json
+node "$CITADEL_ROOT/scripts/install.js" --runtime codex --install --dry-run --json
 ```
 
 For a project where plugin installation is unavailable, use `--fallback` explicitly; it cannot be combined with plugin installation. `scripts/install-hooks-codex.js` is a legacy fallback-only hook path and must not be run alongside plugin-bundled hooks. Migration preserves unowned or modified project files for review.
@@ -261,17 +292,18 @@ observed or unknown status.
 
 ## First Run
 
-Start a fresh Claude Code or Codex task in your project and give Citadel a real
-request:
+Start a fresh task in your project. Replace `README.md` with a file that
+exists in the project if needed.
 
-```text
-/do review README.md
-```
+| Runtime | Request |
+|---|---|
+| Codex | `$citadel.do review README.md` |
+| Claude Code | `/do review README.md` |
 
-First-use state initializes automatically. Citadel reports `Needs You` only
-when the platform requires trust/reload or when an existing or shared setting
-would change. `/do setup` remains available later for optional profile, bundle,
-integration, and guided-tour customization; it is not an installation gate.
+The review checks skill availability. The `init-project` hook initializes
+session state when it runs. Check `/hooks` for the expected Citadel commands
+and resolve any trust prompts first. Use `/do setup` to configure a profile,
+choose bundles or install Claude project hooks.
 
 ### Setup modes
 
@@ -283,9 +315,10 @@ integration, and guided-tour customization; it is not an installation gate.
 - **Full Tour**: everything in Recommended, then offers separate plan/apply
   decisions for Parallel and Operations. Delivery remains off unless explicitly
   selected and supported.
-- **Express**: zero questions after invocation. It applies the Standard Core +
-  Persistence baseline, reconciles the effective receipt, installs the bounded
-  hook projection, and exits.
+- **Express**: skips mode selection and the demo. It applies the Standard
+  Core + Persistence baseline, reconciles the effective receipt and installs
+  the corresponding hooks. An existing archive can still trigger a restore
+  question.
 
 Run `/do setup --express` to skip mode selection entirely.
 
@@ -313,20 +346,12 @@ In all modes, setup:
 
 ### Route your first task
 
-```text
-/do review src/main.ts              # 5-pass code review
-/do generate tests for utils        # Tests that actually run
-/do preview build a caching layer   # Exact/candidate preflight only; no execution
-/do why is the login slow           # Root cause analysis
-/do refactor the auth module        # Safe multi-file refactoring
-```
-
-Or describe what you want in plain English and let the `/do` router pick the tool:
+Pick one request and replace sample paths with files in your repository.
 
 ```text
-/do fix the login bug
-/do what's wrong with the API
-/do build a caching layer
+/do review src/main.ts
+/do generate tests for utils
+/do preview build a caching layer
 ```
 
 Tier 0 is intentionally exact: `/do status` is deterministic only when the
@@ -355,7 +380,14 @@ Or let `/do` escalate automatically; it routes to orchestrators when the task re
 
 ## Verify
 
-From the Citadel clone:
+Check the plugin list in your runtime, review `/hooks` and try the request
+in [First Run](#first-run). If you used governed adoption, run
+`node "$CITADEL_ROOT/scripts/adopt.js" doctor --target . --json` from the
+target project to check the adoption record.
+
+### Contributor checks
+
+Run these only from a full Citadel source checkout.
 
 ```bash
 npm test
@@ -385,7 +417,8 @@ node scripts/golden-path.js --runtime codex --fixture scripts/fixtures/golden-pa
 These are isolated fixture runs, not proof of plugin registration or real-user
 timing.
 
-In your target project, success looks like this scaffold, created by the `init-project` hook on first session start:
+After setup and a successful session start, look for these files in the target
+project. The directories alone cannot prove a hook ran in this session.
 
 ```
 your-project/
@@ -404,25 +437,79 @@ your-project/
     agent-context/        # Rules injected into sub-agents
 ```
 
-The harness logs agent events, hook timing, and discovery compression to `.planning/telemetry/` in JSONL format. Logs never leave your machine.
+Citadel writes telemetry to `.planning/telemetry/` locally. Review
+[Privacy](PRIVACY.md) before sharing logs or committing project state.
 
 ## Update, rollback, restore, and leave
 
-All lifecycle mutations consume saved plans:
+### Remove a marketplace plugin
+
+If you also ran setup, review project changes **before** uninstalling.
+Preview `/unharness` while the skill is still available. For a governed
+adoption, use the leave plan below. Preserve work you want to keep and
+check for remaining Citadel hook commands in `.claude/settings.json`.
+Removing a plugin does not reverse separate project changes.
+
+Use the command for the runtime you installed.
+
+- [Codex](https://developers.openai.com/codex/cli/reference/) removes the
+  plugin from local configuration and cache. Check whether other projects
+  rely on it first.
+- [Claude Code](https://code.claude.com/docs/en/plugins-reference) uses the
+  original installation scope. Run the local command from the same repository.
+  The `--keep-data` flag preserves the plugin's data directory.
+
+```bash
+# Codex
+codex plugin remove citadel@citadel-local
+codex plugin list
+```
+
+```bash
+# Claude Code
+claude plugin uninstall citadel@citadel-local --scope local --keep-data
+claude plugin list
+```
+
+Open a fresh session and inspect `/hooks`. If Citadel still appears, check
+for a second installation or project-local hooks before editing shared
+settings. These commands leave marketplace registrations in place.
+
+### Manage a governed adoption
+
+Choose one operation below. Run its `plan` command first, review the changes,
+then substitute that plan's confirmation token for `TOKEN` in its `apply`
+command. For an update, set `CITADEL_NEXT_ROOT` to the verified next release
+directory and supply the matching migration file.
 
 ```bash
 node "$CITADEL_ROOT/scripts/adopt.js" update plan "$CITADEL_NEXT_ROOT" \
   --migration migration.json --target . --out ../citadel-update.plan.json --json
 node "$CITADEL_ROOT/scripts/adopt.js" update apply ../citadel-update.plan.json \
-  --confirm <plan-token> --json
+  --confirm TOKEN --json
+```
 
+```bash
 node "$CITADEL_ROOT/scripts/adopt.js" rollback plan \
   --target . --out ../citadel-rollback.plan.json --json
+node "$CITADEL_ROOT/scripts/adopt.js" rollback apply ../citadel-rollback.plan.json \
+  --confirm TOKEN --json
+```
 
+```bash
 node "$CITADEL_ROOT/scripts/adopt.js" leave plan \
   --target . --out ../citadel-leave.plan.json --json
 node "$CITADEL_ROOT/scripts/adopt.js" leave apply ../citadel-leave.plan.json \
-  --confirm <plan-token> --json
+  --confirm TOKEN --json
+```
+
+To restore, replace `../archive.json` with the archive path reported by leave.
+
+```bash
+node "$CITADEL_ROOT/scripts/adopt.js" restore plan ../archive.json \
+  --target . --out ../citadel-restore.plan.json --json
+node "$CITADEL_ROOT/scripts/adopt.js" restore apply ../citadel-restore.plan.json \
+  --confirm TOKEN --json
 ```
 
 Every saved lifecycle plan stays outside the target repository. This prevents
@@ -440,18 +527,17 @@ inexact and cannot support an exact-removal claim.
 
 ## Troubleshooting
 
-**Hook not firing / "command not found" errors:**
-Re-run the runtime-specific install step from your project root, then re-run `/do setup`:
+**Hook not firing / "command not found" errors**
+
+- In **Codex**, start a new task and check plugin trust in `/hooks`. Keep
+  legacy fallback hooks separate from plugin-bundled hooks.
+- In **Claude Code**, run `/do setup` in the target repository after a native
+  marketplace install. If you use the verified extracted release, refresh
+  only its project hooks from the target repository with the command below.
+  Then start a fresh session and check `/hooks`.
 
 ```bash
-node "$CITADEL_ROOT/scripts/install.js" --runtime claude --install --scope local
-node "$CITADEL_ROOT/scripts/install.js" --runtime codex --install
-```
-
-Alternatively, run the hook installer directly from your project directory:
-
-```bash
-node "$CITADEL_ROOT/scripts/install-hooks.js"
+node "$CITADEL_ROOT/scripts/install.js" --runtime claude --install-hooks
 ```
 
 **Moved the extracted Citadel directory:**
@@ -459,13 +545,17 @@ Resolved hook paths point at the old location. Refresh the runtime-specific
 install step, then re-run `/do setup`.
 
 **"[protect-files] Blocked" message:**
-Citadel prevented an edit to a protected file. The message names the specific file and the pattern that triggered the block. To allow the edit, remove the pattern from `protectedFiles` in `.claude/harness.json`.
+Check the reported file and pattern against your project's policy. For
+Citadel settings, use the [configuration commands](docs/CLI.md#agent-model-configuration)
+when available. Keep protections in place while you investigate.
 
 **"[Circuit Breaker] tool has failed N times" message:**
 A tool failed repeatedly. This is Citadel suggesting you try a different approach, not an error in Citadel itself. The message names the specific tool and shows the last error. Read the suggestions and switch strategy.
 
 **Campaign file in broken state:**
-If a campaign file in `.planning/campaigns/` has corrupted YAML frontmatter or invalid status, delete the file and restart the campaign. Campaign logs in `.planning/improvement-logs/` and `.planning/telemetry/` are preserved independently.
+Preserve the file in `.planning/campaigns/` before attempting a repair.
+Compare its YAML frontmatter and status with the last known good copy.
+Recover any uncommitted work before resuming.
 
 **"/do setup" fails or produces empty harness.json:**
 Ensure you are running from your project root (not the Citadel plugin directory). Setup needs to detect your project's language and framework from files like `package.json`, `tsconfig.json`, or `Cargo.toml`.
@@ -480,7 +570,7 @@ An improve loop hit distribution saturation and needs human approval for the nex
 
 - Add your project's conventions to `CLAUDE.md`; the more specific, the better.
 - Add your project's conventions to `AGENTS.md` if you use Codex.
-- Run `/do --list` to see all <!-- GENERATED: skill-count -->48<!-- /GENERATED --> installed skills.
+- Run `/do --list` to check available skills. This distribution includes <!-- GENERATED: skill-count -->48<!-- /GENERATED --> skills. Activation depends on your configuration.
 - Drop a task in `.planning/intake/` and run `/autopilot` for hands-off execution.
 - Read [Routing Preview](docs/ROUTING_PREVIEW.md) before treating static candidate evidence as a selected route.
 - Read [Architecture](docs/ARCHITECTURE.md) for the Request → Run → Evidence → Needs You / Resume boundary.

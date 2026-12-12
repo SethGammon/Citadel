@@ -1,248 +1,94 @@
 # Codex Installation Guide
 
-Install Citadel into a project you use with Codex, then verify that Codex can see the plugin, hooks, skills, MCP state, and project guidance.
+## Install the pinned plugin
 
-## Stable Release Install (Recommended)
+Start with a Git repository, Node.js 22 or newer and a configured Codex CLI.
+Run the [pinned Codex marketplace commands](../INSTALL.md#openai-codex).
+The first command adds the marketplace. The second installs Citadel from
+that marketplace. Omitting the release tag follows development changes.
 
-Citadel's supported stable acquisition path is the complete asset trio from a
-single [GitHub Release](https://github.com/SethGammon/Citadel/releases/latest):
-
-- `citadel-vX.Y.Z.tar.gz`
-- `citadel-vX.Y.Z.tar.gz.manifest.json`
-- `citadel-vX.Y.Z.tar.gz.sha256`
-
-Download all three files for the same version, verify them using the
-[release verification instructions](RELEASES.md#consumer-verification), and
-extract the archive into a standalone Citadel directory. Do not substitute an
-npm package or `npx` command.
-
-On macOS or Linux:
+From a terminal, check the installed version and marketplace source.
 
 ```bash
-mkdir -p ~/Citadel
-tar -xzf /path/to/citadel-vX.Y.Z.tar.gz -C ~/Citadel --strip-components=1
+codex plugin list --json
+codex plugin marketplace list --json
 ```
 
-On Windows PowerShell:
+Look for `citadel@citadel-local` in the installed list. If you already have a
+marketplace of the same name, check its source and version before proceeding.
+See the [Codex CLI reference](https://developers.openai.com/codex/cli/reference/)
+for the distinction between plugins and marketplaces.
 
-```powershell
-New-Item -ItemType Directory -Force "$HOME\Citadel" | Out-Null
-tar -xzf C:\path\to\citadel-vX.Y.Z.tar.gz -C "$HOME\Citadel" --strip-components=1
-```
-
-## Fast Path: One Command, Then Add to Codex
-
-Codex plugins can bundle skills, app integrations, hooks, and MCP servers, and Codex can install plugins from local or repo marketplace files. The [official Codex plugin docs](https://developers.openai.com/codex/plugins) describe the app flow as opening Plugins and selecting **Add to Codex** or the CLI flow as running `/plugins`; the [plugin authoring docs](https://developers.openai.com/codex/plugins/build) describe repo and personal marketplace files.
-
-Citadel's installer gets everything ready for that final install click:
-
-```bash
-cd /path/to/your-project
-node ~/Citadel/scripts/codex-install.js --add-marketplace
-codex
-```
-
-Equivalent unified installer:
-
-```bash
-node ~/Citadel/scripts/install.js --runtime codex --add-marketplace
-```
-
-On Windows PowerShell:
-
-```powershell
-Set-Location C:\path\to\your-project
-node $HOME\Citadel\scripts\codex-install.js --add-marketplace
-codex
-```
-
-Then install or enable the plugin:
-
-- Codex app: open **Plugins**, choose **Citadel Local Plugins**, select **Add to Codex** for **Citadel Harness**, then start a new thread.
-- Codex CLI: run `/plugins`, install or enable **Citadel Harness**, then start a new thread.
-
-Once enabled, run:
+Start a **new Codex task** in your project. Review the Citadel commands in
+`/hooks` and decide whether to trust them. Then try a small request in Codex.
 
 ```text
-$citadel.do setup --express
+$citadel.do review README.md
 ```
 
-`--add-marketplace` asks Codex CLI to register the local marketplace. Plugin-only preparation is the default and does not copy skills or hooks into the target project. Use `--fallback` only when plugin installation is unavailable; do not combine it with plugin registration or installation.
+Choose Citadel's `do` skill from the skill picker if your client presents
+skills by name. Elsewhere in this guide and the README, `/do` refers to that
+entry point. A successful review shows that the skill loaded. Check the
+hook list separately.
 
-## Development-Only Repository Marketplace
+Use `$citadel.do setup` when you want to configure the project profile or
+choose bundles. Standard plugin installation uses bundled skills and hooks.
+It does not require copies under `.agents/skills/` or `.codex/hooks.json`.
 
-The GitHub repository marketplace source follows repository development rather
-than the verified release trio. Use it only when intentionally testing current
-source-main behavior and you do not need local project fallback artifacts:
+## Manual install from a verified release
+
+For a smaller distribution with a project change record, follow the
+[archive verification and project adoption steps](../INSTALL.md#manual-install).
+Keep the extracted release outside your repository. The examples below use
+a POSIX shell from your project with `CITADEL_ROOT` pointing to that directory.
+The manual guide includes PowerShell commands.
+
+If you already completed the registration step, skip to the checks above.
+Otherwise preview the installer, review its planned steps, then run it.
 
 ```bash
-codex plugin marketplace add SethGammon/Citadel
-codex
+node "$CITADEL_ROOT/scripts/install.js" --runtime codex --install --dry-run --json
+node "$CITADEL_ROOT/scripts/install.js" --runtime codex --install
 ```
 
-Then use `/plugins` or the Codex app plugin directory to install **Citadel
-Harness**. This is a GitHub source install, not an npm package-install claim.
-It is not the stable release path. A direct `git clone` of the repository has
-the same development-only boundary. Stable users should register the local
-marketplace from an extracted, verified GitHub Release. The local installer
-also verifies the target project and records readiness evidence.
+The installer refreshes plugin files in the extracted directory, validates
+the local marketplace, registers it and installs the plugin. Keep the
+original archive, manifest and checksum for later verification.
+`--add-marketplace` alone stops before plugin installation. Running the
+script without either flag only prepares the local package.
 
-## What The Installer Does
+## Project artifact fallback
 
-`scripts/codex-install.js` wraps the previously manual Codex setup steps:
-
-- `.codex-plugin/plugin.json` describes Citadel as a Codex-native harness.
-- `skills/` provides the installed skill set.
-- `runtimes/codex/hooks.json` bundles translated Codex hook commands outside Claude Code's conventional auto-discovery path. These hooks are guardrails on covered local tool paths, not a universal sandbox.
-- `.mcp.json` exposes the `citadel-state` MCP server.
-- `.agents/plugins/marketplace.json` exposes the local marketplace Codex can browse.
-- Only explicit `--fallback` generates target-project `AGENTS.md`, `.codex/config.toml`, `.codex/agents/*.toml`, `.agents/skills/*`, `.codex-plugin/plugin.json`, and `runtimes/codex/hooks.json` for projects where plugin install is not available yet.
-- `.planning/verification/codex-readiness.json` records the readiness checks.
-- On Windows, the installer runs the Codex sandbox/shell readiness check unless `--skip-windows-check` is passed.
-
-Useful variants:
+Use this path only if your project cannot use the plugin. For governed
+adoption, choose `--project-runtime codex --codex-mode fallback` when
+planning. For direct generation without an adoption receipt, preview it
+with the following command and remove `--dry-run` to proceed.
 
 ```bash
-node ~/Citadel/scripts/codex-install.js --dry-run
-node ~/Citadel/scripts/codex-install.js --fallback --project-root /path/to/your-project
-node ~/Citadel/scripts/codex-install.js --project-root /path/to/your-project
-npm run codex:install -- --project-root /path/to/your-project
-npm run codex:verify
+node "$CITADEL_ROOT/scripts/install.js" --runtime codex --fallback --dry-run --json
 ```
 
-## Choose Models And Reasoning Effort
+Review the proposed changes to `AGENTS.md`, `.codex/config.toml`, agent
+files under `.codex/agents/`, skills under `.agents/skills/` and plugin
+metadata. Citadel records skill ownership in
+`.citadel/codex-skill-ownership.json`. It preserves modified and unowned
+skill trees for review.
 
-Citadel uses current Codex defaults when it projects `agents/*.md` into
-`.codex/agents/*.toml`:
+The fallback installer runs structural checks and records them in
+`.planning/verification/codex-readiness.json`. On Windows it also checks
+the shell and sandbox configuration. Start a fresh task and select the
+project's `do` skill to verify discovery. For optional agent model settings,
+see [Agent model configuration](CLI.md#agent-model-configuration).
 
-- `fable` and `opus` roles use `gpt-5.6-sol`
-- `sonnet` roles use `gpt-5.6-terra`
-- `haiku` roles use `gpt-5.6-luna`
+## Switching or removing installations
 
-You can change a family default or one agent without editing Citadel source.
-The governed config command previews the exact change first and writes only
-when `--apply` is present:
+Keep project-local Citadel hooks separate from plugin-bundled hooks.
+The compatibility installer checks for duplicate Citadel hooks and
+same-named skills. When switching back to plugin mode, a governed update
+can remove unchanged, receipt-owned copies. For direct fallback installs,
+review the skill ownership record and project changes first. Preserve
+unrelated hooks, other skills and local edits.
 
-```bash
-node /path/to/Citadel/scripts/citadel-config.js configure-codex-agents \
-  --agent-model arbiter=gpt-5.6-sol \
-  --agent-effort arbiter=ultra
-
-# Review the plan, then apply it and refresh the managed agent files.
-node /path/to/Citadel/scripts/citadel-config.js configure-codex-agents \
-  --agent-model arbiter=gpt-5.6-sol \
-  --agent-effort arbiter=ultra \
-  --apply
-node /path/to/Citadel/scripts/generate-agent-projections.js --project-root .
-```
-
-Available Codex reasoning levels are `low`, `medium`, `high`, `xhigh`, `max`,
-and `ultra`. The selected Codex model must support the selected level. Claude
-Code executor profiles accept `low`, `medium`, `high`, `xhigh`, and `max`;
-`ultra` is not offered there because Claude Code does not support it.
-
-The setting is stored under
-`extensions["citadel.codex-agents"]` in `.claude/harness.json`. Family aliases,
-`defaultModel`, `defaultReasoningEffort`, and per-agent `model` or
-`reasoningEffort` overrides are supported. Use the config command so the
-protected file remains plan-bound and recoverable.
-
-## Manual Steps The Installer Replaces
-
-The installer is equivalent to running the old sequence:
-
-```bash
-node /path/to/Citadel/scripts/codex-compat.js /path/to/Citadel
-node /path/to/Citadel/scripts/codex-plugin-smoke.js --project-root /path/to/Citadel --write
-node /path/to/Citadel/scripts/codex-compat.js /path/to/your-project # explicit fallback only
-node /path/to/Citadel/scripts/codex-readiness-check.js --project-root /path/to/your-project --write
-```
-
-On Windows it also runs:
-
-```bash
-node /path/to/Citadel/scripts/codex-windows-check.js --project-root /path/to/your-project
-```
-
-## Project Artifact Fallback
-
-For projects where plugin install is not available, generate the Codex-facing artifacts directly into the target project:
-
-```bash
-cd /path/to/your-project
-node /path/to/Citadel/scripts/codex-install.js --project-root . --fallback --skip-plugin-refresh
-```
-
-This writes:
-
-- `AGENTS.md` when one does not already exist
-- `.codex/config.toml` with `hooks = true`, history, agents, shell policy, and `citadel-state` MCP config
-- `.codex/agents/*.toml`
-- `.agents/skills/*`
-- `.citadel/codex-skill-ownership.json`, a local digest receipt. Refreshes leave pre-existing or edited skill trees untouched and require manual review instead of overwriting them.
-- `.codex-plugin/plugin.json`
-- `runtimes/codex/hooks.json`
-
-`scripts/install-hooks-codex.js` is for explicit legacy fallback only. Do not run it when the Citadel plugin is enabled: plugin-bundled hooks would otherwise register twice. The plugin installer refuses to proceed when project-local Citadel hooks or same-named skills are present. For governed adoption, an update can remove only unchanged, receipt-verified copies. For direct fallback generation, use `.citadel/codex-skill-ownership.json` to verify unchanged copies before a manual migration; review unowned or modified files and preserve other hooks and skills. Never delete the whole `.agents/skills` or `.codex/hooks.json` surface just to make the check pass.
-
-Governed adoption uses plugin mode by default with `--project-runtime codex`; it does not project local hooks or skills. Choose `--codex-mode fallback` only when using project-local artifacts without the plugin. A later update back to plugin mode prunes only exact, receipt-owned fallback files and restores the pre-image of shared hook settings; modified or unowned files remain for review.
-
-## Verify
-
-From the Citadel clone:
-
-```bash
-node scripts/test-codex-native-integrations.js
-node scripts/test-hook-installers.js
-node scripts/test-project-guidance.js
-node scripts/skill-lint.js
-node scripts/codex-install.js --plugin-only --dry-run
-node scripts/codex-plugin-smoke.js --write
-```
-
-From a target project after setup, check:
-
-```text
-AGENTS.md
-.codex/config.toml
-.codex/agents/
-.agents/skills/
-.planning/
-.citadel/
-```
-
-Then run the readiness verifier, or use the local package-script alias from the
-Citadel source checkout:
-
-```bash
-node /path/to/Citadel/scripts/codex-readiness-check.js --write
-npm run codex:verify
-```
-
-It writes `.planning/verification/codex-readiness.json` and fails if Codex plugin metadata, hooks, MCP, agents, guidance, or artifact tracking are not usable.
-
-Then in Codex:
-
-```text
-/do --list
-/do review path/to/file
-```
-
-## Native Codex Surfaces Citadel Uses
-
-- **Skills and plugins:** Citadel loads as reusable Codex workflows instead of one-off copied prompts.
-- **Hooks:** Citadel maps blocking guardrails and telemetry hooks to supported Codex lifecycle events. The adapter projects covered `apply_patch` targets for protected-file checks; specialized tool paths can remain outside the local function-hook path.
-- **MCP:** `citadel-state` exposes campaign/fleet/telemetry/artifact state as structured tools and resources.
-- **Subagents and worktrees:** projected `.codex/agents/` files let Codex run specialized agents while Citadel keeps coordination state.
-- **Automations:** `scripts/codex-automation.js` generates Codex Automation prompts for schedule, daemon, and PR-watch workflows.
-- **PR review:** `scripts/codex-pr-review.js` chooses local Citadel review, `@codex review`, or both.
-- **QA artifacts:** `scripts/codex-app-artifacts.js` records screenshots and artifact evidence for Codex app review.
-- **Windows:** `scripts/codex-windows-check.js` checks Codex Windows sandbox and shell readiness.
-- **Readiness:** `scripts/codex-readiness-check.js` proves the generated/plugin surfaces are actually usable.
-- **Plugin smoke:** `scripts/codex-plugin-smoke.js` validates and writes the local marketplace manifest Codex uses to enable the Citadel plugin.
-- **Bootstrap install:** `scripts/codex-install.js` wraps plugin refresh, marketplace generation, target artifact generation, readiness verification, and optional Codex CLI marketplace registration.
-- **Review fetching:** `scripts/codex-review-fetch.js` fetches Codex GitHub review findings through `gh api` and records them into Citadel PR state.
-- **App-server capture:** `scripts/codex-app-server-capture.js` records and verifies a real local app-server handshake plus idle thread start, with opt-in turn capture, `--turn-file` support, controlled approval probes, and safe default approval decline.
-- **App-server dashboard:** `scripts/codex-app-server-dashboard.js` summarizes app-server JSONL output and writes a local dashboard.
-
-See [CODEX_NATIVE_INTEGRATIONS.md](CODEX_NATIVE_INTEGRATIONS.md) for the full 12-entry matrix and verification commands.
+See [Removal and rollback](../INSTALL.md#update-rollback-restore-and-leave)
+for native plugin removal and receipt-backed project changes. For contributor
+checks, see [Codex native integrations](CODEX_NATIVE_INTEGRATIONS.md).

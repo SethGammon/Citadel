@@ -1,15 +1,9 @@
 # Zero-to-Receipt: the canonical Operation Fork showcase
 
-This document demonstrates Citadel's core promise using only the exact,
-shipped CLI contract: one objective, two isolated coding-agent executors, one
-honest comparison, one human decision, one verifiable receipt, and a run
-that survives interruption without ever repeating an ambiguous effect.
-
-Everything here uses **real commands on a real repository**. It is not fixture
-automation; the [golden path](GOLDEN_PATH.md) covers deterministic seams
-separately. Every command below uses the exact contract shipped on `main`
-after PR #269 (`citadel fork --help` is the source of truth). Until that code
-is included in a release, run the showcase from a current source checkout.
+Run one objective in two isolated worktrees. Interrupt a run, inspect what
+survived, then compare completed branches and verify a receipt offline.
+This walkthrough runs real coding agents and can consume model usage.
+The [golden path](GOLDEN_PATH.md) covers the deterministic fixture separately.
 
 **The demo repository:** [citadel-fork-demo](https://github.com/SethGammon/citadel-fork-demo)
 is a deliberately minimal task CLI whose `main` branch is frozen at a
@@ -30,17 +24,17 @@ nothing pre-solved.
 
 ## Prerequisites
 
-- Node.js 18+
-- Two coding-agent runtimes installed and authenticated (Claude Code and/or
-  OpenAI Codex). On Windows, use Citadel ≥ the fix for
-  [#268](https://github.com/SethGammon/Citadel/issues/268) or forked Codex
-  branches will be read-only.
-- Citadel installed ([INSTALL.md](INSTALL.md)); the `citadel` command resolves
-  to the source checkout or release that contains the #268 fixes
+- Node.js 22+
+- The coding-agent runtime for each executor profile installed and authenticated.
+  Two profiles can use the same runtime.
+- A full [Citadel source checkout](../INSTALL.md). The slim release CLI omits
+  `fork` and `receipt`.
 - The demo repository cloned locally
 
-All commands run from inside the demo repository. Each command is a single line
-so the same form works in PowerShell, Command Prompt, and POSIX shells.
+Run the commands inside the demo repository. In each example, replace
+`citadel` with `node "/absolute/path/to/Citadel/bin/citadel.js"` using your
+checkout's actual path. Check `citadel fork --help` and
+`citadel receipt --help` before starting.
 
 ## Run of show
 

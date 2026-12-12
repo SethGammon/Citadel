@@ -11,6 +11,7 @@
     "PRIVACY.md",
     "README.md",
     "SECURITY.md",
+    "assets/citadel-banner.svg",
     "assets/icon.svg",
     "assets/terminal-demo.svg",
     "bin/citadel.js",

@@ -1,9 +1,8 @@
-# Citadel on opencode — Installation Guide
+# Citadel on opencode
 
-Citadel runs on opencode as a third runtime alongside Claude Code and Codex.
-opencode has no command hooks, so Citadel ships an **in-process plugin** that
-spawns the existing `hooks_src/*.js` Node processes and translates their exit
-codes into opencode's throw/mutate semantics. Every hook is reused unchanged.
+Citadel's opencode adapter uses a project-local plugin. For supported events
+it runs Citadel's Node.js hooks and translates their results into opencode
+actions. Check that the plugin loaded before relying on those hooks.
 
 Recorded maintainer live check: **opencode 1.18.30 / Bun 1.4.2 / Node 24.12.0 on Windows 11**
 (2026-09-10). See `docs/OPENCODE_SUPPORT_PLAN.md` section 5 for the evidence log.
@@ -16,9 +15,13 @@ This dated integration check does not establish every later version's compatibil
 | opencode | 1.18.x (`bun add -g opencode-ai`) |
 | Node | 22+ **on `PATH`**, matching Citadel's root requirement — the hooks are Node scripts, and under Bun `process.execPath` is the Bun binary, so the plugin resolves Node via `which`/`where node` |
 | Bun | whatever opencode ships with |
-| Citadel | a verified release directory; the plugin stub points at it by absolute path. Source-main checkouts are development-only. |
+| Citadel | Follow the [archive verification steps](../INSTALL.md#acquire-and-verify-a-stable-release). Keep the extracted directory in place because the plugin uses its absolute path. |
 
 ## Install
+
+Use the dedicated installer below after extracting and verifying Citadel.
+Replace `/path/to/Citadel` with the extracted directory and `/path/to/project`
+with your target repository.
 
 ```bash
 # 1. preview — writes nothing
@@ -38,15 +41,16 @@ node /path/to/Citadel/scripts/opencode-readiness-check.js --project-root /path/t
 
 | Path | Purpose |
 |---|---|
-| `.opencode/plugin/citadel.js` | Stub re-exporting the adapter from your Citadel checkout, so a Citadel upgrade takes effect without reinstalling |
+| `.opencode/plugin/citadel.js` | Loads the adapter from the selected directory. Re-run the installer when you move to a new release directory. |
 | `opencode.json` | Merged key by key: adds `$schema` and `mcp.citadel-state`. User keys are preserved |
-| `.opencode/agent/*.md` | Seven Citadel subagents |
+| `AGENTS.md` | Project guidance. Existing user guidance is preserved by default. |
+| `.opencode/agent/*.md` | Subagents included in your Citadel distribution |
 | `.opencode/commands/*.md` | Argument-bearing wrappers that invoke each Citadel skill |
 | `.citadel/skills/**/SKILL.md` | Project-local skill projection referenced by `skills.paths`, with explicit `.citadel/scripts/` delegate routes |
 | `.citadel/scripts/*` | Thin delegates for every Citadel utility named by an installed skill |
 
-Re-running the installer is a no-op and preserves hand-edited keys (verified: a
-hand-added `provider` block survived a second install untouched).
+Preview changes with `--dry-run` before installing a new version. Review
+the resulting project diff, especially any files you customized.
 
 ### Native OpenCode surfaces
 
@@ -60,13 +64,13 @@ hand-added `provider` block survived a second install untouched).
 
 ### Readiness check output
 
-A healthy install:
+Look for these checks among the results. Agent counts vary by distribution.
 
 ```
 PASS  plugin stub present
 PASS  opencode.json parses
 PASS  citadel-state MCP registered
-PASS  agents projected — 7 in .opencode/agent
+PASS  agents projected
 PASS  node binary resolved for hooks — C:\nvm4w\nodejs\node.exe
 PASS  skill route executes from project root — node .citadel/scripts/dashboard.js
 PASS  pre-tool gate blocks a .env read
@@ -75,9 +79,8 @@ PASS  pre-tool gate blocks a .env read
 Confirm the resolved Node path is a **real Node**, not Bun. Override with
 `CITADEL_NODE=/path/to/node` if the probe picks the wrong one.
 
-A default install leaves no gaps: all nine checks pass. Using `--skip-guidance`
-or `--skip-skills` turns the corresponding check into a WARN with a remedy, which
-`--strict` refuses.
+Required failures block readiness. Inspect any `WARN` entries for missing
+guidance, skills or agents. Use `--strict` to fail on advisory gaps too.
 
 ## Confirming the plugin actually loaded
 

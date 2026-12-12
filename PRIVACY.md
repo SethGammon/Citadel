@@ -1,17 +1,28 @@
 # Privacy
 
-Citadel runs entirely on your machine. It does not collect, transmit, or sell
-any data.
+Citadel stores project state and telemetry locally by default. It does not
+require a Citadel account or send usage reports to the maintainer.
 
-- By default, state lives in your repository under `.planning/` and `.claude/`
-  or `.codex/`. Nothing is sent anywhere by Citadel itself.
-- Telemetry (cost, hook timing, audit records) is written to local JSONL files
-  in `.planning/telemetry/`. It never leaves your machine unless you run the
-  optional OTLP exporter, which sends metrics only to the endpoint you specify.
-- Model API calls are made by your runtime (Claude Code or OpenAI Codex) under
-  your own account and their respective privacy policies. Citadel adds no
-  additional services, accounts, or network calls.
-- The interactive demo site is static and sets no cookies.
+## What stays on disk
+
+- Check `.planning/`, `.citadel/`, `.claude/` and `.codex/` before sharing a
+  checkout. Plans, handoffs and diagnostics can contain private project details.
+- Cost, hook timing and audit records live under `.planning/telemetry/`.
+- If you enable cross-clone memory, Citadel also copies eligible project
+  documents to a local SQLite database outside the checkout. Removing the
+  checkout leaves that database in place.
+
+## When data can leave your machine
+
+- Your coding agent handles model requests under your account and the
+  provider's policies. Project files and tool results can enter its context.
+- GitHub workflows use your GitHub credentials. For example, a configured
+  issue monitor can fetch open issues at session start. The source checkout's
+  PR inspector queries GitHub for the repository and PR number you supply.
+  Its offline demo uses synthetic data.
+- The optional OTLP exporter sends telemetry to the endpoint you configure.
+  Review its destination and payload before enabling it.
+- The interactive demo is a static website. Visiting it contacts the site host.
 
 ## Real User Proof v2
 
@@ -25,4 +36,6 @@ five, and makes no network request. Sharing remains a separate manual choice.
 `purge` removes only the v2 trial store inside the selected project; it does not
 remove application files or other `.planning` state.
 
-Questions: open an issue at https://github.com/SethGammon/Citadel/issues.
+For general questions, use [GitHub Discussions](https://github.com/SethGammon/Citadel/discussions).
+Keep private logs out of public posts. Follow the [security reporting instructions](SECURITY.md#reporting-a-vulnerability)
+if you suspect a vulnerability.

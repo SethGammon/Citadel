@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220">
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-labelledby="card-skill-title">
+  <title id="card-skill-title">Skill example, /review. Handles one kind of task, such as a code review. Follows the instructions in its SKILL.md file. Use a built-in skill or write one for your project.</title>
   <defs>
     <linearGradient id="cs-bg" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
       <stop offset="0%" stop-color="#0a0e14"/>
@@ -60,22 +61,22 @@
   <text x="134" y="56" class="cs-sans" font-size="30" font-weight="900" fill="#e6edf3" letter-spacing="4">SKILL</text>
 
   <!-- Role -->
-  <text x="134" y="76" class="cs-mono" font-size="10" fill="#00d2ff" letter-spacing="2.5" opacity="0.85">DOMAIN EXPERT</text>
+  <text x="134" y="76" class="cs-mono" font-size="10" fill="#00d2ff" letter-spacing="2.5" opacity="0.85">FOCUSED WORKFLOW</text>
 
   <!-- Invoke badge -->
   <rect x="134" y="84" width="110" height="18" rx="9" fill="#001820" stroke="#00d2ff" stroke-width="1" stroke-opacity="0.5"/>
-  <text x="189" y="97" class="cs-mono" font-size="10" fill="#00d2ff" text-anchor="middle">/[skill-name]</text>
+  <text x="189" y="97" class="cs-mono" font-size="10" fill="#00d2ff" text-anchor="middle">e.g. /review</text>
 
   <!-- Section divider -->
   <line x1="124" y1="114" x2="544" y2="114" stroke="#1c2330" stroke-width="1"/>
 
   <!-- Bullets -->
   <circle cx="136" cy="134" r="3.5" fill="#00d2ff" opacity="0.85"/>
-  <text x="149" y="138" class="cs-sans" font-size="13" fill="#c9d1d9">Loads focused expertise on demand</text>
+  <text x="149" y="138" class="cs-sans" font-size="13" fill="#c9d1d9">Handles one kind of task, such as a code review</text>
 
   <circle cx="136" cy="160" r="3.5" fill="#00d2ff" opacity="0.85"/>
-  <text x="149" y="164" class="cs-sans" font-size="13" fill="#c9d1d9">Zero tokens when not invoked</text>
+  <text x="149" y="164" class="cs-sans" font-size="13" fill="#c9d1d9">Follows the instructions in its SKILL.md file</text>
 
   <circle cx="136" cy="186" r="3.5" fill="#00d2ff" opacity="0.85"/>
-  <text x="149" y="190" class="cs-sans" font-size="13" fill="#c9d1d9">49 built-in · write your own</text>
+  <text x="149" y="190" class="cs-sans" font-size="13" fill="#c9d1d9">Use a built-in skill or write one for your project</text>
 </svg>

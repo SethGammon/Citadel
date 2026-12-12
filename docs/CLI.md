@@ -20,9 +20,15 @@ rollback
 uninstall
 ```
 
-Use `node "$CITADEL_ROOT/bin/citadel.js" --help` from the extracted release as
-the authority for that archive. Full tagged plugin source and development
-checkouts contain optional APIs that are deliberately absent from this CLI.
+Set `CITADEL_ROOT` to the absolute path of the verified, extracted release.
+Run `node "$CITADEL_ROOT/bin/citadel.js" --help` to see the commands for
+that archive. Running the same command from a full source checkout lists
+additional developer commands.
+
+The examples below use a POSIX shell from the target project. Run each
+`plan` command separately. Review the changes, then replace `TOKEN` in the
+corresponding apply command with the value of `confirmation.token` from the
+saved JSON plan. Use a new filename for each plan.
 
 ## Governed adoption
 
@@ -44,40 +50,57 @@ confirmation token are rechecked at apply.
 
 ## Install and doctor
 
-`install` is the runtime registration compatibility adapter. It is not the
-authority for footprint ownership, update, rollback, or removal.
+Use `install` to register an extracted release with your runtime. Choose the
+matching preview and remove `--dry-run` only when you want to install.
+The Claude Code example also installs project hooks in `.claude/settings.json`.
 
 ```sh
 node "$CITADEL_ROOT/bin/citadel.js" install --runtime codex --dry-run --json
-node "$CITADEL_ROOT/bin/citadel.js" install --runtime claude --project-root /path/to/project
-node "$CITADEL_ROOT/bin/citadel.js" doctor --json
+node "$CITADEL_ROOT/bin/citadel.js" install --runtime claude --dry-run --json
 ```
 
-`install` selects a runtime from `--runtime claude|codex`, then
-`CITADEL_RUNTIME`, then an unambiguous project marker or installed runtime. If
-both runtimes are available, it stops and requires `--runtime`.
+Both `install` and `doctor` check `--runtime`, then `CITADEL_RUNTIME`, then
+project directories, then available commands. An ambiguous result at either
+detection step requires an explicit choice. For opencode, use the dedicated
+`node "$CITADEL_ROOT/scripts/opencode-install.js" --dry-run` preview.
+
+```sh
+node "$CITADEL_ROOT/bin/citadel.js" doctor --runtime codex --json
+```
+
+Use `--runtime claude` for Claude Code. This checks Node.js, required package
+files and the selected runtime command. Use `scripts/adopt.js doctor` for
+project ownership checks and [First Run](../INSTALL.md#first-run) for
+plugin and hook checks.
 
 ## Agent model configuration
 
-Codex agent models and reasoning effort are governed project settings. Preview
-the change first, add `--apply` when it is correct, then refresh the managed
-agent projection:
+This optional step writes project-local Codex agent files. Skip it for a
+standard marketplace install. If you already manage projected agents,
+replace `MODEL_ID` with a model your account can use. Preview the config
+change first.
 
 ```sh
 node "$CITADEL_ROOT/scripts/citadel-config.js" configure-codex-agents \
-  --agent-model arbiter=gpt-5.6-sol \
-  --agent-effort arbiter=ultra
+  --agent-model arbiter=MODEL_ID \
+  --agent-effort arbiter=high
+```
+
+After review, apply the change and regenerate the affected file.
+Preserve any manual edits in `.codex/agents/arbiter.toml` beforehand.
+
+```sh
 node "$CITADEL_ROOT/scripts/citadel-config.js" configure-codex-agents \
-  --agent-model arbiter=gpt-5.6-sol \
-  --agent-effort arbiter=ultra --apply
-node "$CITADEL_ROOT/scripts/generate-agent-projections.js" --project-root .
+  --agent-model arbiter=MODEL_ID \
+  --agent-effort arbiter=high --apply
+node "$CITADEL_ROOT/scripts/generate-agent-projections.js" --project-root . --agent arbiter
 ```
 
 Use `--model-alias FAMILY=MODEL` for a model family, `--default-model MODEL`
 for roles without a family, and `--default-effort LEVEL` for the project
-default. Codex levels are `low`, `medium`, `high`, `xhigh`, `max`, and
-`ultra`; the chosen model must support the chosen level. Claude executor
-profiles support through `max`, not `ultra`.
+default. Citadel accepts `low`, `medium`, `high`, `xhigh`, `max` and
+`ultra` in its Codex configuration. Check that your selected model supports
+the level you choose.
 
 ## Update and rollback
 
@@ -102,6 +125,10 @@ source and target identity, pre-images, migration compatibility, and the plan
 digest before mutation.
 
 ## Uninstall
+
+For a marketplace installation, first see
+[Remove a marketplace plugin](../INSTALL.md#remove-a-marketplace-plugin).
+The commands below manage project files covered by an adoption receipt.
 
 The no-write package command inventories the current removal boundary:
 
