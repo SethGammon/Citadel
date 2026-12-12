@@ -3,23 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Follow a Citadel task from the first request to its verification record. Watch the two-minute walkthrough or read the transcript." />
+  <meta name="description" content="Learn what Citadel preserves when an agent loses its session, how to avoid duplicate actions, and which checks need a second look after a merge." />
   <meta name="theme-color" content="#faf8f2" />
   <link rel="canonical" href="https://sethgammon.github.io/Citadel/walkthrough.html" />
-  <meta property="og:type" content="video.other" />
+  <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Citadel" />
-  <meta property="og:title" content="Citadel | Two-minute evidence walkthrough" />
-  <meta property="og:description" content="Follow a task across agent sessions, inspect the evidence and see where a cost comparison failed." />
+  <meta property="og:title" content="Citadel | Recovery and pull request checks" />
+  <meta property="og:description" content="Follow one interrupted action, compare six recovery cases and inspect the checks on a merged pull request." />
   <meta property="og:url" content="https://sethgammon.github.io/Citadel/walkthrough.html" />
   <meta property="og:image" content="https://sethgammon.github.io/Citadel/assets/citadel-overview.png" />
-  <meta property="og:image:alt" content="Citadel. Coding agents. One shared plan. A blue citadel rises above clouds at sunrise." />
+  <meta property="og:image:alt" content="Citadel. End the session. Keep the work. A blue citadel rises above clouds at sunrise." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://sethgammon.github.io/Citadel/assets/citadel-overview.png" />
-  <meta name="twitter:image:alt" content="Citadel. Coding agents. One shared plan. A blue citadel rises above clouds at sunrise." />
-  <title>Citadel | Two-minute evidence walkthrough</title>
+  <meta name="twitter:image:alt" content="Citadel. End the session. Keep the work. A blue citadel rises above clouds at sunrise." />
+  <title>Citadel | Recovery and pull request checks</title>
   <link rel="icon" type="image/svg+xml" href="assets/keep.svg" />
-  <link rel="stylesheet" href="site-system.css?v=20261211-1" />
-  <link rel="stylesheet" href="assets/library.css" />
+  <link rel="stylesheet" href="site-system.css?v=20261211-2" />
+  <link rel="stylesheet" href="assets/library.css?v=20261211-2" />
+  <link rel="stylesheet" href="assets/walkthrough.css?v=20261211-2" />
 </head>
 <body class="site-page site-walkthrough">
   <a class="site-skip-link" href="#main-content">Skip to content</a>
@@ -27,11 +28,11 @@
     <div class="site-nav-inner">
       <a class="site-brand" href="index.html"><img src="assets/keep.svg" width="40" height="42" alt="">Citadel</a>
       <div class="site-nav-links">
-        <a href="index.html#product-story">How it works</a>
+        <a href="index.html#product-story">Demo</a>
         <a href="index.html#do-demo">Playground</a>
-        <a href="evidence.html">Evidence</a>
-        <a href="research.html">Research</a>
-        <a href="https://github.com/SethGammon/Citadel#readme">Docs<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+        <a href="index.html#proof">Results</a>
+        <a href="walkthrough.html" aria-current="page">Walkthrough</a>
+        <a href="guide.html">Docs</a>
       </div>
       <div class="site-nav-actions">
         <a class="repo-link" href="https://github.com/SethGammon/Citadel"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.2-3.1 0 0 1-.3 3.2 1.2a11.7 11.7 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.7.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg> GitHub <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
@@ -40,52 +41,140 @@
       </div>
     </div>
     <div id="site-nav-mobile" data-site-nav-mobile hidden>
-        <a href="index.html#product-story">How it works</a>
+        <a href="index.html#product-story">Demo</a>
         <a href="index.html#do-demo">Playground</a>
-        <a href="evidence.html">Evidence</a>
-        <a href="research.html">Research</a>
-        <a href="https://github.com/SethGammon/Citadel#readme">Docs<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
-        <a href="walkthrough.html">Walkthrough</a>
+        <a href="index.html#proof">Results</a>
+        <a href="walkthrough.html" aria-current="page">Walkthrough</a>
+        <a href="guide.html">Docs</a>
         <a href="https://github.com/SethGammon/Citadel"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.2-3.1 0 0 1-.3 3.2 1.2a11.7 11.7 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.7.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg> GitHub <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
     </div>
-    <div class="site-scroll-progress" aria-hidden="true"><span></span></div>
   </nav>
-  <main class="library" id="main-content" tabindex="-1">
-    <header class="folio">
+  <main class="library recovery-tour" id="main-content" tabindex="-1">
+    <header class="case-intro">
       <div>
-        <div class="folio-kicker">Video guide</div>
-        <h1>Start with the product.</h1>
-        <p>Follow a task from <code>/do</code> to the final checks. This two-minute film shows an earlier version of Citadel and the original research proposal. It predates the <a href="evidence.html">public holdout study</a>.</p>
+        <div class="folio-kicker">Recovery walkthrough</div>
+        <h1>Did it run <em>twice?</em></h1>
+        <p>The empty cart test passes. Your agent posts the release note. The session ends before the agent can save the confirmation.</p>
+        <p>The next agent sees only <code>pending</code>. Should it post the note again?</p>
+        <a class="tour-start" href="index.html#product-story">Interrupt the demo <span aria-hidden="true">→</span></a>
       </div>
-      <img src="assets/sunrise.webp" width="360" height="270" alt="" />
+      <figure class="trace">
+        <figcaption><span>Release note</span><span>Illustrated example</span></figcaption>
+        <ol class="trace-track">
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 4h13l5 5v19H7zM20 4v6h5M11 15h10m-10 5h7"/></svg>
+            <b>Write intent</b><span>Saved</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14 28 4l-8 24-6-10-11-4Zm11 4L28 4M14 18l-2 8 4-4"/></svg>
+            <b>Post note</b><span>Sent</span>
+          </li>
+          <li class="unwritten">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 4h13l5 5v19H7zM20 4v6h5M11 18l4 4 6-7"/></svg>
+            <b>Save result</b><span>Missing</span>
+          </li>
+        </ol>
+        <div class="trace-break">Session interrupted</div>
+        <div class="trace-journal"><span>Surviving checkpoint</span><code>pending</code></div>
+        <div class="trace-fork">
+          <div>
+            <span>Blind restart</span>
+            <strong>2 posts</strong>
+            <small>The agent posts the note again.</small>
+          </div>
+          <div>
+            <span>Read journal</span>
+            <strong>1 post</strong>
+            <small>Citadel blocks a second attempt.</small>
+          </div>
+        </div>
+      </figure>
     </header>
-    <div class="chapter-links" role="navigation" aria-label="On this page">
-      <span>On this page</span>
-      <a href="#film">Walkthrough</a>
-      <a href="#verification">Terminal replay</a>
-      <a href="#transcript">Transcript &amp; updates</a>
-    </div>
 
-    <section id="film" class="video-frame" aria-label="Citadel application walkthrough video">
-      <video poster="assets/walkthrough-still.webp" controls preload="metadata" playsinline aria-label="Citadel walkthrough with English captions">
-        <source src="assets/application/citadel-sentient-walkthrough.mp4" type="video/mp4" />
-        <track kind="captions" srclang="en" label="English" src="assets/application/citadel-sentient-walkthrough.vtt" default />
-        Your browser does not support embedded video. Read the transcript below or <a href="assets/application/citadel-sentient-walkthrough.mp4">download the MP4</a>.
-      </video>
-      <div class="video-meta"><span>02:00 · 1920 × 1080 · H.264 + AAC</span><span>Synthetic narration is disclosed for this recording · <a href="assets/application/walkthrough-narration.txt">Original transcript</a> · <a href="assets/application/citadel-sentient-walkthrough.vtt">Timed captions</a></span></div>
+    <nav class="chapter-links" aria-label="On this page">
+      <span>On this page</span>
+      <a href="#recovery">Interruption test</a>
+      <a href="#checks">PR checks</a>
+      <a href="#archive">Recordings</a>
+      <a href="#transcript">Transcript</a>
+    </nav>
+
+    <section id="recovery" class="tour-chapter" aria-labelledby="recovery-title">
+      <div class="tour-text">
+        <div class="site-kicker">01 &nbsp; / &nbsp; Recovery</div>
+        <h2 id="recovery-title">When a pause is <em>the right move.</em></h2>
+        <p>A pending entry proves the agent recorded its intent. It can’t tell you whether the note went out. Check the destination before trying again.</p>
+        <p>The local test represents that one-time action with a counter. Interrupting it at six points produced <strong>three duplicates</strong> with a blind restart. Citadel recorded <strong>zero duplicates</strong> and paused in four cases.</p>
+        <a class="tour-link" href="https://github.com/SethGammon/Citadel/blob/main/docs/OPERATION_RECOVERY.md">How the journal works <span aria-hidden="true">↗</span></a>
+      </div>
+      <div>
+        <table class="tour-table">
+          <caption>Six interruption points</caption>
+          <thead>
+            <tr><th scope="col">Stop point</th><th scope="col">Blind restart</th><th scope="col">Citadel</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Before saving intent</th><td>Run once</td><td>Run once</td></tr>
+            <tr><th scope="row">After saving intent</th><td>Run once</td><td class="held">Pause</td></tr>
+            <tr><th scope="row">Before the action</th><td>Run once</td><td class="held">Pause</td></tr>
+            <tr class="example-case"><th scope="row">After the action</th><td class="repeat">Duplicate</td><td class="held">Pause</td></tr>
+            <tr><th scope="row">Before saving the result</th><td class="repeat">Duplicate</td><td class="held">Pause</td></tr>
+            <tr><th scope="row">After saving the result</th><td class="repeat">Duplicate</td><td>Skip</td></tr>
+          </tbody>
+        </table>
+        <p class="tour-note">The highlighted row matches the example above. The <a href="https://github.com/SethGammon/Citadel/blob/main/scripts/experiment-operation-recovery.js">test script</a> injects faults inside a running process. It sends no messages and doesn’t simulate power loss.</p>
+      </div>
     </section>
 
-    <section id="verification" class="verification-demo" aria-labelledby="verification-demo-title">
-      <header>
-        <div><div class="site-kicker">Recorded command output</div><h2 id="verification-demo-title">Replay a verification run</h2></div>
-        <p>This 42-second recording shows verification commands in a Citadel v1.3.0 checkout. The linked JSON includes the output, exit codes, digests and source revision.</p>
-      </header>
-      <div class="video-frame">
-        <video poster="assets/verification-still.webp" controls preload="metadata" playsinline aria-label="Silent replay of the verification commands" aria-describedby="verification-demo-description">
-          <source src="assets/application/citadel-live-verification-demo.mp4" type="video/mp4" />
-          Your browser does not support embedded video. <a href="assets/application/citadel-live-verification-demo.mp4">Download the MP4</a> or inspect the output transcript.
-        </video>
-        <div class="video-meta" id="verification-demo-description"><span>00:42 · 1920 × 1080 · silent terminal capture</span><span><a href="assets/application/live-verification-output.json">Exact output + SHA-256 digests</a></span></div>
+    <section id="checks" class="tour-chapter" aria-labelledby="checks-title">
+      <div class="tour-text">
+        <div class="site-kicker">02 &nbsp; / &nbsp; PR inspection</div>
+        <h2 id="checks-title">Did the check <em>run again?</em></h2>
+        <p>Two checks pass on the pull request. After the merge, GitHub still reports success. Look closer at the merge commit and you’ll find the checkout test was skipped.</p>
+        <p>Verify <strong>Checkout journey</strong> on the merged revision before relying on that result.</p>
+        <a class="tour-link" href="index.html#inspect-pr">Inspect the sample PR <span aria-hidden="true">→</span></a>
+      </div>
+      <div>
+        <table class="tour-table">
+          <caption>Two revisions · Offline example</caption>
+          <thead>
+            <tr><th scope="col">Check</th><th scope="col">PR head <code>a1b2c3d</code></th><th scope="col">Merge <code>f3e2d1c</code></th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Build</th><td>Passed</td><td>Passed</td></tr>
+            <tr class="example-case"><th scope="row">Checkout journey</th><td>Passed</td><td class="repeat">Skipped</td></tr>
+            <tr><th scope="row">Overall status</th><td>Success</td><td>Success</td></tr>
+          </tbody>
+        </table>
+        <p class="tour-note">Reproduce the comparison from a <a href="https://github.com/SethGammon/Citadel/blob/main/docs/INSPECT_PR.md">full source checkout</a>. The inspector doesn’t check approval or deployment.</p>
+        <pre class="tour-command"><code>node scripts/inspect-pr.js <span>--demo</span></code></pre>
+      </div>
+    </section>
+
+    <section id="archive" aria-labelledby="archive-title">
+      <div class="site-kicker">Archive &nbsp; / &nbsp; 1 August 2026</div>
+      <h2 id="archive-title">Early research <em>recordings.</em></h2>
+      <p>These videos show an earlier version of Citadel and the original research proposal. Both predate the <a href="evidence.html">public holdout study</a>.</p>
+      <div class="tour-films">
+        <article id="film" class="video-frame" aria-labelledby="film-title">
+          <h3 id="film-title">The original walkthrough</h3>
+          <video poster="assets/walkthrough-still.webp" controls preload="none" playsinline aria-label="Archival Citadel walkthrough with English captions">
+            <source src="assets/application/citadel-sentient-walkthrough.mp4" type="video/mp4" />
+            <track kind="captions" srclang="en" label="English" src="assets/application/citadel-sentient-walkthrough.vtt" default />
+            Your browser does not support embedded video. Read the transcript below or <a href="assets/application/citadel-sentient-walkthrough.mp4">download the MP4</a>.
+          </video>
+          <p>02:00 · Synthetic narration is disclosed for this recording.</p>
+          <div class="tour-assets"><a href="assets/application/walkthrough-narration.txt">Original transcript</a><a href="assets/application/citadel-sentient-walkthrough.vtt">Timed captions</a></div>
+        </article>
+        <article id="verification" class="video-frame" aria-labelledby="verification-demo-title">
+          <h3 id="verification-demo-title">Verification in v1.3.0</h3>
+          <video poster="assets/verification-still.webp" controls preload="none" playsinline aria-label="Silent replay of the verification commands" aria-describedby="verification-demo-description">
+            <source src="assets/application/citadel-live-verification-demo.mp4" type="video/mp4" />
+            Your browser does not support embedded video. <a href="assets/application/citadel-live-verification-demo.mp4">Download the MP4</a> or inspect the output transcript.
+          </video>
+          <p id="verification-demo-description">00:42 · Silent terminal capture with recorded commands and exit codes.</p>
+          <div class="tour-assets"><a href="assets/application/live-verification-output.json">Exact output and SHA-256 digests</a></div>
+        </article>
       </div>
     </section>
 
@@ -102,7 +191,7 @@
             <p><strong>What would count?</strong> The baseline must pass at least 80% of tasks overall and 70% in each task group. The controller must reach 80% completion, retain at least 95% of that baseline and lower measured end-to-end cost by at least 30%. <a href="evidence.html">Read the full results.</a></p>
           </div>
         </details>
-        <p>Try the <a href="index.html#inspect-pr">offline pull request demo</a> or <a href="index.html#install-section">install Citadel</a> in your project.</p>
+        <p>Return to <a href="index.html#product-story">the interactive demo</a> or <a href="index.html#install-section">install Citadel</a> in your project.</p>
       </div>
     </section>
   </main>
@@ -110,15 +199,17 @@
     <div class="end-inner">
       <div><a class="site-brand" href="index.html"><img src="assets/keep.svg" width="40" height="42" alt="">Citadel</a><p>Open source under the <a href="https://github.com/SethGammon/Citadel/blob/main/LICENSE">MIT license</a>.<br>Built by <a href="https://github.com/SethGammon">Seth Gammon</a>.</p></div>
       <div><strong>Get started</strong>
+        <a href="guide.html">Documentation</a>
         <a href="index.html#install-section">Installation</a>
-        <a href="walkthrough.html">Video walkthrough</a>
+        <a href="walkthrough.html">Guided tour</a>
+        <a href="index.html#fleet">Fleet example</a>
         <a href="index.html#inspect-pr">PR inspector</a>
       </div>
       <div><strong>Research</strong>
         <a href="evidence.html">Evidence index</a>
         <a href="operation-control.html">Operation Proof</a>
         <a href="optimizer.html">Optimizer Proof</a>
-        <a href="research.html">Research program</a>
+        <a href="research.html">Research archive</a>
       </div>
       <div><strong>Project</strong>
         <a href="https://github.com/SethGammon/Citadel">GitHub <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
@@ -128,6 +219,6 @@
       </div>
     </div>
   </footer>
-  <script src="site-system.js?v=20261211-1"></script>
+  <script src="site-system.js?v=20261211-2"></script>
 </body>
 </html>

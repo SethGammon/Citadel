@@ -33,20 +33,4 @@
       if (event.matches) closeMobile();
     });
   }
-
-  const progress = document.querySelector('.site-scroll-progress span');
-  let progressFrame = 0;
-  function updateProgress() {
-    progressFrame = 0;
-    if (!progress) return;
-    const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    progress.style.width = `${Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100))}%`;
-  }
-  window.addEventListener('scroll', () => {
-    if (!progressFrame) progressFrame = requestAnimationFrame(updateProgress);
-  }, { passive: true });
-  updateProgress();
-
-  window.addEventListener('resize', updateProgress);
-  if ('ResizeObserver' in window) new ResizeObserver(updateProgress).observe(document.body);
 })();

@@ -10,7 +10,7 @@ const ROOT = path.resolve(__dirname, '..');
 const DOCS = path.join(ROOT, 'docs');
 const OUTPUT = path.join(DOCS, 'site-release-manifest.json');
 const ROOT_FILES = Object.freeze([
-  '404.html', 'index.html', 'evidence.html', 'operation-control.html',
+  '404.html', 'index.html', 'guide.html', 'evidence.html', 'operation-control.html',
   'optimizer.html', 'research.html', 'walkthrough.html', 'site-system.css',
   'site-system.js', 'evidence-manifest.json', 'EVIDENCE_MANIFEST.md',
   'robots.txt', 'sitemap.xml', 'site.webmanifest',

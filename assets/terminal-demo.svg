@@ -1,42 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="620" viewBox="0 0 1080 620" role="img" aria-labelledby="name desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="694" viewBox="0 0 840 694" role="img" aria-labelledby="name desc">
   <title id="name">A local fix and a handoff in Claude Code</title>
-  <desc id="desc">Illustrative session. A developer asks Citadel to fix a cart test. One failure is reproduced, all eight cart tests pass after the fix, and a handoff flags browser checkout for a new session.</desc>
+  <desc id="desc">Illustrative session. One empty cart test fails. The local change makes all eight tests pass with the original assertions. A text handoff leaves browser checkout for a fresh session.</desc>
   <defs>
-    <linearGradient id="panel" x2="1" y2="1">
-      <stop stop-color="#0c2339"/>
-      <stop offset="1" stop-color="#071322"/>
-    </linearGradient>
     <style>
-      text { font: 24px 'Cascadia Mono', Consolas, monospace; fill: #f4f7fb }
-      .label { font: 600 17px 'Segoe UI', sans-serif; letter-spacing: 2px; fill: #a9c2d9 }
-      .prompt { fill: #84def5; font-weight: bold }
-      .muted { fill: #c3d4e4 }
-      .amber { fill: #ffd599 }
-      .pass { fill: #8ce6bb }
-      @media (prefers-reduced-motion: no-preference) {
-        .cursor { animation: blink 1.2s steps(2, end) 3 }
-        @keyframes blink { 50% { opacity: 0 } }
-      }
+      text { font: 28px Consolas, 'Liberation Mono', monospace; fill: #fffbef }
+      .bar { font: 650 24px 'Segoe UI', sans-serif; fill: #102d40 }
+      .meta { font: 650 20px 'Segoe UI', sans-serif; fill: #52616a; letter-spacing: 2px }
+      .prompt { fill: #9ce3d5; font-weight: 700 }
+      .muted { fill: #c9d9df }
+      .amber { fill: #ffac75 }
+      .ink { fill: #102d40 }
+      .accent { fill: #a43c15; font-weight: 700 }
     </style>
+    <clipPath id="frame"><rect width="840" height="694" rx="17"/></clipPath>
   </defs>
-  <rect x="1" y="1" width="1078" height="618" rx="22" fill="url(#panel)" stroke="#355576" stroke-width="2"/>
-  <g transform="translate(44 37)">
-    <circle r="7" fill="#ff967d"/><circle cx="25" r="7" fill="#ffd18c"/><circle cx="50" r="7" fill="#7bd7bd"/>
+  <g clip-path="url(#frame)">
+    <rect width="840" height="694" fill="#faf8f2"/>
+    <g transform="translate(30 15) scale(.94)" fill="#102d40">
+      <path fill="#e45420" d="M21 1h2v1c4-2 8 3 13 0-5 9-9 2-13 5v6h-2z"/>
+      <path d="M22 8 15 19h14zm-6 12h12v22h-3v-9a3 3 0 0 0-6 0v9h-3zM2 15h3v3h2v-3h3v3h2v-3h2v7H2zm1 8h11v18L3 37zm27-8h3v3h2v-3h3v3h2v-3h2v7H30zm0 8h11v14l-11 4z"/>
+      <path d="M8 27v5m28-5v5M22 22v4" stroke="#fffbef" stroke-width="2"/>
+    </g>
+    <text x="88" y="45" class="bar">Claude Code / cart</text>
+    <text x="804" y="45" class="meta" text-anchor="end">EXAMPLE</text>
+    <path d="M0 72H840V485H0Z" fill="#0a293c"/>
+    <text x="36" y="126"><tspan class="prompt">/do</tspan> Fix the failing cart test.</text>
+    <text x="103" y="165">Keep the assertions. Run the suite.</text>
+    <text x="103" y="204">Leave the changes local.</text>
+    <path stroke="#436374" d="M36 235H804"/>
+    <path stroke="#688796" d="M55 276V403"/>
+    <g stroke-width="3">
+      <circle cx="55" cy="282" r="16" fill="#0a293c" stroke="#ffac75"/>
+      <path d="m49 276 12 12m0-12-12 12" stroke="#ffac75"/>
+      <circle cx="55" cy="344" r="8" fill="#0a293c" stroke="#c9d9df"/>
+      <circle cx="55" cy="406" r="16" fill="#9ce3d5"/>
+      <path d="m47 405 6 6 10-11" stroke="#0a293c" fill="none"/>
+    </g>
+    <text x="94" y="291"><tspan class="amber">1 failed</tspan> · Empty cart returned null</text>
+    <text x="94" y="353" class="muted">src/cart.ts now returns 0</text>
+    <text x="94" y="415"><tspan class="prompt">8 passed</tspan> · Original assertions intact</text>
+    <path d="M28 485h54l-27 18Z" fill="#0a293c"/>
+    <text x="36" y="554" class="ink" font-weight="bold">/session-handoff</text>
+    <text x="36" y="608" class="ink">Fixed empty totals. All 8 tests passed.</text>
+    <text x="36" y="650" class="ink"><tspan class="accent">Next</tspan> · Test checkout in a browser.</text>
+    <rect x="1" y="1" width="838" height="692" rx="16" fill="none" stroke="#102d40" stroke-opacity=".18" stroke-width="2"/>
   </g>
-  <text x="540" y="44" text-anchor="middle" class="label">CLAUDE CODE  /  CART</text>
-  <text x="1034" y="44" text-anchor="end" class="label">EXAMPLE</text>
-  <path d="M1 72H1079M44 368H1036" stroke="#34526b"/>
-  <text x="44" y="124"><tspan class="prompt">/do</tspan> Fix the failing cart test. Keep the assertions.</text>
-  <text x="101" y="160">Run the cart suite and leave the changes local.</text>
-  <text x="44" y="226" class="amber">Before</text>
-  <text x="212" y="226">1 failed  ·  The empty cart returned null instead of 0.</text>
-  <text x="44" y="273" class="muted">Change</text>
-  <text x="212" y="273">src/cart.ts now returns 0 for an empty cart.</text>
-  <text x="44" y="320" class="pass">After</text>
-  <text x="212" y="320">8 passed  ·  0 failed  ·  Test assertions unchanged.</text>
-  <text x="44" y="424" class="prompt">/session-handoff</text>
-  <text x="44" y="470" class="muted">• Fixed the empty cart total in src/cart.ts.</text>
-  <text x="44" y="509" class="muted">• All 8 cart tests passed locally. No changes published.</text>
-  <text x="44" y="548" class="amber">• Next, check the checkout flow in a browser.</text>
-  <path d="M44 586h14" stroke="#84def5" stroke-width="4" class="cursor"/>
 </svg>
