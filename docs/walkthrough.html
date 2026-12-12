@@ -3,16 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="A two-minute narrated walkthrough of Citadel's product path, bounded synthetic result, and latest outside-authored baseline failure." />
+  <meta name="description" content="Follow a Citadel task from the first request to its verification record. Watch the two-minute walkthrough or read the transcript." />
 <meta name="theme-color" content="#06111f" />
   <link rel="canonical" href="https://sethgammon.github.io/Citadel/walkthrough.html" />
   <meta property="og:type" content="video.other" />
   <meta property="og:site_name" content="Citadel" />
   <meta property="og:title" content="Citadel | Two-minute evidence walkthrough" />
-  <meta property="og:description" content="Start with /do, inspect the bounded synthetic pass, then see the outside-authored diagnostic that invalidated its strong baseline." />
+  <meta property="og:description" content="Follow a task across agent sessions, inspect the evidence and see where a cost comparison failed." />
   <meta property="og:url" content="https://sethgammon.github.io/Citadel/walkthrough.html" />
   <meta property="og:image" content="https://sethgammon.github.io/Citadel/assets/citadel-social-preview.png" />
+  <meta property="og:image:alt" content="Citadel. Give your agent a job. Pick it up next session. Open source for Claude Code and OpenAI Codex." />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://sethgammon.github.io/Citadel/assets/citadel-social-preview.png" />
+  <meta name="twitter:image:alt" content="Citadel. Give your agent a job. Pick it up next session. Open source for Claude Code and OpenAI Codex." />
   <title>Citadel | Two-minute evidence walkthrough</title>
 <style>
     .walkthrough-shell { width: var(--site-shell); margin: 0 auto; }
@@ -61,7 +64,7 @@
       </div>
       <div class="site-nav-actions">
         <a class="site-nav-github" href="https://github.com/SethGammon/Citadel">GitHub</a>
-        <a class="site-nav-cta" href="evidence.html#reproduce">Verify</a>
+        <a class="site-nav-cta" href="index.html#install-section">Install</a>
         <button class="site-nav-toggle" type="button" data-site-nav-toggle aria-expanded="false" aria-controls="site-nav-mobile">Menu</button>
       </div>
     </div>
@@ -70,32 +73,33 @@
       <a class="site-nav-link" href="evidence.html">Evidence index</a>
       <a class="site-nav-link" href="optimizer.html">Optimizer</a>
       <a class="site-nav-link" href="research.html">Research program</a>
+      <a class="site-nav-link" href="index.html#inspect-pr">Try the offline PR example</a>
     </div>
   </nav>
 
   <main class="walkthrough-shell" id="main-content" tabindex="-1">
     <header class="walkthrough-hero">
-      <div class="site-kicker">Two-minute evaluator walkthrough</div>
-      <h1>Start with the product.<br /><span>End with the falsifiable claim.</span></h1>
-      <p>The full Citadel case in one short pass: progressive first use, operation evidence, six separately frozen studies, and the bounded result Sentient funding would generalize.</p>
+      <div class="site-kicker">Two-minute walkthrough</div>
+      <h1>Start with the product.<br /><span>See what the checks prove.</span></h1>
+      <p>Follow a request from <code>/do</code> to its verification record. This research video includes a funding proposal and predates the <a href="evidence.html">public holdout study</a>. To try Citadel now, <a href="index.html#install-section">install the plugin</a> or <a href="index.html#inspect-pr">inspect a sample PR offline</a>.</p>
     </header>
 
     <section class="video-frame" aria-label="Citadel application walkthrough video">
-      <video controls preload="metadata" poster="assets/application/02-evidence-hero.png">
+      <video controls preload="metadata" playsinline>
         <source src="assets/application/citadel-sentient-walkthrough.mp4" type="video/mp4" />
         <track kind="captions" srclang="en" label="English" src="assets/application/citadel-sentient-walkthrough.vtt" default />
         Your browser does not support embedded video. Read the transcript below or <a href="assets/application/citadel-sentient-walkthrough.mp4">download the MP4</a>.
       </video>
-      <div class="video-meta"><span>02:00 · 1920 × 1080 · H.264 + AAC</span><span>Generated narration · transcript below</span></div>
+      <div class="video-meta"><span>02:00 · 1920 × 1080 · H.264 + AAC</span><span>Generated narration · <a href="assets/application/walkthrough-narration.txt">Original transcript</a> · <a href="assets/application/citadel-sentient-walkthrough.vtt">Timed captions</a></span></div>
     </section>
 
     <section class="verification-demo" aria-labelledby="verification-demo-title">
       <header>
-        <div><div class="site-kicker">Recorded real output</div><h2 id="verification-demo-title">Watch the evidence reproduce.</h2></div>
-        <p>This 42-second supplement is rendered from commands actually executed in the release checkout. The committed JSON retains every output line, exit code, output digest, and source revision.</p>
+        <div><div class="site-kicker">Recorded command output</div><h2 id="verification-demo-title">Replay a verification run</h2></div>
+        <p>This 42-second recording shows verification commands in a Citadel v1.3.0 checkout. The linked JSON includes the output, exit codes, digests and source revision.</p>
       </header>
       <div class="video-frame">
-        <video controls preload="metadata" poster="assets/application/02-evidence-hero.png" aria-describedby="verification-demo-description">
+        <video controls preload="metadata" playsinline aria-describedby="verification-demo-description">
           <source src="assets/application/citadel-live-verification-demo.mp4" type="video/mp4" />
           Your browser does not support embedded video. <a href="assets/application/citadel-live-verification-demo.mp4">Download the MP4</a> or inspect the output transcript.
         </video>
@@ -104,22 +108,22 @@
     </section>
 
     <section class="transcript">
-      <div><div class="site-kicker">Accessible transcript</div><h2>The argument, in plain language.</h2><a class="site-button" href="assets/application/walkthrough-narration.txt">Download text</a></div>
+      <div><div class="site-kicker">Accessible transcript</div><h2>What changed since filming?</h2><a class="site-button" href="assets/application/walkthrough-narration.txt">Read the original narration</a></div>
       <div class="transcript-copy">
-        <p class="transcript-lede">Citadel starts with <code>/do</code>, then adds durable operation control only when the work needs it. The research case asks whether the complete operation—not merely one model call—can be made cheaper without hiding failure.</p>
+        <p class="transcript-lede">The research question was whether a smaller model could lower total cost after retries and verification. The public comparison had too few successful completions to support that conclusion. <a href="evidence.html#reproduce">Inspect the study and reproduction steps.</a></p>
         <details class="transcript-disclosure">
-          <summary><span>Read the complete transcript</span><small>Four parts · about two minutes</small></summary>
+          <summary><span>Read the summary and update</span><small>Original study + later holdout</small></summary>
           <div class="transcript-body">
-            <p>Citadel starts with one command: <code>/do</code>. You describe the engineering outcome, and Citadel chooses the smallest operating lane that can carry it. When work lasts longer, Citadel adds repository state, recovery, coordination, bounded execution, and a concrete next action around Claude Code or Codex.</p>
-            <p>The research question begins where ordinary orchestration ends. A smaller model is not cheaper if its answer fails, the verifier forces a retry, or the operation hides part of its cost. Citadel binds the declared route to observed execution, a verdict outside the routed model, cost lenses, and a signed receipt.</p>
-            <p>Earlier prospective studies tested that contract. Three local calibrations failed or missed their gates and remain public. A first Claude-plus-local policy preserved 12/12 outcomes but reduced comparison cost only 28.4%, missing its frozen 30% gate. A separately frozen hybrid v2 used twelve new synthetic tasks, preserved 12/12 outcomes for both policies, reduced Claude calls from twelve to five, and reduced comparison cost 38.7% with every frozen gate passed.</p>
-            <p>The later public holdout is the current result. It used 24 distinct outside-authored repositories, sealed sixteen evaluation routes before model calls, and published all 32 official verdicts. Direct Claude verified 2/16 and the controller 3/16 at 1.26% lower comparison cost. Because the baseline passed only 12.5%, Citadel does not call that useful quality preservation or savings. Sentient funding buys the retrieval, edit protocol, valid baseline, broader stacks, models, tools, hardware, complete cost, and learned operation-value policy still missing. The public gate remains at least 80% absolute verified completion, at least 95% of a valid frontier baseline, and at least 30% lower measured end-to-end cost; frontier must first clear 80% overall and 70% in every frozen task stratum.</p>
+            <p><strong>In the video.</strong> Citadel records which model attempted a task, whether an independent check passed, and what retries cost. Three early studies fell short. A fourth kept 12/12 verified outcomes and lowered comparison cost by 28.4%, below the 30% target.</p>
+            <p>A revised approach kept 12/12 verified outcomes on twelve new synthetic tasks. It reduced Claude calls from twelve to five and lowered comparison cost by 38.7%. Those tasks came from the author and ran on one workstation with one model pair.</p>
+            <p><strong>After filming.</strong> On outside-authored repositories, direct Claude verified 2/16 tasks and the controller verified 3/16. With so few successes, savings on real projects remain an open question.</p>
+            <p><strong>What would count?</strong> The baseline must pass at least 80% of tasks overall and 70% in each task group. The controller must reach 80% completion, retain at least 95% of that baseline and lower measured end-to-end cost by at least 30%. <a href="evidence.html">Read the full results.</a></p>
           </div>
         </details>
       </div>
     </section>
   </main>
-  <footer class="walkthrough-shell walkthrough-footer">Synthetic narration is disclosed · source transcript and rebuild script are committed · evidence is reproducible outside the routed models.</footer>
+  <footer class="walkthrough-shell walkthrough-footer">Synthetic narration is disclosed in the video details. <a href="index.html#product-story">Explore the handoff examples</a> · <a href="https://github.com/SethGammon/Citadel">View the repository</a></footer>
   <script src="site-system.js?v=20260803-1"></script>
 </body>
 </html>

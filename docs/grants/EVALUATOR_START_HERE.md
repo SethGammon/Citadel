@@ -38,7 +38,10 @@ The live-form audit and exact claim boundary are in
 
 ## Ninety-second technical review
 
-Run the complete offline evidence path without model access:
+Extract the [study source at `9bebf1a`](https://github.com/SethGammon/Citadel/archive/9bebf1a0bb3ae4136a6f502dc8169c3ae28561e5.zip)
+to a separate directory. Run the following command from the extracted root.
+The checks work offline without model access. Three checks compare the study's
+source files with frozen digests and reject the newer files in v1.4.5.
 
 ```text
 npm run grant:verify
