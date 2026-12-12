@@ -4,102 +4,84 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Follow a Citadel task from the first request to its verification record. Watch the two-minute walkthrough or read the transcript." />
-<meta name="theme-color" content="#06111f" />
+  <meta name="theme-color" content="#faf8f2" />
   <link rel="canonical" href="https://sethgammon.github.io/Citadel/walkthrough.html" />
   <meta property="og:type" content="video.other" />
   <meta property="og:site_name" content="Citadel" />
   <meta property="og:title" content="Citadel | Two-minute evidence walkthrough" />
   <meta property="og:description" content="Follow a task across agent sessions, inspect the evidence and see where a cost comparison failed." />
   <meta property="og:url" content="https://sethgammon.github.io/Citadel/walkthrough.html" />
-  <meta property="og:image" content="https://sethgammon.github.io/Citadel/assets/citadel-social-preview.png" />
-  <meta property="og:image:alt" content="Citadel. Give your agent a job. Pick it up next session. Open source for Claude Code and OpenAI Codex." />
+  <meta property="og:image" content="https://sethgammon.github.io/Citadel/assets/citadel-overview.png" />
+  <meta property="og:image:alt" content="Citadel. Coding agents. One shared plan. A blue citadel rises above clouds at sunrise." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sethgammon.github.io/Citadel/assets/citadel-social-preview.png" />
-  <meta name="twitter:image:alt" content="Citadel. Give your agent a job. Pick it up next session. Open source for Claude Code and OpenAI Codex." />
+  <meta name="twitter:image" content="https://sethgammon.github.io/Citadel/assets/citadel-overview.png" />
+  <meta name="twitter:image:alt" content="Citadel. Coding agents. One shared plan. A blue citadel rises above clouds at sunrise." />
   <title>Citadel | Two-minute evidence walkthrough</title>
-<style>
-    .walkthrough-shell { width: var(--site-shell); margin: 0 auto; }
-    .walkthrough-hero { padding: 86px 0 54px; text-align: center; }
-    .walkthrough-hero h1 { margin: 18px auto; max-width: 980px; font-size: clamp(48px, 7vw, 86px); line-height: .98; letter-spacing: -.06em; }
-    .walkthrough-hero h1 span { color: var(--site-cyan); }
-    .walkthrough-hero p { max-width: 760px; margin: 0 auto; color: var(--site-muted); font-size: 19px; line-height: 1.65; }
-    .video-frame { overflow: hidden; border: 1px solid var(--site-line-strong); border-radius: 20px; background: #020408; box-shadow: var(--site-shadow); }
-    .video-frame video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #020408; }
-    .video-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 18px 20px; color: var(--site-dim); font: 12px/1.5 var(--site-mono); }
-    .verification-demo { padding-top: 72px; }
-    .verification-demo header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .7fr); gap: 48px; align-items: end; margin-bottom: 24px; }
-    .verification-demo h2 { margin: 12px 0 0; font-size: clamp(34px, 5vw, 56px); letter-spacing: -.05em; }
-    .verification-demo p { margin: 0; color: var(--site-muted); font-size: 16px; line-height: 1.7; }
-    .transcript { display: grid; grid-template-columns: minmax(220px, .55fr) minmax(0, 1.45fr); gap: 60px; padding: 82px 0; }
-    .transcript h2 { margin: 12px 0; font-size: 42px; letter-spacing: -.045em; }
-    .transcript-copy { color: var(--site-muted); font-size: 17px; line-height: 1.75; }
-    .transcript-lede { margin: 0 0 20px; color: var(--site-text); font-size: 19px; line-height: 1.65; }
-    .transcript-disclosure { overflow: hidden; border: 1px solid var(--site-line); border-radius: 16px; background: var(--site-panel); box-shadow: var(--site-inset), 0 14px 34px rgba(0, 8, 27, .2); }
-    .transcript-disclosure summary { display: flex; min-height: 68px; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 20px; color: var(--site-text); cursor: pointer; font-weight: 750; list-style: none; }
-    .transcript-disclosure summary::-webkit-details-marker { display: none; }
-    .transcript-disclosure summary small { color: var(--site-dim); font: 11px/1.4 var(--site-mono); }
-    .transcript-disclosure summary::after { content: "+"; display: grid; flex: 0 0 30px; width: 30px; height: 30px; place-items: center; border: 1px solid var(--site-line-strong); border-radius: 50%; color: var(--site-cyan); font: 700 19px/1 var(--site-mono); }
-    .transcript-disclosure[open] summary { border-bottom: 1px solid var(--site-line); }
-    .transcript-disclosure[open] summary::after { content: "-"; }
-    .transcript-body { padding: 22px 20px 8px; }
-    .transcript-body p { margin: 0 0 18px; }
-    .walkthrough-footer { padding: 28px 0 48px; border-top: 1px solid var(--site-line); color: var(--site-dim); font: 12px/1.5 var(--site-mono); }
-    @media (max-width: 900px) { .transcript, .verification-demo header { grid-template-columns: 1fr; gap: 24px; } .walkthrough-hero { padding-top: 64px; } }
-    @media (max-width: 520px) { .transcript { padding: 64px 0; } .transcript h2 { font-size: 36px; } .transcript-disclosure summary { align-items: flex-start; } .transcript-disclosure summary small { display: none; } }
-  </style>
-<link rel="stylesheet" href="site-system.css?v=20260803-1" />
+  <link rel="icon" type="image/svg+xml" href="assets/keep.svg" />
+  <link rel="stylesheet" href="site-system.css?v=20261211-1" />
+  <link rel="stylesheet" href="assets/library.css" />
 </head>
 <body class="site-page site-walkthrough">
   <a class="site-skip-link" href="#main-content">Skip to content</a>
-  <div class="site-scroll-progress" aria-hidden="true"><span></span></div>
   <nav class="site-nav" aria-label="Primary navigation">
     <div class="site-nav-inner">
-      <a class="site-brand" href="index.html"><span class="site-brand-mark">C</span><span>Citadel</span></a>
+      <a class="site-brand" href="index.html"><img src="assets/keep.svg" width="40" height="42" alt="">Citadel</a>
       <div class="site-nav-links">
-        <a class="site-nav-link" href="index.html">Product</a>
-        <a class="site-nav-link" href="evidence.html">Evidence</a>
-        <a class="site-nav-link" href="optimizer.html">Optimizer</a>
-        <a class="site-nav-link" href="research.html">Research</a>
-        <a class="site-nav-link" href="walkthrough.html" aria-current="page">Walkthrough</a>
+        <a href="index.html#product-story">How it works</a>
+        <a href="index.html#do-demo">Playground</a>
+        <a href="evidence.html">Evidence</a>
+        <a href="research.html">Research</a>
+        <a href="https://github.com/SethGammon/Citadel#readme">Docs<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
       </div>
       <div class="site-nav-actions">
-        <a class="site-nav-github" href="https://github.com/SethGammon/Citadel">GitHub</a>
-        <a class="site-nav-cta" href="index.html#install-section">Install</a>
-        <button class="site-nav-toggle" type="button" data-site-nav-toggle aria-expanded="false" aria-controls="site-nav-mobile">Menu</button>
+        <a class="repo-link" href="https://github.com/SethGammon/Citadel"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.2-3.1 0 0 1-.3 3.2 1.2a11.7 11.7 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.7.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg> GitHub <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+        <a class="nav-install" href="index.html#install-section">Install</a>
+        <button type="button" data-site-nav-toggle aria-expanded="false" aria-controls="site-nav-mobile">Menu</button>
       </div>
     </div>
-    <div class="site-nav-mobile" id="site-nav-mobile" data-site-nav-mobile hidden>
-      <a class="site-nav-link" href="index.html">Product overview</a>
-      <a class="site-nav-link" href="evidence.html">Evidence index</a>
-      <a class="site-nav-link" href="optimizer.html">Optimizer</a>
-      <a class="site-nav-link" href="research.html">Research program</a>
-      <a class="site-nav-link" href="index.html#inspect-pr">Try the offline PR example</a>
+    <div id="site-nav-mobile" data-site-nav-mobile hidden>
+        <a href="index.html#product-story">How it works</a>
+        <a href="index.html#do-demo">Playground</a>
+        <a href="evidence.html">Evidence</a>
+        <a href="research.html">Research</a>
+        <a href="https://github.com/SethGammon/Citadel#readme">Docs<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+        <a href="walkthrough.html">Walkthrough</a>
+        <a href="https://github.com/SethGammon/Citadel"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.2-3.1 0 0 1-.3 3.2 1.2a11.7 11.7 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.7.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg> GitHub <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
     </div>
+    <div class="site-scroll-progress" aria-hidden="true"><span></span></div>
   </nav>
-
-  <main class="walkthrough-shell" id="main-content" tabindex="-1">
-    <header class="walkthrough-hero">
-      <div class="site-kicker">Two-minute walkthrough</div>
-      <h1>Start with the product.<br /><span>See what the checks prove.</span></h1>
-      <p>Follow a request from <code>/do</code> to its verification record. This research video includes a funding proposal and predates the <a href="evidence.html">public holdout study</a>. To try Citadel now, <a href="index.html#install-section">install the plugin</a> or <a href="index.html#inspect-pr">inspect a sample PR offline</a>.</p>
+  <main class="library" id="main-content" tabindex="-1">
+    <header class="folio">
+      <div>
+        <div class="folio-kicker">Video guide</div>
+        <h1>Start with the product.</h1>
+        <p>Follow a task from <code>/do</code> to the final checks. This two-minute film shows an earlier version of Citadel and the original research proposal. It predates the <a href="evidence.html">public holdout study</a>.</p>
+      </div>
+      <img src="assets/sunrise.webp" width="360" height="270" alt="" />
     </header>
+    <div class="chapter-links" role="navigation" aria-label="On this page">
+      <span>On this page</span>
+      <a href="#film">Walkthrough</a>
+      <a href="#verification">Terminal replay</a>
+      <a href="#transcript">Transcript &amp; updates</a>
+    </div>
 
-    <section class="video-frame" aria-label="Citadel application walkthrough video">
-      <video controls preload="metadata" playsinline>
+    <section id="film" class="video-frame" aria-label="Citadel application walkthrough video">
+      <video poster="assets/walkthrough-still.webp" controls preload="metadata" playsinline aria-label="Citadel walkthrough with English captions">
         <source src="assets/application/citadel-sentient-walkthrough.mp4" type="video/mp4" />
         <track kind="captions" srclang="en" label="English" src="assets/application/citadel-sentient-walkthrough.vtt" default />
         Your browser does not support embedded video. Read the transcript below or <a href="assets/application/citadel-sentient-walkthrough.mp4">download the MP4</a>.
       </video>
-      <div class="video-meta"><span>02:00 · 1920 × 1080 · H.264 + AAC</span><span>Generated narration · <a href="assets/application/walkthrough-narration.txt">Original transcript</a> · <a href="assets/application/citadel-sentient-walkthrough.vtt">Timed captions</a></span></div>
+      <div class="video-meta"><span>02:00 · 1920 × 1080 · H.264 + AAC</span><span>Synthetic narration is disclosed for this recording · <a href="assets/application/walkthrough-narration.txt">Original transcript</a> · <a href="assets/application/citadel-sentient-walkthrough.vtt">Timed captions</a></span></div>
     </section>
 
-    <section class="verification-demo" aria-labelledby="verification-demo-title">
+    <section id="verification" class="verification-demo" aria-labelledby="verification-demo-title">
       <header>
         <div><div class="site-kicker">Recorded command output</div><h2 id="verification-demo-title">Replay a verification run</h2></div>
         <p>This 42-second recording shows verification commands in a Citadel v1.3.0 checkout. The linked JSON includes the output, exit codes, digests and source revision.</p>
       </header>
       <div class="video-frame">
-        <video controls preload="metadata" playsinline aria-describedby="verification-demo-description">
+        <video poster="assets/verification-still.webp" controls preload="metadata" playsinline aria-label="Silent replay of the verification commands" aria-describedby="verification-demo-description">
           <source src="assets/application/citadel-live-verification-demo.mp4" type="video/mp4" />
           Your browser does not support embedded video. <a href="assets/application/citadel-live-verification-demo.mp4">Download the MP4</a> or inspect the output transcript.
         </video>
@@ -107,7 +89,7 @@
       </div>
     </section>
 
-    <section class="transcript">
+    <section id="transcript" class="transcript">
       <div><div class="site-kicker">Accessible transcript</div><h2>What changed since filming?</h2><a class="site-button" href="assets/application/walkthrough-narration.txt">Read the original narration</a></div>
       <div class="transcript-copy">
         <p class="transcript-lede">The research question was whether a smaller model could lower total cost after retries and verification. The public comparison had too few successful completions to support that conclusion. <a href="evidence.html#reproduce">Inspect the study and reproduction steps.</a></p>
@@ -120,10 +102,32 @@
             <p><strong>What would count?</strong> The baseline must pass at least 80% of tasks overall and 70% in each task group. The controller must reach 80% completion, retain at least 95% of that baseline and lower measured end-to-end cost by at least 30%. <a href="evidence.html">Read the full results.</a></p>
           </div>
         </details>
+        <p>Try the <a href="index.html#inspect-pr">offline pull request demo</a> or <a href="index.html#install-section">install Citadel</a> in your project.</p>
       </div>
     </section>
   </main>
-  <footer class="walkthrough-shell walkthrough-footer">Synthetic narration is disclosed in the video details. <a href="index.html#product-story">Explore the handoff examples</a> · <a href="https://github.com/SethGammon/Citadel">View the repository</a></footer>
-  <script src="site-system.js?v=20260803-1"></script>
+  <footer class="site-end">
+    <div class="end-inner">
+      <div><a class="site-brand" href="index.html"><img src="assets/keep.svg" width="40" height="42" alt="">Citadel</a><p>Open source under the <a href="https://github.com/SethGammon/Citadel/blob/main/LICENSE">MIT license</a>.<br>Built by <a href="https://github.com/SethGammon">Seth Gammon</a>.</p></div>
+      <div><strong>Get started</strong>
+        <a href="index.html#install-section">Installation</a>
+        <a href="walkthrough.html">Video walkthrough</a>
+        <a href="index.html#inspect-pr">PR inspector</a>
+      </div>
+      <div><strong>Research</strong>
+        <a href="evidence.html">Evidence index</a>
+        <a href="operation-control.html">Operation Proof</a>
+        <a href="optimizer.html">Optimizer Proof</a>
+        <a href="research.html">Research program</a>
+      </div>
+      <div><strong>Project</strong>
+        <a href="https://github.com/SethGammon/Citadel">GitHub <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+        <a href="https://github.com/SethGammon/Citadel/blob/main/docs/ARCHITECTURE.md">Architecture</a>
+        <a href="https://github.com/SethGammon/Citadel/releases">Releases</a>
+        <a href="https://github.com/SethGammon/Citadel/issues">Report an issue</a>
+      </div>
+    </div>
+  </footer>
+  <script src="site-system.js?v=20261211-1"></script>
 </body>
 </html>

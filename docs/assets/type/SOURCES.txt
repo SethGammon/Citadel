@@ -1,0 +1,11 @@
+Citadel serves these Latin variable fonts locally under the SIL Open Font
+License 1.1. The files are unchanged from the Fontsource packages listed
+below. Each family includes its package LICENSE as a separate text file.
+
+Newsreader, normal and italic, weights 200 to 800
+https://www.npmjs.com/package/@fontsource-variable/newsreader/v/5.3.1
+newsreader-OFL.txt
+
+DM Sans, normal, weights 100 to 1000
+https://www.npmjs.com/package/@fontsource-variable/dm-sans/v/5.3.1
+dm-sans-OFL.txt

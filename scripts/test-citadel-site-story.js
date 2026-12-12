@@ -50,10 +50,10 @@ const checks = [
   ['story section exists', html.includes('id="product-story"')],
   ['Operation Fork section exists', html.includes('id="operation-fork"') && html.includes('One objective. Two runtimes. One proof standard.')],
   ['Operation Fork demonstrates verified and missing evidence', html.includes('data-fork-mode="verified"') && html.includes('data-fork-mode="missing"') && html.includes('Insufficient evidence')],
-  ['Operation Fork refuses manufactured winners', html.includes('Speed and cost do not manufacture a winner') && html.includes('refuses to recommend or select a winner')],
-  ['Operation Fork mobile comparison stacks', html.includes('.operation-fork-runtimes { grid-template-columns: 1fr; }')],
-  ['hero shows the first-success path', html.includes('Citadel first-success path') && html.includes('Copy the handoff into a new session')],
-  ['screen transition names its value', html.includes('See the work survive a session')],
+  ['Operation Fork refuses manufactured winners', html.includes('Neither speed nor cost breaks the tie') && html.includes('cannot select a winner')],
+  ['Operation Fork mobile comparison stacks', siteCss.includes('.operation-fork-runtimes { grid-template-columns: 1fr; }')],
+  ['hero shows the first-success path', html.includes('href="#install-section">Get started') && html.includes('href="#product-story"') && html.includes('Copy the handoff into a new session')],
+  ['feature links open the relevant scenario', ['campaign', 'fleet'].every(id => html.includes(`data-journey="${id}"`)) && html.includes('link.dataset.journey')],
   ['document uses native scrolling', siteCss.includes('body.site-home') && siteCss.includes('overflow-y: auto') && !html.includes('// Wheel interception')],
   ['native-scroll landing does not autofocus below the hero', !html.includes('// Focus input on load') && !html.includes('setTimeout(() => input.focus(), 100)')],
   ['custom scrollbar and progress rail are explicit', siteCss.includes('*::-webkit-scrollbar-thumb') && siteCss.includes('scrollbar-color:') && html.includes('site-scroll-progress')],
@@ -71,16 +71,16 @@ const checks = [
   ['first request uses the selected plugin syntax', copied.includes('/do review README.md') && copied.includes('$citadel.do review README.md') && /data-runtime-path="codex" hidden>\s*<div class="final-cta-label">[^<]+<\/div>\s*<button[^>]+data-copy="first-request-codex"/.test(html)],
   ['handoff text and campaign continuation are distinct', installation.includes('/session-handoff') && installation.includes('Copy the handoff text') && installation.includes('registered campaign') && installation.includes('/do continue') && installation.includes('$citadel.do continue')],
   ['keyboard arrow navigation covers tablists', html.includes("['ArrowLeft', 'ArrowRight']")],
-  ['copy controls have visible feedback', html.includes("button.classList.add('is-copied')") && html.includes('.install-copy.is-copied::after { content: "Copied"')],
+  ['copy controls have visible feedback', html.includes("button.classList.add('is-copied')") && siteCss.includes('.install-copy.is-copied') && html.includes("button.textContent = 'Copied'")],
   ['repository inspector exists', html.includes('aria-label="Repository state inspector"')],
   ['playback controls exist', ['story-prev', 'story-play', 'story-next', 'story-reset'].every(id => html.includes(`id="${id}"`))],
   ['fresh session step exists', html.includes('fresh process restored')],
   ['unknown evidence state exists', html.includes('production-source  UNKNOWN')],
   ['fleet worktrees exist', html.includes('wt-fleet-api') && html.includes('wt-fleet-components') && html.includes('wt-fleet-utils')],
-  ['reduced motion participates in playback', html.includes("prefers-reduced-motion: reduce")],
-  ['mobile story layout exists', html.includes('.story-layout { grid-template-columns: 1fr; }')],
-  ['mobile router choices use a readable grid', siteCss.includes('.site-home .generators { grid-template-columns: 1fr 1fr;') && siteCss.includes('overflow: visible')],
-  ['progressive complexity starts with do', html.includes('One entry point, four levels') && html.includes('/do &lt;request&gt;') && !html.includes('Most users stay at 1-2')],
+  ['reduced motion is honored across the site', siteCss.includes('animation: none !important') && siteCss.includes("prefers-reduced-motion: reduce")],
+  ['mobile story layout exists', siteCss.includes('.story-layout { grid-template-columns: 1fr; }')],
+  ['mobile router choices use a readable grid', siteCss.includes('.generators { display: grid; grid-template-columns: 1fr 1fr;') && html.includes('data-pool="campaign"')],
+  ['progressive complexity starts with do', html.indexOf('Start with <code>/do</code>') > 0 && html.indexOf('Start with <code>/do</code>') < html.indexOf('Run a fleet') && html.includes('/do &lt;request&gt;') && !html.includes('Most users stay at 1-2')],
   ['comparison reports the control and treatment in context', html.includes('106 failed attempts and 315 stale updates') && html.includes('CASE_STUDY_DEPLOY_STEWARD.md') && html.includes('disposable GitHub repositories')],
   ['preview avoids invented timing and token estimates', html.includes('Preview only') && !html.includes('~500 tokens') && !html.includes('tokens to classify')],
   ['all public surfaces use the shared system', [html, operation, optimizer, research, evidence, walkthrough].every(page => page.includes('site-system.css') && page.includes('site-system.js') && page.includes('site-nav'))],
@@ -95,12 +95,17 @@ const checks = [
     ['optimizer.html', optimizer], ['research.html', research], ['evidence.html', evidence], ['walkthrough.html', walkthrough]
   ].every(([file, source]) => localLinksResolve(file, source))],
   ['experience contract names all acceptance questions', (contract.match(/^\d+\. /gm) || []).length >= 7],
-  ['public story copy contains no em dash', !html.slice(html.indexOf('<section class="story-section"'), html.indexOf('<!-- Vertical tier cascade -->')).includes('—')]
-  ,['fallback documentation links are real', html.includes('href="CAMPAIGNS.md"') && html.includes('href="CLAUDE_INSTALLATION_GUIDE.md"')]
-  ,['public skill count is current', html.includes(`Skills · ${skillCount} built in`)]
-  ,['public proof and install copy contains no em dash', !html.slice(html.indexOf('<section class="proof-section"'), html.indexOf('<!-- Final CTA')).includes('—')]
-  ,['homepage payload remains under declared 250KB source budget', Buffer.byteLength(html + siteCss + siteJs, 'utf8') < 250 * 1024]
-  ,['animated stats use published values', [...html.matchAll(/class="stat-num">(\d+)</g)].map(match => Number(match[1])).join(',') === [skillCount, 4, hookCount, 2].join(',') && html.includes('const target = Number(el.textContent)')]
+  ['public story copy contains no em dash', !html.slice(html.indexOf('<main '), html.indexOf('id="proof"')).includes('—')],
+  ['fallback documentation links are real', html.includes('href="CAMPAIGNS.md"') && html.includes('href="CLAUDE_INSTALLATION_GUIDE.md"')],
+  ['public skill count is current', html.includes(`Skills · ${skillCount} built in`)],
+  ['public proof and install copy contains no em dash', !html.slice(html.indexOf('id="proof"'), html.indexOf('</main>')).includes('—')],
+  ['homepage payload remains under declared 250KB source budget', Buffer.byteLength(html + siteCss + siteJs, 'utf8') < 250 * 1024],
+  ['source catalog matches every skill', (html.match(/<li><a href="https:\/\/github.com\/SethGammon\/Citadel\/blob\/main\/skills\//g) || []).length === skillCount &&
+    fs.readdirSync(path.join(root, 'skills')).every(name => !fs.existsSync(path.join(root, 'skills', name, 'SKILL.md')) || html.includes(`/skills/${name}/SKILL.md">/${name}</a>`))],
+  ['source counts stay current', html.includes(`templates for ${hookCount} hook events`) && html.includes('four orchestrators') && html.includes('two runtimes')],
+  ['shared art and type are shipped', ['keep.svg', 'sunrise.webp', 'observatory.webp', 'citadel-overview.png', 'type/dm-sans-latin-wght-normal.woff2', 'type/newsreader-latin-wght-normal.woff2', 'type/newsreader-latin-wght-italic.woff2'].every(asset =>
+    (html + siteCss).includes('assets/' + asset) && fs.statSync(path.join(root, 'docs', 'assets', asset)).size > 0)],
+  ['all home anchors target an existing section', [...html.matchAll(/href="#([^"]+)"/g)].every(([, id]) => html.includes(`id="${id}"`))]
 ];
 
 for (const [name, pass] of checks) {

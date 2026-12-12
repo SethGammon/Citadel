@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
 const BASE_URL = String(process.env.CITADEL_SITE_URL || 'https://sethgammon.github.io/Citadel').replace(/\/$/, '');
 const LOCAL_RELEASE = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'docs', 'site-release-manifest.json'), 'utf8'));
 const EXPECTED = Object.freeze([
-  { path: '/', title: 'Citadel |', phrase: 'Start with /do' },
+  { path: '/', title: 'Citadel |', phrase: 'Coding agents.' },
   { path: '/evidence.html', title: 'Citadel Evidence |', phrase: 'Inspect the claim' },
   { path: '/operation-control.html', title: 'Citadel Operation Control |', phrase: 'Control the operation' },
   { path: '/optimizer.html', title: 'Citadel Optimizer |', phrase: 'Route by evidence' },
@@ -55,7 +55,7 @@ async function inspectPage(browser, spec, viewport) {
   assert(facts.h1.includes(spec.phrase), `${spec.path} h1 mismatch: ${facts.h1}`);
   assert(facts.canonical.startsWith(`${BASE_URL}/`) || facts.canonical === `${BASE_URL}/`, `${spec.path} canonical missing`);
   assert(facts.description.length >= 60, `${spec.path} description too short`);
-  assert(facts.ogImage === `${BASE_URL}/assets/citadel-social-preview.png`, `${spec.path} social image mismatch`);
+  assert(facts.ogImage === `${BASE_URL}/assets/citadel-overview.png`, `${spec.path} social image mismatch`);
   assert.strictEqual(facts.scrollY, 0, `${spec.path} did not open at scroll zero`);
   assert.strictEqual(facts.active, 'BODY', `${spec.path} stole initial focus`);
   assert(facts.scrollWidth <= facts.clientWidth + 1, `${spec.path} has horizontal overflow ${facts.scrollWidth}/${facts.clientWidth}`);

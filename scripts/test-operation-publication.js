@@ -52,7 +52,7 @@ assert(page.includes('{"answer":999}'));
 assert(page.includes('{"answer":213}'));
 assert(page.includes('href="https://github.com/SethGammon/Citadel/tree/main/benchmarks/roma-operation-control"'));
 assert(grant.includes('Citadel-controlled ROMA'));
-assert(grant.includes('Proposed public-goods grant: **$150,000**'));
+assert(grant.includes('The proposal is **$150,000 over nine months**'));
 assert(grant.includes('No outside reviewer, outreach campaign, or third-party selector is required.'));
 assert(index.includes('href="operation-control.html">Operation Proof</a>'));
 

@@ -1,9 +1,16 @@
 {
   "name": "Citadel",
   "short_name": "Citadel",
-  "description": "A progressive operating and evidence layer for coding agents.",
+  "description": "Coordinate coding agents across sessions and keep the plan in your repository.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#06111f",
-  "theme_color": "#06111f"
+  "background_color": "#faf8f2",
+  "theme_color": "#faf8f2",
+  "icons": [
+    {
+      "src": "assets/keep.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
 }
