@@ -19,10 +19,17 @@
     mobile.querySelectorAll('a, button').forEach((control) => control.addEventListener('click', () => {
       closeMobile();
     }));
+    const nav = toggle.closest('nav');
+    document.addEventListener('click', event => {
+      if (!mobile.hidden && !nav.contains(event.target)) closeMobile();
+    });
+    nav.addEventListener('focusout', event => {
+      if (!mobile.hidden && event.relatedTarget && !nav.contains(event.relatedTarget)) closeMobile();
+    });
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') closeMobile(true);
     });
-    window.matchMedia('(min-width: 1081px)').addEventListener('change', (event) => {
+    window.matchMedia('(min-width: 981px)').addEventListener('change', (event) => {
       if (event.matches) closeMobile();
     });
   }
@@ -40,21 +47,6 @@
   }, { passive: true });
   updateProgress();
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const revealTargets = [...document.querySelectorAll('[data-site-reveal]')];
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    revealTargets.forEach((element) => element.classList.add('is-visible'));
-  } else {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
-    revealTargets.forEach((element) => {
-      element.classList.add('site-reveal');
-      observer.observe(element);
-    });
-  }
+  window.addEventListener('resize', updateProgress);
+  if ('ResizeObserver' in window) new ResizeObserver(updateProgress).observe(document.body);
 })();

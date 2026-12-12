@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="The Citadel research program: open operation control, model-external outcome verification, economic evidence, current proof, and funded milestones." />
-<meta name="theme-color" content="#06111f" />
+  <meta name="theme-color" content="#faf8f2" />
   <link rel="canonical" href="https://sethgammon.github.io/Citadel/research.html" />
   <link rel="manifest" href="site.webmanifest" />
   <meta property="og:type" content="website" />
@@ -12,73 +12,71 @@
   <meta property="og:title" content="Citadel Research Program | Make agent optimization falsifiable" />
   <meta property="og:description" content="Open methods, signed receipts, retained failures, prospective local comparisons, and a precise boundary around what Citadel has and has not proved." />
   <meta property="og:url" content="https://sethgammon.github.io/Citadel/research.html" />
-  <meta property="og:image" content="https://sethgammon.github.io/Citadel/assets/citadel-social-preview.png" />
-  <meta property="og:image:alt" content="Citadel. Give your agent a job. Pick it up next session. Open source for Claude Code and OpenAI Codex." />
+  <meta property="og:image" content="https://sethgammon.github.io/Citadel/assets/citadel-overview.png" />
+  <meta property="og:image:alt" content="Citadel. Coding agents. One shared plan. A blue citadel rises above clouds at sunrise." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sethgammon.github.io/Citadel/assets/citadel-social-preview.png" />
-  <meta name="twitter:image:alt" content="Citadel. Give your agent a job. Pick it up next session. Open source for Claude Code and OpenAI Codex." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23070b12%22/><path d=%22M8 8h16v5H13v6h11v5H8z%22 fill=%22%2345ddff%22/></svg>" />
+  <meta name="twitter:image" content="https://sethgammon.github.io/Citadel/assets/citadel-overview.png" />
+  <meta name="twitter:image:alt" content="Citadel. Coding agents. One shared plan. A blue citadel rises above clouds at sunrise." />
+
   <title>Citadel Research Program | Proof before optimization claims</title>
-<link rel="stylesheet" href="site-system.css?v=20260803-1" />
+  <link rel="icon" type="image/svg+xml" href="assets/keep.svg" />
+  <link rel="stylesheet" href="site-system.css?v=20261211-1" />
+  <link rel="stylesheet" href="assets/library.css" />
 </head>
 <body class="site-page site-proof site-research">
   <a class="site-skip-link" href="#main-content">Skip to content</a>
-  <div class="site-scroll-progress" aria-hidden="true"><span></span></div>
   <nav class="site-nav" aria-label="Primary navigation">
     <div class="site-nav-inner">
-      <a class="site-brand" href="index.html"><span class="site-brand-mark">C</span><span>Citadel</span></a>
+      <a class="site-brand" href="index.html"><img src="assets/keep.svg" width="40" height="42" alt="">Citadel</a>
       <div class="site-nav-links">
-        <a class="site-nav-link" href="index.html#product-story">How it works</a>
-        <a class="site-nav-link" href="evidence.html">Evidence</a>
-        <a class="site-nav-link" href="operation-control.html">Operation Control</a>
-        <a class="site-nav-link" href="optimizer.html">Optimizer</a>
-        <a class="site-nav-link" href="research.html" aria-current="page">Research</a>
+        <a href="index.html#product-story">How it works</a>
+        <a href="index.html#do-demo">Playground</a>
+        <a href="evidence.html">Evidence</a>
+        <a href="research.html" aria-current="page">Research</a>
+        <a href="https://github.com/SethGammon/Citadel#readme">Docs<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
       </div>
       <div class="site-nav-actions">
-        <a class="site-nav-github" href="https://github.com/SethGammon/Citadel">GitHub</a>
-        <a class="site-nav-cta" href="#milestones">Funded work</a>
-        <button class="site-nav-toggle" type="button" data-site-nav-toggle aria-expanded="false" aria-controls="site-nav-mobile">Menu</button>
+        <a class="repo-link" href="https://github.com/SethGammon/Citadel"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.2-3.1 0 0 1-.3 3.2 1.2a11.7 11.7 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.7.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg> GitHub <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+        <a class="nav-install" href="index.html#install-section">Install</a>
+        <button type="button" data-site-nav-toggle aria-expanded="false" aria-controls="site-nav-mobile">Menu</button>
       </div>
     </div>
-    <div class="site-nav-mobile" id="site-nav-mobile" data-site-nav-mobile hidden>
-      <a class="site-nav-link" href="index.html">Overview</a>
-      <a class="site-nav-link" href="evidence.html">Evidence index</a>
-      <a class="site-nav-link" href="operation-control.html">Operation Control</a>
-      <a class="site-nav-link" href="optimizer.html">Optimizer</a>
-      <a class="site-nav-link" href="#evidence">Evidence ledger</a>
-      <a class="site-nav-link" href="#milestones">Funded milestones</a>
-      <a class="site-nav-link" href="#claims">Claim boundary</a>
+    <div id="site-nav-mobile" data-site-nav-mobile hidden>
+        <a href="index.html#product-story">How it works</a>
+        <a href="index.html#do-demo">Playground</a>
+        <a href="evidence.html">Evidence</a>
+        <a href="research.html" aria-current="page">Research</a>
+        <a href="https://github.com/SethGammon/Citadel#readme">Docs<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+        <a href="walkthrough.html">Walkthrough</a>
+        <a href="https://github.com/SethGammon/Citadel"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.2-3.1 0 0 1-.3 3.2 1.2a11.7 11.7 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.7.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg> GitHub <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
     </div>
+    <div class="site-scroll-progress" aria-hidden="true"><span></span></div>
   </nav>
-
-  <main class="shell" id="main-content" tabindex="-1">
-    <header class="hero">
+  <main class="library" id="main-content" tabindex="-1">
+    <header class="folio">
       <div>
-        <div class="eyebrow">Open agent optimization research</div>
-        <h1>Make agent optimization <span>falsifiable.</span></h1>
-        <p class="hero-copy">
-          Citadel is building the evidence layer between an optimization policy
-          and its claim. It controls what an agent operation may run, records
-          what actually ran, and asks a deterministic verifier outside the routed model whether the work
-          counts. <strong>A cheaper failure is not a saving. An unknown is not zero.</strong>
-        </p>
-        <div class="site-button-row" style="margin-top:30px;">
-          <a class="site-button primary" href="#evidence">Inspect the evidence</a>
-          <a class="site-button" href="https://github.com/SethGammon/Citadel/blob/main/docs/grants/SENTIENT_OPTIMIZER_APPLICATION_DRAFT.md">Read the grant draft</a>
-        </div>
+        <div class="folio-kicker">Research program</div>
+        <h1>Make agent optimization <em>measurable.</em></h1>
+        <p>Can a mix of local and hosted models finish the same work for less? The proposed study counts the cost of setup, retries and verification alongside the cost of each model call.</p>
       </div>
-      <aside class="claim-card" aria-label="Research status">
-        <div class="claim-label">Research status</div>
-        <h2>The measurement loop works. The outside baseline did not.</h2>
-        <p>
-          A calibrated synthetic hybrid preserved 12/12 verified operations at
-          38.7% lower comparison cost. The later outside-authored diagnostic
-          verified only 3/16 for the controller and 2/16 for direct Claude, so
-          Citadel rejects a general optimization claim.
-        </p>
-        <code>outside controller / Claude: 3 / 2 of 16<br />comparison cost: -1.26%; not actual cash<br />general production result: not demonstrated</code>
-      </aside>
+      <img src="assets/observatory.webp" width="360" height="270" alt="" />
     </header>
+    <div class="chapter-links" role="navigation" aria-label="On this page">
+      <span>On this page</span>
+      <a href="#thesis">Method</a>
+      <a href="#evidence">Study record</a>
+      <a href="#milestones">Proposal</a>
+      <a href="#claims">Limits</a>
+    </div>
+
+    <aside class="claim-card" aria-label="Research status">
+      <div>
+        <div class="claim-label">Research status</div>
+        <h2>Why the comparison stopped</h2>
+        <p>In a controlled trial, both routes completed 12/12 synthetic tasks and the hybrid route cut comparison cost by 38.7%. On outside projects, direct Claude completed just 2/16 tasks. That baseline is too weak to judge savings.</p>
+      </div>
+      <code>outside controller / Claude: 3 / 2 of 16<br />comparison cost: -1.26%; not actual cash<br />general production result: not demonstrated</code>
+    </aside>
 
     <div class="proof-strip" aria-label="Citadel research evidence summary">
       <div class="proof-stat"><strong>240</strong><span>signed prospective comparison cells</span></div>
@@ -89,50 +87,33 @@
 
     <section id="thesis">
       <div class="section-heading">
-        <div><div class="proof-kicker">The research thesis</div><h2>Optimize the whole operation, then prove the outcome.</h2></div>
-        <p>
-          Prompt routing is only one decision. Real agent economics also depend
-          on topology, decomposition, retries, tools, timeouts, local versus
-          hosted execution, verification, and recovery. Citadel turns those
-          choices into a bounded contract whose result can be reproduced and
-          rejected.
-        </p>
+        <div><div class="proof-kicker">Method</div><h2>Count every attempt</h2></div>
+        <p>The initial model choice explains only part of the cost. Each failed attempt can trigger new tool calls, another model or a fresh round of tests. The comparison needs to include all of them.</p>
       </div>
       <div class="research-thesis" data-site-reveal>
         <article class="research-thesis-card">
-          <div class="proof-kicker">What is different</div>
-          <h3>The optimizer does not grade its own homework.</h3>
-          <p>
-            A selected executor cannot become the winner because it sounded
-            confident, reported a low number, or produced a patch. Requested
-            and observed runtime facts are reconciled, required artifacts are
-            checked, and a model-external repository verifier decides completion.
-          </p>
+          <div class="proof-kicker">Verification</div>
+          <h3>Who checks the work?</h3>
+          <p>Citadel checks the selected model against the model that actually ran. It then looks for the expected files and runs repository tests outside the agent. A confident answer alone cannot pass.</p>
         </article>
         <article class="research-thesis-card target">
-          <div class="proof-kicker">Funded target</div>
-          <h3>A result strong enough to survive a no.</h3>
-          <p>Across a preregistered multi-stack benchmark, the funded controller targets:</p>
+          <div class="proof-kicker">Proposed targets</div>
+          <h3>How high is the bar?</h3>
+          <p>To pass across multiple agent stacks, the controller must hit all three targets.</p>
           <div class="target-pair">
             <div class="target-number"><strong>≥80%</strong><span>absolute verified completion</span></div>
             <div class="target-number"><strong>≥95%</strong><span>of a valid frontier baseline</span></div>
             <div class="target-number"><strong>≥30%</strong><span>lower measured end-to-end cost</span></div>
           </div>
-          <p style="margin-top:16px;font-size:13px;">Frontier must first verify at least 80% overall and 70% in every frozen task stratum, or the comparison is baseline-invalid.</p>
+          <p>The strongest route must first pass at least 80% of tasks overall and 70% in every task group.</p>
         </article>
       </div>
     </section>
 
     <section id="evidence">
       <div class="section-heading">
-        <div><div class="proof-kicker">Evidence ladder</div><h2>What exists today, in order of claim strength.</h2></div>
-        <p>
-          Each rung answers a different question. Implementation evidence shows
-          the mechanism exists. Retrospective evidence calibrates it. Prospective
-          evidence shows the public runtime seam works. Six comparative studies
-          show the progression from timeout sensitivity and escalation regressions
-          to a passed, narrowly calibrated hybrid support envelope.
-        </p>
+        <div><div class="proof-kicker">Evidence ladder</div><h2>From prototype to public test</h2></div>
+        <p>Follow the studies in sequence to see how each result shaped the next experiment. The <a href="evidence.html#ledger">evidence index</a> links to the reports.</p>
       </div>
       <div class="proof-ledger">
         <article class="proof-ledger-item">
@@ -200,13 +181,8 @@
 
     <section id="milestones">
       <div class="section-heading">
-        <div><div class="proof-kicker">Funded work</div><h2>Four milestones, each with a failure condition.</h2></div>
-        <p>
-          The grant does not fund a promise to make Citadel look intelligent.
-          It funds a public research program whose method, artifacts, cost
-          lenses, and negative results remain inspectable whether the final
-          performance target passes or fails.
-        </p>
+        <div><div class="proof-kicker">Funded work</div><h2>Four milestones</h2></div>
+        <p>Each milestone has a test. The <a href="https://github.com/SethGammon/Citadel/blob/main/docs/grants/SENTIENT_OPTIMIZER_APPLICATION_DRAFT.md">grant draft</a> describes how to publish the results even if the controller misses the target.</p>
       </div>
       <div class="milestone-grid">
         <article class="milestone-card" data-step="01">
@@ -238,14 +214,8 @@
 
     <section id="claims">
       <div class="section-heading">
-        <div><div class="proof-kicker">Claim boundary</div><h2>Credibility comes from saying exactly where the proof ends.</h2></div>
-        <p>
-          Citadel has a positive synthetic result and a later outside-authored
-          diagnostic that invalidated its baseline. The controller can be held
-          accountable when a policy or comparison fails. It does not yet have
-          the complete-cost, strong-baseline, multi-stack evidence needed for a
-          general claim.
-        </p>
+        <div><div class="proof-kicker">Claim boundary</div><h2>What remains to test</h2></div>
+        <p>Reproducing one experiment tells us the method works on that sample. Measuring savings on ordinary projects requires complete costs and a stronger baseline across multiple agent stacks.</p>
       </div>
       <div class="claim-boundary-list">
         <article class="claim-boundary-column">
@@ -277,15 +247,9 @@
 
     <section class="closing">
       <article class="closing-card">
-        <div class="eyebrow">Why Sentient</div>
-        <h2>A native fit for token and economic optimization.</h2>
-        <p>
-          Sentient's product request asks for a layer that can optimize agents
-          across models and workflows. Citadel contributes the operation-level
-          control and proof discipline needed to tell a genuine economic win
-          from a cheaper failed attempt. The first ROMA adapter makes that fit
-          concrete rather than hypothetical.
-        </p>
+        <div class="eyebrow">Related work</div>
+        <h2>Inside the ROMA adapter</h2>
+        <p>The ROMA adapter connected Citadel to Sentient’s recursive solver. That gave us a way to record which modules ran and whether their answers passed the same tests as direct model calls.</p>
         <div class="links">
           <a class="button primary" href="https://github.com/SethGammon/Citadel/tree/main/benchmarks/hybrid-economic-pilot-v2">Inspect passed hybrid evidence</a>
           <a class="button" href="operation-control.html">Operation proof</a>
@@ -294,16 +258,35 @@
         </div>
       </article>
       <aside class="closing-card">
-        <div class="claim-label">Public research principle</div>
-        <p style="font-size:22px;line-height:1.45;color:var(--site-text);">A failed frozen hypothesis is a result. A missing receipt is not.</p>
-        <p style="font:11px/1.65 var(--site-mono);color:var(--site-dim);">Observed 2026-08-01 · application not yet submitted</p>
+        <div class="claim-label">Proposal archive</div>
+        <p>The linked application is a draft. The targets describe proposed work.</p>
+        <p>Original record · 1 August 2026</p>
       </aside>
     </section>
   </main>
 
-  <footer>
-    <div class="shell">Citadel research program · operation control, model-external verification, and honest agent economics · bounded performance gate passed; generalization gate open.</div>
+  <footer class="site-end">
+    <div class="end-inner">
+      <div><a class="site-brand" href="index.html"><img src="assets/keep.svg" width="40" height="42" alt="">Citadel</a><p>Open source under the <a href="https://github.com/SethGammon/Citadel/blob/main/LICENSE">MIT license</a>.<br>Built by <a href="https://github.com/SethGammon">Seth Gammon</a>.</p></div>
+      <div><strong>Get started</strong>
+        <a href="index.html#install-section">Installation</a>
+        <a href="walkthrough.html">Video walkthrough</a>
+        <a href="index.html#inspect-pr">PR inspector</a>
+      </div>
+      <div><strong>Research</strong>
+        <a href="evidence.html">Evidence index</a>
+        <a href="operation-control.html">Operation Proof</a>
+        <a href="optimizer.html">Optimizer Proof</a>
+        <a href="research.html">Research program</a>
+      </div>
+      <div><strong>Project</strong>
+        <a href="https://github.com/SethGammon/Citadel">GitHub <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+        <a href="https://github.com/SethGammon/Citadel/blob/main/docs/ARCHITECTURE.md">Architecture</a>
+        <a href="https://github.com/SethGammon/Citadel/releases">Releases</a>
+        <a href="https://github.com/SethGammon/Citadel/issues">Report an issue</a>
+      </div>
+    </div>
   </footer>
-  <script src="site-system.js?v=20260803-1"></script>
+  <script src="site-system.js?v=20261211-1"></script>
 </body>
 </html>

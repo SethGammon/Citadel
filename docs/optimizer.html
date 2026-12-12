@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Citadel Optimizer: the engineering proof surface for outcome-aware economic routing across open agent stacks." />
-<meta name="theme-color" content="#06111f" />
+  <meta name="theme-color" content="#faf8f2" />
   <link rel="canonical" href="https://sethgammon.github.io/Citadel/optimizer.html" />
   <link rel="manifest" href="site.webmanifest" />
   <meta property="og:type" content="website" />
@@ -12,511 +12,70 @@
   <meta property="og:title" content="Citadel Optimizer | Outcome-aware economic routing" />
   <meta property="og:description" content="Prospective, signed comparisons of model-routing policies with independent answer verification and explicit cost boundaries." />
   <meta property="og:url" content="https://sethgammon.github.io/Citadel/optimizer.html" />
-  <meta property="og:image" content="https://sethgammon.github.io/Citadel/assets/citadel-social-preview.png" />
-  <meta property="og:image:alt" content="Citadel. Give your agent a job. Pick it up next session. Open source for Claude Code and OpenAI Codex." />
+  <meta property="og:image" content="https://sethgammon.github.io/Citadel/assets/citadel-overview.png" />
+  <meta property="og:image:alt" content="Citadel. Coding agents. One shared plan. A blue citadel rises above clouds at sunrise." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sethgammon.github.io/Citadel/assets/citadel-social-preview.png" />
-  <meta name="twitter:image:alt" content="Citadel. Give your agent a job. Pick it up next session. Open source for Claude Code and OpenAI Codex." />
+  <meta name="twitter:image" content="https://sethgammon.github.io/Citadel/assets/citadel-overview.png" />
+  <meta name="twitter:image:alt" content="Citadel. Coding agents. One shared plan. A blue citadel rises above clouds at sunrise." />
   <title>Citadel Optimizer | Outcome-aware economic routing</title>
-  <style>
-    :root {
-      --bg: #091018;
-      --surface: #111b27;
-      --surface-2: #172434;
-      --border: #2b4157;
-      --text: #eff7ff;
-      --muted: #98aabd;
-      --cyan: #28dbff;
-      --blue: #6aa7ff;
-      --green: #58d68d;
-      --amber: #ffbf69;
-      --red: #ff7b72;
-      --mono: "SFMono-Regular", "Cascadia Code", Consolas, monospace;
-      --sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-
-    * { box-sizing: border-box; }
-
-    html {
-      color-scheme: dark;
-      background: var(--bg);
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--text);
-      font-family: var(--sans);
-      background:
-        radial-gradient(circle at 15% 0%, rgba(40, 219, 255, 0.12), transparent 34rem),
-        radial-gradient(circle at 88% 10%, rgba(106, 167, 255, 0.1), transparent 30rem),
-        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px),
-        var(--bg);
-      background-size: auto, auto, 42px 42px, 42px 42px, auto;
-    }
-
-    a { color: inherit; }
-
-    :focus-visible {
-      outline: 2px solid var(--cyan);
-      outline-offset: 4px;
-      border-radius: 4px;
-    }
-
-    .shell {
-      width: min(1160px, calc(100% - 40px));
-      margin: 0 auto;
-    }
-
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      border-bottom: 1px solid rgba(43, 65, 87, 0.75);
-      background: rgba(9, 16, 24, 0.82);
-      backdrop-filter: blur(18px);
-    }
-
-    .nav-inner {
-      min-height: 64px;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .brand {
-      color: var(--cyan);
-      font: 800 14px/1 var(--mono);
-      letter-spacing: 0.22em;
-      text-decoration: none;
-    }
-
-    .nav-state {
-      padding: 6px 10px;
-      border: 1px solid rgba(255, 191, 105, 0.45);
-      border-radius: 999px;
-      color: var(--amber);
-      background: rgba(255, 191, 105, 0.08);
-      font: 700 10px/1 var(--mono);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .nav-links {
-      margin-left: auto;
-      display: flex;
-      gap: 18px;
-      align-items: center;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .nav-links a { text-decoration: none; }
-    .nav-links a:hover { color: var(--text); }
-
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
-      gap: 52px;
-      align-items: end;
-      padding: 92px 0 54px;
-    }
-
-    .eyebrow {
-      color: var(--cyan);
-      font: 700 11px/1.2 var(--mono);
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      max-width: 760px;
-      margin: 18px 0;
-      font-size: clamp(48px, 7vw, 84px);
-      line-height: 0.98;
-      letter-spacing: -0.055em;
-    }
-
-    .hero-copy {
-      max-width: 720px;
-      margin: 0;
-      color: var(--muted);
-      font-size: clamp(17px, 2vw, 21px);
-      line-height: 1.65;
-    }
-
-    .hero-copy strong { color: var(--text); }
-
-    .claim-card {
-      padding: 24px;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      background: linear-gradient(145deg, rgba(23, 36, 52, 0.95), rgba(11, 20, 30, 0.92));
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
-    }
-
-    .claim-label {
-      color: var(--amber);
-      font: 700 10px/1 var(--mono);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-    }
-
-    .claim-card p {
-      margin: 14px 0 20px;
-      color: var(--text);
-      line-height: 1.55;
-    }
-
-    .claim-card code {
-      display: block;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font: 12px/1.6 var(--mono);
-      overflow-wrap: anywhere;
-    }
-
-    .proof-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      background: rgba(17, 27, 39, 0.84);
-    }
-
-    .proof-stat {
-      min-height: 116px;
-      padding: 22px;
-    }
-
-    .proof-stat + .proof-stat { border-left: 1px solid var(--border); }
-    .proof-stat strong { display: block; font-size: 30px; margin-bottom: 9px; }
-    .proof-stat span { color: var(--muted); font: 12px/1.5 var(--mono); }
-
-    section { padding: 78px 0; }
-
-    .section-heading {
-      display: grid;
-      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
-      gap: 48px;
-      align-items: start;
-      margin-bottom: 34px;
-    }
-
-    h2 {
-      margin: 0;
-      font-size: clamp(31px, 4vw, 48px);
-      letter-spacing: -0.04em;
-      line-height: 1.06;
-    }
-
-    .section-heading p {
-      max-width: 680px;
-      margin: 0;
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 1.7;
-    }
-
-    .policy-lab {
-      display: grid;
-      grid-template-columns: 260px minmax(0, 1fr);
-      gap: 18px;
-    }
-
-    .policy-tabs {
-      display: grid;
-      gap: 8px;
-      align-content: start;
-    }
-
-    .policy-tab {
-      width: 100%;
-      padding: 15px 16px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--muted);
-      background: rgba(17, 27, 39, 0.76);
-      font: 650 13px/1.2 var(--mono);
-      text-align: left;
-      cursor: pointer;
-    }
-
-    .policy-tab[aria-selected="true"] {
-      border-color: rgba(40, 219, 255, 0.65);
-      color: var(--cyan);
-      background: rgba(40, 219, 255, 0.08);
-    }
-
-    .route-panel {
-      min-height: 350px;
-      padding: 28px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: linear-gradient(140deg, rgba(17, 27, 39, 0.96), rgba(9, 16, 24, 0.95));
-    }
-
-    .route-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-
-    .tag {
-      padding: 5px 9px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      color: var(--muted);
-      font: 10px/1 var(--mono);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .route-title {
-      margin: 0 0 8px;
-      font-size: 26px;
-    }
-
-    .route-description {
-      margin: 0 0 30px;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    .route-flow {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-
-    .route-step {
-      position: relative;
-      min-height: 124px;
-      padding: 16px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface);
-    }
-
-    .route-step::after {
-      content: "→";
-      position: absolute;
-      top: 50%;
-      right: -18px;
-      transform: translateY(-50%);
-      z-index: 2;
-      color: var(--cyan);
-      font-family: var(--mono);
-    }
-
-    .route-step:last-child::after { display: none; }
-    .route-step small { color: var(--cyan); font: 10px/1 var(--mono); }
-    .route-step strong { display: block; margin: 13px 0 6px; font-size: 14px; }
-    .route-step span { color: var(--muted); font-size: 12px; line-height: 1.45; }
-
-    .truth-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .truth-card {
-      padding: 26px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: rgba(17, 27, 39, 0.8);
-    }
-
-    .truth-card h3 { margin: 0 0 16px; font-size: 18px; }
-    .truth-card p { color: var(--muted); line-height: 1.65; }
-
-    .truth-card ul {
-      display: grid;
-      gap: 12px;
-      padding: 0;
-      margin: 20px 0 0;
-      list-style: none;
-    }
-
-    .truth-card li {
-      display: grid;
-      grid-template-columns: 14px 1fr;
-      gap: 10px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .truth-card li::before { content: "◆"; color: var(--green); font-size: 9px; margin-top: 5px; }
-    .truth-card.blocked li::before { color: var(--amber); }
-
-    .fixture-callout {
-      margin-top: 18px;
-      padding: 18px 20px;
-      border: 1px solid rgba(255, 191, 105, 0.38);
-      border-radius: 12px;
-      color: var(--amber);
-      background: rgba(255, 191, 105, 0.07);
-      font: 12px/1.65 var(--mono);
-    }
-
-    .blockers {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .blocker {
-      min-height: 150px;
-      padding: 18px;
-      border: 1px solid rgba(255, 191, 105, 0.3);
-      border-radius: 12px;
-      background: rgba(255, 191, 105, 0.045);
-    }
-
-    .blocker b {
-      display: block;
-      margin-bottom: 12px;
-      color: var(--amber);
-      font: 11px/1.35 var(--mono);
-    }
-
-    .blocker span { color: var(--muted); font-size: 12px; line-height: 1.5; }
-
-    .closing {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 22px;
-      align-items: stretch;
-      padding-bottom: 100px;
-    }
-
-    .closing-card {
-      padding: 30px;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      background: var(--surface);
-    }
-
-    .closing-card p { color: var(--muted); line-height: 1.7; }
-
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 22px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      min-height: 42px;
-      padding: 0 15px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      color: var(--text);
-      background: var(--surface-2);
-      font: 650 12px/1 var(--mono);
-      text-decoration: none;
-    }
-
-    .button.primary {
-      border-color: rgba(40, 219, 255, 0.55);
-      color: var(--cyan);
-      background: rgba(40, 219, 255, 0.08);
-    }
-
-    footer {
-      padding: 28px 0 48px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font: 11px/1.6 var(--mono);
-    }
-
-    @media (max-width: 900px) {
-      .hero, .section-heading, .closing { grid-template-columns: 1fr; }
-      .hero { gap: 30px; padding-top: 64px; }
-      .proof-strip { grid-template-columns: 1fr 1fr; }
-      .proof-stat:nth-child(3) { border-left: 0; border-top: 1px solid var(--border); }
-      .proof-stat:nth-child(4) { border-top: 1px solid var(--border); }
-      .policy-lab { grid-template-columns: 1fr; }
-      .policy-tabs { grid-template-columns: repeat(2, 1fr); }
-      .route-flow { grid-template-columns: 1fr 1fr; }
-      .route-step:nth-child(2)::after { display: none; }
-      .blockers { grid-template-columns: 1fr 1fr; }
-    }
-
-    @media (max-width: 600px) {
-      .shell { width: min(100% - 24px, 1160px); }
-      .nav-links a:not(:last-child) { display: none; }
-      h1 { font-size: 48px; }
-      .proof-strip, .truth-grid, .route-flow, .blockers { grid-template-columns: 1fr; }
-      .proof-stat + .proof-stat { border-left: 0; border-top: 1px solid var(--border); }
-      .policy-tabs { grid-template-columns: 1fr; }
-      .route-step::after { display: none; }
-      section { padding: 58px 0; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-    }
-  </style>
-  <link rel="stylesheet" href="site-system.css?v=20260803-1" />
+  <link rel="icon" type="image/svg+xml" href="assets/keep.svg" />
+  <link rel="stylesheet" href="site-system.css?v=20261211-1" />
+  <link rel="stylesheet" href="assets/library.css" />
 </head>
 <body class="site-page site-proof site-optimizer">
   <a class="site-skip-link" href="#main-content">Skip to content</a>
-  <div class="site-scroll-progress" aria-hidden="true"><span></span></div>
   <nav class="site-nav" aria-label="Primary navigation">
     <div class="site-nav-inner">
-      <a class="site-brand" href="index.html"><span class="site-brand-mark">C</span><span>Citadel</span></a>
+      <a class="site-brand" href="index.html"><img src="assets/keep.svg" width="40" height="42" alt="">Citadel</a>
       <div class="site-nav-links">
-        <a class="site-nav-link" href="index.html#product-story">How it works</a>
-        <a class="site-nav-link" href="index.html#proof">Proof</a>
-        <a class="site-nav-link" href="evidence.html">Evidence</a>
-        <a class="site-nav-link" href="operation-control.html">Operation Control</a>
-        <a class="site-nav-link" href="optimizer.html" aria-current="page">Optimizer</a>
-        <a class="site-nav-link" href="research.html">Research</a>
+        <a href="index.html#product-story">How it works</a>
+        <a href="index.html#do-demo">Playground</a>
+        <a href="evidence.html">Evidence</a>
+        <a href="research.html">Research</a>
+        <a href="https://github.com/SethGammon/Citadel#readme">Docs<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
       </div>
       <div class="site-nav-actions">
-        <a class="site-nav-github" href="https://github.com/SethGammon/Citadel">GitHub</a>
-        <a class="site-nav-cta" href="#policies">Explore policies</a>
-        <button class="site-nav-toggle" type="button" data-site-nav-toggle aria-expanded="false" aria-controls="site-nav-mobile">Menu</button>
+        <a class="repo-link" href="https://github.com/SethGammon/Citadel"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.2-3.1 0 0 1-.3 3.2 1.2a11.7 11.7 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.7.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg> GitHub <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+        <a class="nav-install" href="index.html#install-section">Install</a>
+        <button type="button" data-site-nav-toggle aria-expanded="false" aria-controls="site-nav-mobile">Menu</button>
       </div>
     </div>
-    <div class="site-nav-mobile" id="site-nav-mobile" data-site-nav-mobile hidden>
-      <a class="site-nav-link" href="index.html">Overview</a>
-      <a class="site-nav-link" href="evidence.html">Evidence index</a>
-      <a class="site-nav-link" href="operation-control.html">Operation Control</a>
-      <a class="site-nav-link" href="#policies">Policies</a>
-      <a class="site-nav-link" href="#evidence">Evidence</a>
-      <a class="site-nav-link" href="#blockers">Open gates</a>
-      <a class="site-nav-link" href="research.html">Research program</a>
-      <a class="site-nav-link" href="https://github.com/SethGammon/Citadel">GitHub repository</a>
+    <div id="site-nav-mobile" data-site-nav-mobile hidden>
+        <a href="index.html#product-story">How it works</a>
+        <a href="index.html#do-demo">Playground</a>
+        <a href="evidence.html">Evidence</a>
+        <a href="research.html">Research</a>
+        <a href="https://github.com/SethGammon/Citadel#readme">Docs<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+        <a href="walkthrough.html">Walkthrough</a>
+        <a href="https://github.com/SethGammon/Citadel"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.2-3.1 0 0 1-.3 3.2 1.2a11.7 11.7 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.7.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg> GitHub <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
     </div>
+    <div class="site-scroll-progress" aria-hidden="true"><span></span></div>
   </nav>
-
-  <main class="shell" id="main-content" tabindex="-1">
-    <header class="hero">
+  <main class="library" id="main-content" tabindex="-1">
+    <header class="folio">
       <div>
-        <div class="eyebrow">Outcome-aware economic routing</div>
-        <h1>Route by evidence. <span>Keep unknowns honest.</span></h1>
-        <p class="hero-copy">
-          Citadel Optimizer chooses and revises the path through models,
-          agents, topology, tools, retries, and stopping. <strong>Receipts and
-          deterministic verifiers outside the routed model prevent cheap failure from masquerading as savings.</strong>
-        </p>
+        <div class="folio-kicker">Optimizer</div>
+        <h1>Route by evidence.</h1>
+        <p>If a small model fails and a larger one has to redo its work, was the first call worth it? Try four ways to choose a model, then see what the experiments cost.</p>
       </div>
-      <aside class="claim-card" aria-label="Current claim boundary">
-        <div class="claim-label">Current claim boundary</div>
-        <h2>The outside-authored run rejected the headline.</h2>
-        <p>A synthetic support-envelope policy preserved 12/12 at 38.7% lower comparison cost. The later public holdout verified only 3/16 for the controller and 2/16 for direct Claude, so Citadel treats the strong baseline as invalid.</p>
-        <code>status: diagnostic complete; baseline invalid<br />controller / direct Claude: 3 / 2 of 16<br />comparison cost: -1.26%; not actual cash</code>
-      </aside>
+      <img src="assets/observatory.webp" width="360" height="270" alt="" />
     </header>
+    <div class="chapter-links" role="navigation" aria-label="On this page">
+      <span>On this page</span>
+      <a href="#policies">Try four policies</a>
+      <a href="#current-results">Study results</a>
+      <a href="#evidence">Checks</a>
+      <a href="#blockers">Open questions</a>
+    </div>
+
+    <aside class="claim-card" aria-label="Current claim boundary">
+      <div>
+        <div class="claim-label">Test results</div>
+        <h2>The public test was inconclusive.</h2>
+        <p>On twelve synthetic tasks, both routes passed every check and the hybrid route cut comparison cost by 38.7%. On 16 outside tasks, the controller passed three and direct Claude passed two. That baseline is too weak to judge savings.</p>
+      </div>
+      <code>status: diagnostic complete; baseline invalid<br />controller / direct Claude: 3 / 2 of 16<br />comparison cost: -1.26%; not actual cash</code>
+    </aside>
 
     <div class="proof-strip" aria-label="Frozen benchmark shape">
       <div class="proof-stat"><strong>24</strong><span>outside-authored repositories</span></div>
@@ -525,10 +84,60 @@
       <div class="proof-stat"><strong>17</strong><span>offline verification checks</span></div>
     </div>
 
+    <section id="policies">
+      <div class="section-heading">
+        <div><div class="proof-kicker">Interactive example</div><h2>One task, four policies</h2></div>
+        <p>Choose a policy to see how it would handle the same Nano ID task. This example runs locally in your browser. In the actual study, setup failed before any model ran.</p>
+      </div>
+
+      <div class="policy-lab">
+        <div class="policy-tabs" role="tablist" aria-label="Optimizer policies">
+          <button class="policy-tab" id="policy-tab-frontier" role="tab" aria-selected="false" aria-controls="policy-route-panel" tabindex="-1" data-policy="frontier">Always frontier</button>
+          <button class="policy-tab" id="policy-tab-cheap" role="tab" aria-selected="false" aria-controls="policy-route-panel" tabindex="-1" data-policy="cheap">Always cheap</button>
+          <button class="policy-tab" id="policy-tab-prompt" role="tab" aria-selected="false" aria-controls="policy-route-panel" tabindex="-1" data-policy="prompt">Prompt only</button>
+          <button class="policy-tab" id="policy-tab-adaptive" role="tab" aria-selected="true" aria-controls="policy-route-panel" tabindex="0" data-policy="adaptive">Adaptive</button>
+        </div>
+
+        <article class="route-panel" id="policy-route-panel" role="tabpanel" aria-labelledby="policy-tab-adaptive" aria-live="polite">
+          <div class="route-meta">
+            <span class="tag">nanoid-size-consistency</span>
+            <span class="tag" id="route-tier">frontier tier</span>
+            <span class="tag" id="route-topology">single agent</span>
+          </div>
+          <h3 class="route-title" id="route-title">Check the repository before choosing</h3>
+          <p class="route-description" id="route-description">
+            The change touches browser code, secure and non-secure paths, tests, types and documentation. The controller chooses the strongest model for this cross-cutting change.
+          </p>
+          <div class="route-flow">
+            <div class="route-step">
+              <small>01 / INPUT</small>
+              <strong>Frozen task</strong>
+              <span>Same commit, verifier, tools, and attempt limit.</span>
+            </div>
+            <div class="route-step">
+              <small>02 / SIGNAL</small>
+              <strong id="flow-signal">Bounded probe</strong>
+              <span id="flow-signal-copy">Six task-relevant files; strong tests; cross-cutting scope.</span>
+            </div>
+            <div class="route-step">
+              <small>03 / ROUTE</small>
+              <strong id="flow-route">Frontier profile</strong>
+              <span id="flow-route-copy">This prediction comes from the example policy.</span>
+            </div>
+            <div class="route-step">
+              <small>04 / CONTROL</small>
+              <strong id="flow-control">Verify or stop</strong>
+              <span id="flow-control-copy">No completion means no successful economic result.</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section id="current-results">
       <div class="section-heading">
-        <div><div class="proof-kicker">Prospective economic results</div><h2>A controller must price verification, recovery, and its support boundary.</h2></div>
-        <p>Every study was frozen under its published identity. V1 fails a timeout sensitivity. V2 prices escalation. V3 extends verification to repository artifacts. The first hybrid misses narrowly; calibrated hybrid v2 passes synthetically; the outside-authored follow-up invalidates its baseline.</p>
+        <div><div class="proof-kicker">Cost studies</div><h2>A controller must price verification, recovery, and its support boundary.</h2></div>
+        <p>Read the results below or <a href="evidence.html#comparisons">compare all six studies</a>. In each study the team chose the success criteria before testing.</p>
       </div>
       <div class="truth-grid">
         <article class="truth-card">
@@ -564,8 +173,18 @@
           </ul>
           <a class="site-button" href="https://github.com/SethGammon/Citadel/blob/main/benchmarks/representative-operation-pilot-v2/published-run/REPORT.md">Inspect signed v3 result</a>
         </article>
+        <article class="truth-card blocked">
+          <h3>V4 · hybrid calibration missed the cost target</h3>
+          <ul>
+            <li>12 new tasks, each tested under both policies.</li>
+            <li>Both policies passed all 12 tasks.</li>
+            <li>The policy avoided four Claude calls but also made four unsupported local attempts.</li>
+            <li>Comparison cost fell 28.4%, short of the 30% target.</li>
+          </ul>
+          <a class="site-button" href="https://github.com/SethGammon/Citadel/blob/main/benchmarks/hybrid-economic-pilot/published-run/REPORT.md">Read the hybrid calibration</a>
+        </article>
         <article class="truth-card">
-          <h3>V4 · calibrated hybrid support envelope passed</h3>
+          <h3>V5 · calibrated hybrid passed on synthetic tasks</h3>
           <ul>
             <li>12 new repository tasks × 2 policies; no timing repetitions.</li>
             <li>Citadel: 12/12 verified; always-Claude Sonnet 5: 12/12.</li>
@@ -576,7 +195,7 @@
           <a class="site-button" href="https://github.com/SethGammon/Citadel/blob/main/benchmarks/hybrid-economic-pilot-v2/published-run/REPORT.md">Inspect signed hybrid v2 result</a>
         </article>
         <article class="truth-card blocked">
-          <h3>V5 · outside-authored baseline invalid</h3>
+          <h3>V6 · outside-authored baseline invalid</h3>
           <ul>
             <li>24 distinct repositories: 8 calibration and 16 evaluation tasks.</li>
             <li>All 16 routes were signed and published before evaluation calls.</li>
@@ -589,72 +208,10 @@
       </div>
     </section>
 
-    <section id="policies">
-      <div class="section-heading">
-        <div><div class="proof-kicker">Interactive contract</div><h2>The route is the product.</h2></div>
-        <p>
-          The benchmark holds task and verification constant while changing
-          the economic policy. Explore the same Nano ID task under each policy.
-          The adaptive view uses a deterministic fixture probe here so the UI
-          remains a demo, not a hidden model call. The actual Nano ID cells
-          failed setup before any model ran and are not presented as results.
-        </p>
-      </div>
-
-      <div class="policy-lab">
-        <div class="policy-tabs" role="tablist" aria-label="Optimizer policies">
-          <button class="policy-tab" id="policy-tab-frontier" role="tab" aria-selected="false" aria-controls="policy-route-panel" tabindex="-1" data-policy="frontier">Always frontier</button>
-          <button class="policy-tab" id="policy-tab-cheap" role="tab" aria-selected="false" aria-controls="policy-route-panel" tabindex="-1" data-policy="cheap">Always cheap</button>
-          <button class="policy-tab" id="policy-tab-prompt" role="tab" aria-selected="false" aria-controls="policy-route-panel" tabindex="-1" data-policy="prompt">Prompt only</button>
-          <button class="policy-tab" id="policy-tab-adaptive" role="tab" aria-selected="true" aria-controls="policy-route-panel" tabindex="0" data-policy="adaptive">Adaptive</button>
-        </div>
-
-        <article class="route-panel" id="policy-route-panel" role="tabpanel" aria-labelledby="policy-tab-adaptive" aria-live="polite">
-          <div class="route-meta">
-            <span class="tag">nanoid-size-consistency</span>
-            <span class="tag" id="route-tier">frontier tier</span>
-            <span class="tag" id="route-topology">single agent</span>
-          </div>
-          <h3 class="route-title" id="route-title">Probe, then reserve frontier capacity</h3>
-          <p class="route-description" id="route-description">
-            Repository evidence shows the change spans secure, browser, non-secure,
-            tests, types, and docs. The cheap path is not plausible enough, so the
-            controller chooses frontier before a failed attempt.
-          </p>
-          <div class="route-flow">
-            <div class="route-step">
-              <small>01 / INPUT</small>
-              <strong>Frozen task</strong>
-              <span>Same commit, verifier, tools, and attempt limit.</span>
-            </div>
-            <div class="route-step">
-              <small>02 / SIGNAL</small>
-              <strong id="flow-signal">Bounded probe</strong>
-              <span id="flow-signal-copy">Six task-relevant files; strong tests; cross-cutting scope.</span>
-            </div>
-            <div class="route-step">
-              <small>03 / ROUTE</small>
-              <strong id="flow-route">Frontier profile</strong>
-              <span id="flow-route-copy">Prediction source is visibly a policy assumption.</span>
-            </div>
-            <div class="route-step">
-              <small>04 / CONTROL</small>
-              <strong id="flow-control">Verify or stop</strong>
-              <span id="flow-control-copy">No completion means no successful economic result.</span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
     <section id="evidence">
       <div class="section-heading">
-        <div><div class="proof-kicker">Claim discipline</div><h2>Two ledgers: what exists, what is proven.</h2></div>
-        <p>
-          Citadel keeps implementation maturity separate from performance
-          evidence. That boundary is the difference between a credible grant
-          application and a polished repo making claims it cannot defend.
-        </p>
+        <div><div class="proof-kicker">Claim discipline</div><h2>Which checks passed?</h2></div>
+        <p>The local tests cover how Citadel chooses, records and checks a route. Showing that a route saves money in production requires a separate comparison.</p>
       </div>
 
       <div class="truth-grid">
@@ -696,12 +253,8 @@
 
     <section id="blockers">
       <div class="section-heading">
-        <div><div class="proof-kicker">Open research gates</div><h2>The remaining work is external validity and learned value prediction.</h2></div>
-        <p>
-          One bounded synthetic policy cleared its precommitted conditions. The
-          outside-authored follow-up then exposed a weak baseline and nearly
-          uniform route. That is a research result, not production savings.
-        </p>
+        <div><div class="proof-kicker">Open research gates</div><h2>What would make this useful on real projects?</h2></div>
+        <p>The controller chose nearly the same route on every outside task. A useful policy needs to recognize when trying a smaller model first will cost more than going straight to the stronger one.</p>
       </div>
       <div class="blockers">
         <div class="blocker"><b>VALID_EXTERNAL_BASELINE_OPEN</b><span>The outside-authored pilot is complete, but direct Claude passed only 2/16. Retrieval, edit representation, and the strong route must clear the frozen validity floor before economic comparison.</span></div>
@@ -713,17 +266,9 @@
 
     <section class="closing">
       <div class="closing-card">
-        <div class="eyebrow">The grant thesis</div>
-        <h2>Make open agents cheap by default without grading their own homework.</h2>
-        <p>
-          This directly targets Sentient Foundation's Token and Economic
-          Optimization for Agents request. Citadel is not claiming to be best
-          in class: several controllers failed, a bounded synthetic policy
-          passed, and the outside-authored follow-up invalidated its baseline.
-          The grant thesis is an open controller and proof discipline that
-          identifies exactly why an operation claim fails, then funds the
-          retrieval, baseline, policy, and cost work needed to retest it.
-        </p>
+        <div class="eyebrow">Further reading</div>
+        <h2>Revisit the benchmark</h2>
+        <p>See how the study counted model calls and checked each output. The proposed follow-up would repeat the comparison across several agent stacks with a stronger baseline and fuller cost accounting.</p>
         <div class="links">
           <a class="button primary" href="OPTIMIZER_BENCHMARK.md">Read the method</a>
           <a class="button" href="OPTIMIZER_PROOF_REPORT.md">Current proof report</a>
@@ -731,18 +276,35 @@
         </div>
       </div>
       <div class="closing-card">
-        <div class="claim-label">Funded target</div>
-        <p><strong style="color:var(--text);font-size:34px;">≥80%</strong><br />absolute verified completion</p>
-        <p><strong style="color:var(--text);font-size:34px;">≥30%</strong><br />lower end-to-end cost</p>
-        <p><strong style="color:var(--text);font-size:34px;">≥95%</strong><br />of a valid frontier baseline</p>
-        <p style="font-family:var(--mono);font-size:12px;">Frontier must first clear 80% overall and 70% per frozen stratum. These are broader production targets, not claims about the current sample.</p>
+        <div class="claim-label">Proposed targets</div>
+        <p><strong>≥80%</strong><br />absolute verified completion</p>
+        <p><strong>≥30%</strong><br />lower end-to-end cost</p>
+        <p><strong>≥95%</strong><br />of a valid frontier baseline</p>
+        <p>The strongest model must first pass 80% overall and 70% in every task group.</p>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="shell">
-      Citadel Optimizer proof surface · observed 2026-08-03 · public holdout baseline invalid · zero false passes · generalization remains open.
+  <footer class="site-end">
+    <div class="end-inner">
+      <div><a class="site-brand" href="index.html"><img src="assets/keep.svg" width="40" height="42" alt="">Citadel</a><p>Open source under the <a href="https://github.com/SethGammon/Citadel/blob/main/LICENSE">MIT license</a>.<br>Built by <a href="https://github.com/SethGammon">Seth Gammon</a>.</p></div>
+      <div><strong>Get started</strong>
+        <a href="index.html#install-section">Installation</a>
+        <a href="walkthrough.html">Video walkthrough</a>
+        <a href="index.html#inspect-pr">PR inspector</a>
+      </div>
+      <div><strong>Research</strong>
+        <a href="evidence.html">Evidence index</a>
+        <a href="operation-control.html">Operation Proof</a>
+        <a href="optimizer.html">Optimizer Proof</a>
+        <a href="research.html">Research program</a>
+      </div>
+      <div><strong>Project</strong>
+        <a href="https://github.com/SethGammon/Citadel">GitHub <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+        <a href="https://github.com/SethGammon/Citadel/blob/main/docs/ARCHITECTURE.md">Architecture</a>
+        <a href="https://github.com/SethGammon/Citadel/releases">Releases</a>
+        <a href="https://github.com/SethGammon/Citadel/issues">Report an issue</a>
+      </div>
     </div>
   </footer>
 
@@ -763,8 +325,8 @@
       cheap: {
         tier: "utility tier",
         topology: "single agent",
-        title: "Choose the cheapest tier and hope",
-        description: "This policy exposes fake efficiency. Low spend does not count when the frozen verifier rejects the result.",
+        title: "Start every task with the cheapest model",
+        description: "The cheapest model runs on every input. If its answer fails the task check, its cost still counts.",
         signal: "No probe",
         signalCopy: "Cost tier is selected without task evidence.",
         route: "Utility profile",
@@ -776,7 +338,7 @@
         tier: "workhorse tier",
         topology: "single agent",
         title: "Route from the task description alone",
-        description: "Prompt-only routing sees a tidy request, not the six-file implementation surface. It selects workhorse capacity and misses hidden repository complexity.",
+        description: "The request sounds straightforward. Without inspecting the six files involved, this policy selects a midrange model.",
         signal: "Task text only",
         signalCopy: "No repository facts enter the decision.",
         route: "Workhorse profile",
@@ -787,12 +349,12 @@
       adaptive: {
         tier: "frontier tier",
         topology: "single agent",
-        title: "Probe, then reserve frontier capacity",
-        description: "Repository evidence shows the change spans secure, browser, non-secure, tests, types, and docs. The cheap path is not plausible enough, so the controller chooses frontier before a failed attempt.",
+        title: "Check the repository before choosing",
+        description: "The change touches browser code, secure and non-secure paths, tests, types and documentation. The controller chooses the strongest model for this cross-cutting change.",
         signal: "Bounded probe",
         signalCopy: "Six task-relevant files; strong tests; cross-cutting scope.",
         route: "Frontier profile",
-        routeCopy: "Prediction source is visibly a policy assumption.",
+        routeCopy: "This prediction comes from the example policy.",
         control: "Verify or stop",
         controlCopy: "No completion means no successful economic result."
       }
@@ -836,6 +398,6 @@
       tabs[next].click();
     });
   </script>
-  <script src="site-system.js?v=20260803-1"></script>
+  <script src="site-system.js?v=20261211-1"></script>
 </body>
 </html>

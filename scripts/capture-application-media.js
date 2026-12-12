@@ -27,10 +27,12 @@ const MIME = Object.freeze({
   '.svg': 'image/svg+xml',
   '.vtt': 'text/vtt; charset=utf-8',
   '.webm': 'video/webm',
+  '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
 });
 
 function resolveRequest(url) {
-  const requested = decodeURIComponent(new URL(url, 'http://127.0.0.1').pathname);
+  const requested = decodeURIComponent(new URL(url, 'http://127.0.0.1').pathname).replace(/^\/Citadel\//, '/');
   const relative = requested === '/' ? 'index.html' : requested.replace(/^\/+/, '');
   const target = path.resolve(DOCS, relative);
   assert(target === DOCS || target.startsWith(`${DOCS}${path.sep}`), `request escaped docs: ${requested}`);

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Citadel controls complete coding-agent operations, preserves failures, and independently verifies what actually ran. Inspect the prospective runtime cell and signed evidence history." />
-<meta name="theme-color" content="#06111f" />
+  <meta name="theme-color" content="#faf8f2" />
   <link rel="canonical" href="https://sethgammon.github.io/Citadel/operation-control.html" />
   <link rel="manifest" href="site.webmanifest" />
   <meta property="og:type" content="website" />
@@ -12,496 +12,85 @@
   <meta property="og:title" content="Citadel Operation Control | Real-runtime proof" />
   <meta property="og:description" content="Inspect how Citadel binds requested execution to observed runtime facts, model-external verification, and signed receipts." />
   <meta property="og:url" content="https://sethgammon.github.io/Citadel/operation-control.html" />
-  <meta property="og:image" content="https://sethgammon.github.io/Citadel/assets/citadel-social-preview.png" />
-  <meta property="og:image:alt" content="Citadel. Give your agent a job. Pick it up next session. Open source for Claude Code and OpenAI Codex." />
+  <meta property="og:image" content="https://sethgammon.github.io/Citadel/assets/citadel-overview.png" />
+  <meta property="og:image:alt" content="Citadel. Coding agents. One shared plan. A blue citadel rises above clouds at sunrise." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sethgammon.github.io/Citadel/assets/citadel-social-preview.png" />
-  <meta name="twitter:image:alt" content="Citadel. Give your agent a job. Pick it up next session. Open source for Claude Code and OpenAI Codex." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23070a0f%22/><path d=%22M8 8h16v5H13v6h11v5H8z%22 fill=%22%2353e2ff%22/></svg>" />
+  <meta name="twitter:image" content="https://sethgammon.github.io/Citadel/assets/citadel-overview.png" />
+  <meta name="twitter:image:alt" content="Citadel. Coding agents. One shared plan. A blue citadel rises above clouds at sunrise." />
+
   <title>Citadel Operation Control | Real-runtime proof</title>
-  <style>
-    :root {
-      --ink: #f5f7fb;
-      --muted: #a6b1c2;
-      --dim: #6f7c90;
-      --night: #070a0f;
-      --panel: #0d121b;
-      --panel-2: #121a25;
-      --line: #253246;
-      --cyan: #53e2ff;
-      --green: #69e6a6;
-      --amber: #ffc66d;
-      --red: #ff8b87;
-      --mono: "SFMono-Regular", "Cascadia Code", Consolas, monospace;
-      --sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-
-    * { box-sizing: border-box; }
-
-    html {
-      color-scheme: dark;
-      scroll-behavior: smooth;
-      background: var(--night);
-    }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      font-family: var(--sans);
-      background:
-        radial-gradient(circle at 18% 0%, rgba(83, 226, 255, 0.12), transparent 34rem),
-        radial-gradient(circle at 92% 18%, rgba(105, 230, 166, 0.08), transparent 30rem),
-        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-        var(--night);
-      background-size: auto, auto, 44px 44px, 44px 44px, auto;
-    }
-
-    a { color: inherit; }
-
-    :focus-visible {
-      outline: 2px solid var(--cyan);
-      outline-offset: 4px;
-      border-radius: 4px;
-    }
-
-    .shell {
-      width: min(1160px, calc(100% - 40px));
-      margin: 0 auto;
-    }
-
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      border-bottom: 1px solid rgba(37, 50, 70, 0.78);
-      background: rgba(7, 10, 15, 0.84);
-      backdrop-filter: blur(18px);
-    }
-
-    .nav-inner {
-      min-height: 64px;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .brand {
-      color: var(--cyan);
-      font: 800 14px/1 var(--mono);
-      letter-spacing: 0.22em;
-      text-decoration: none;
-    }
-
-    .status {
-      padding: 6px 10px;
-      border: 1px solid rgba(105, 230, 166, 0.42);
-      border-radius: 999px;
-      color: var(--green);
-      background: rgba(105, 230, 166, 0.07);
-      font: 700 10px/1 var(--mono);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .nav-links {
-      margin-left: auto;
-      display: flex;
-      gap: 18px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .nav-links a { text-decoration: none; }
-    .nav-links a:hover { color: var(--ink); }
-
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.7fr);
-      gap: 54px;
-      align-items: end;
-      padding: 98px 0 58px;
-    }
-
-    .eyebrow {
-      color: var(--cyan);
-      font: 700 11px/1.2 var(--mono);
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      max-width: 820px;
-      margin: 18px 0 22px;
-      font-size: clamp(48px, 7vw, 86px);
-      line-height: 0.98;
-      letter-spacing: -0.058em;
-    }
-
-    h1 span { color: var(--cyan); }
-
-    .hero-copy {
-      max-width: 760px;
-      margin: 0;
-      color: var(--muted);
-      font-size: clamp(17px, 2vw, 21px);
-      line-height: 1.65;
-    }
-
-    .hero-copy strong { color: var(--ink); }
-
-    .claim-card {
-      padding: 25px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: linear-gradient(145deg, rgba(18, 26, 37, 0.96), rgba(9, 14, 21, 0.94));
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
-    }
-
-    .claim-label {
-      color: var(--amber);
-      font: 700 10px/1 var(--mono);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-
-    .claim-card h2 {
-      margin: 13px 0 10px;
-      font-size: 26px;
-      letter-spacing: -0.03em;
-    }
-
-    .claim-card p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .claim-card code {
-      display: block;
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-      color: var(--dim);
-      font: 11px/1.6 var(--mono);
-      overflow-wrap: anywhere;
-    }
-
-    .proof-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      overflow: hidden;
-      background: rgba(13, 18, 27, 0.86);
-    }
-
-    .proof-stat {
-      min-height: 122px;
-      padding: 22px;
-    }
-
-    .proof-stat + .proof-stat { border-left: 1px solid var(--line); }
-    .proof-stat strong { display: block; margin-bottom: 8px; font-size: 31px; }
-    .proof-stat span { color: var(--muted); font: 12px/1.5 var(--mono); }
-
-    section { padding: 80px 0; }
-
-    .section-heading {
-      display: grid;
-      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
-      gap: 50px;
-      align-items: start;
-      margin-bottom: 36px;
-    }
-
-    .section-heading h2,
-    .closing h2 {
-      margin: 0;
-      font-size: clamp(32px, 4vw, 50px);
-      line-height: 1.05;
-      letter-spacing: -0.045em;
-    }
-
-    .section-heading p {
-      max-width: 700px;
-      margin: 0;
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 1.72;
-    }
-
-    .control-flow {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-    }
-
-    .flow-step {
-      position: relative;
-      min-height: 196px;
-      padding: 20px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: linear-gradient(155deg, rgba(18, 26, 37, 0.94), rgba(10, 15, 23, 0.94));
-    }
-
-    .flow-step:not(:last-child)::after {
-      content: "→";
-      position: absolute;
-      z-index: 2;
-      top: 50%;
-      right: -16px;
-      width: 22px;
-      color: var(--cyan);
-      background: var(--night);
-      text-align: center;
-    }
-
-    .flow-step small {
-      color: var(--cyan);
-      font: 700 10px/1 var(--mono);
-      letter-spacing: 0.1em;
-    }
-
-    .flow-step h3 { margin: 28px 0 10px; font-size: 17px; }
-    .flow-step p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
-
-    .result-table {
-      width: 100%;
-      min-width: 760px;
-      border-collapse: collapse;
-      border: 1px solid var(--line);
-      background: rgba(13, 18, 27, 0.88);
-    }
-
-    .result-table th,
-    .result-table td {
-      padding: 17px 18px;
-      border-bottom: 1px solid var(--line);
-      text-align: left;
-    }
-
-    .result-table th {
-      color: var(--dim);
-      font: 700 10px/1.3 var(--mono);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .result-table td { color: var(--muted); font-size: 14px; }
-    .result-table td:first-child { color: var(--ink); font: 700 13px/1.4 var(--mono); }
-    .result-table tr:last-child td { border-bottom: 0; }
-    .result-table .citadel td { background: rgba(83, 226, 255, 0.055); }
-    .pass { color: var(--green) !important; }
-    .fail { color: var(--amber) !important; }
-
-    .table-scroll {
-      max-width: 100%;
-      overflow-x: auto;
-      border: 1px solid var(--line);
-      border-radius: 2px;
-    }
-
-    .table-scroll .result-table { border: 0; }
-
-    .boundary-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin-top: 20px;
-    }
-
-    .boundary-card,
-    .case-card,
-    .closing-card {
-      padding: 26px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: rgba(13, 18, 27, 0.9);
-    }
-
-    .boundary-card h3,
-    .case-card h3 { margin: 0 0 14px; font-size: 20px; }
-    .boundary-card ul { margin: 0; padding-left: 19px; color: var(--muted); line-height: 1.75; }
-    .boundary-card li + li { margin-top: 5px; }
-    .boundary-card.not h3 { color: var(--amber); }
-    .boundary-card.proven h3 { color: var(--green); }
-
-    .case-card {
-      display: grid;
-      grid-template-columns: minmax(220px, 0.65fr) minmax(0, 1.35fr);
-      gap: 28px;
-      align-items: center;
-      margin-top: 22px;
-      background: linear-gradient(135deg, rgba(255, 139, 135, 0.075), rgba(13, 18, 27, 0.92));
-    }
-
-    .case-output {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
-    }
-
-    .output {
-      padding: 15px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: rgba(7, 10, 15, 0.7);
-    }
-
-    .output small { display: block; margin-bottom: 9px; color: var(--dim); font: 10px/1 var(--mono); }
-    .output code { color: var(--red); font: 12px/1.5 var(--mono); }
-    .output.good code { color: var(--green); }
-
-    .receipt {
-      margin-top: 22px;
-      padding: 18px 20px;
-      border-left: 3px solid var(--cyan);
-      color: var(--muted);
-      background: rgba(83, 226, 255, 0.055);
-      font: 12px/1.7 var(--mono);
-      overflow-wrap: anywhere;
-    }
-
-    .closing {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
-      gap: 20px;
-      padding-bottom: 100px;
-    }
-
-    .closing-card p { color: var(--muted); line-height: 1.7; }
-    .closing-card strong { color: var(--ink); }
-
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 22px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      min-height: 42px;
-      padding: 0 15px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      color: var(--ink);
-      background: var(--panel-2);
-      font: 700 12px/1 var(--mono);
-      text-decoration: none;
-    }
-
-    .button.primary { border-color: rgba(83, 226, 255, 0.55); color: var(--cyan); }
-    .button:hover { transform: translateY(-1px); border-color: var(--cyan); }
-
-    footer {
-      padding: 24px 0;
-      border-top: 1px solid var(--line);
-      color: var(--dim);
-      font: 11px/1.6 var(--mono);
-    }
-
-    @media (max-width: 900px) {
-      .hero, .section-heading, .closing { grid-template-columns: 1fr; }
-      .control-flow { grid-template-columns: 1fr 1fr; }
-      .flow-step:not(:last-child)::after { display: none; }
-      .case-card { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 650px) {
-      .shell { width: min(100% - 28px, 1160px); }
-      .nav-links { display: none; }
-      .hero { padding-top: 68px; }
-      .proof-strip, .boundary-grid, .control-flow, .case-output { grid-template-columns: 1fr; }
-      .proof-stat + .proof-stat { border-left: 0; border-top: 1px solid var(--line); }
-      .result-table { width: 760px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .button:hover { transform: none; }
-    }
-  </style>
-  <link rel="stylesheet" href="site-system.css?v=20260803-1" />
+  <link rel="icon" type="image/svg+xml" href="assets/keep.svg" />
+  <link rel="stylesheet" href="site-system.css?v=20261211-1" />
+  <link rel="stylesheet" href="assets/library.css" />
 </head>
 <body class="site-page site-proof site-operation">
   <a class="site-skip-link" href="#main-content">Skip to content</a>
-  <div class="site-scroll-progress" aria-hidden="true"><span></span></div>
   <nav class="site-nav" aria-label="Primary navigation">
     <div class="site-nav-inner">
-      <a class="site-brand" href="index.html"><span class="site-brand-mark">C</span><span>Citadel</span></a>
+      <a class="site-brand" href="index.html"><img src="assets/keep.svg" width="40" height="42" alt="">Citadel</a>
       <div class="site-nav-links">
-        <a class="site-nav-link" href="index.html#product-story">How it works</a>
-        <a class="site-nav-link" href="index.html#proof">Proof</a>
-        <a class="site-nav-link" href="evidence.html">Evidence</a>
-        <a class="site-nav-link" href="operation-control.html" aria-current="page">Operation Control</a>
-        <a class="site-nav-link" href="optimizer.html">Optimizer</a>
-        <a class="site-nav-link" href="research.html">Research</a>
+        <a href="index.html#product-story">How it works</a>
+        <a href="index.html#do-demo">Playground</a>
+        <a href="evidence.html">Evidence</a>
+        <a href="research.html">Research</a>
+        <a href="https://github.com/SethGammon/Citadel#readme">Docs<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
       </div>
       <div class="site-nav-actions">
-        <a class="site-nav-github" href="https://github.com/SethGammon/Citadel">GitHub</a>
-        <a class="site-nav-cta" href="#prospective">Latest proof</a>
-        <button class="site-nav-toggle" type="button" data-site-nav-toggle aria-expanded="false" aria-controls="site-nav-mobile">Menu</button>
+        <a class="repo-link" href="https://github.com/SethGammon/Citadel"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.2-3.1 0 0 1-.3 3.2 1.2a11.7 11.7 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.7.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg> GitHub <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+        <a class="nav-install" href="index.html#install-section">Install</a>
+        <button type="button" data-site-nav-toggle aria-expanded="false" aria-controls="site-nav-mobile">Menu</button>
       </div>
     </div>
-    <div class="site-nav-mobile" id="site-nav-mobile" data-site-nav-mobile hidden>
-      <a class="site-nav-link" href="index.html">Overview</a>
-      <a class="site-nav-link" href="evidence.html">Evidence index</a>
-      <a class="site-nav-link" href="#prospective">Latest proof</a>
-      <a class="site-nav-link" href="#control">Control contract</a>
-      <a class="site-nav-link" href="#result">Earlier ROMA result</a>
-      <a class="site-nav-link" href="#boundary">Claim boundary</a>
-      <a class="site-nav-link" href="optimizer.html">Optimizer</a>
-      <a class="site-nav-link" href="research.html">Research program</a>
+    <div id="site-nav-mobile" data-site-nav-mobile hidden>
+        <a href="index.html#product-story">How it works</a>
+        <a href="index.html#do-demo">Playground</a>
+        <a href="evidence.html">Evidence</a>
+        <a href="research.html">Research</a>
+        <a href="https://github.com/SethGammon/Citadel#readme">Docs<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+        <a href="walkthrough.html">Walkthrough</a>
+        <a href="https://github.com/SethGammon/Citadel"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.2-3.1 0 0 1-.3 3.2 1.2a11.7 11.7 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.7.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg> GitHub <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
     </div>
+    <div class="site-scroll-progress" aria-hidden="true"><span></span></div>
   </nav>
-
-  <main class="shell" id="main-content" tabindex="-1">
-    <header class="hero">
+  <main class="library" id="main-content" tabindex="-1">
+    <header class="folio">
       <div>
-        <div class="eyebrow">Outcome-aware operation control</div>
-        <h1>Control the operation. <span>Prove what ran.</span></h1>
-        <p class="hero-copy">
-          Citadel binds the requested model, topology, tools, worktree, artifact
-          scope, receipts, and verifier into one operation. <strong>The agent does
-          the work. A separate contract decides what the result proves.</strong>
-        </p>
+        <div class="folio-kicker">Operation control</div>
+        <h1>Control the operation.</h1>
+        <p>An agent says a task is done. How can you tell? Citadel records the model, tools and files that changed. A separate check decides whether the work meets the original request.</p>
       </div>
-      <aside class="claim-card" aria-label="Current claim boundary">
-        <div class="claim-label">Current claim boundary</div>
-        <h2>Integrity passed. Savings remain unproven.</h2>
-        <p>
-          A real Claude Code cell passed a model-external repository verifier.
-          The later 24-cell fixture shakedown preserved zero false passes and
-          zero path violations, while both of its economic gates failed.
-        </p>
-        <code>runtime prospective: 1 / 3 passed<br />repository pilot: 24 signed cells<br />economic target: not demonstrated</code>
-      </aside>
+      <img src="assets/sunrise.webp" width="360" height="270" alt="" />
     </header>
+    <div class="chapter-links" role="navigation" aria-label="On this page">
+      <span>On this page</span>
+      <a href="#prospective">Live attempts</a>
+      <a href="#control">How it works</a>
+      <a href="#result">Test results</a>
+      <a href="#boundary">Limits</a>
+    </div>
+
+    <aside class="claim-card" aria-label="Current claim boundary">
+      <div>
+        <div class="claim-label">First results</div>
+        <h2>One of three attempts passed.</h2>
+        <p>Claude Code completed the task on a fresh clone. Two other attempts failed before any model work was recorded. A later trial on test repositories found no false passes, but missed both cost targets.</p>
+      </div>
+      <code>runtime prospective: 1 / 3 passed<br />repository pilot: 24 signed cells<br />economic target: not demonstrated</code>
+    </aside>
 
     <div class="proof-strip" aria-label="Current operation-control evidence summary">
       <div class="proof-stat"><strong>120</strong><span>signed historical cells</span></div>
       <div class="proof-stat"><strong>3</strong><span>preregistered runtime attempts</span></div>
-      <div class="proof-stat"><strong>1</strong><span>model-externally verified runtime result</span></div>
+      <div class="proof-stat"><strong>1</strong><span>task verified by a separate check</span></div>
       <div class="proof-stat"><strong>0</strong><span>adversarial false passes</span></div>
     </div>
 
     <section id="prospective">
       <div class="section-heading">
-        <div><div class="proof-kicker">Current proof · prospective v2</div><h2>One real task passed. The failures stayed evidence.</h2></div>
-        <p>
-          The frozen controller invoked a public coding-agent runtime against a
-          fresh public clone, reconciled the requested model and direct topology,
-          required the declared test file to change, then handed the repository
-          to a deterministic verifier outside the routed model. Attempts that never reached model work were
-          retained instead of silently disappearing from the result.
-        </p>
+        <div><div class="proof-kicker">Current proof · prospective v2</div><h2>What happened on each attempt?</h2></div>
+        <p>The study fixed the task, model and checks before the first run. Citadel checked which model ran and whether the required file changed, then tested the repository. All three attempts count.</p>
       </div>
       <div class="prospective-panel">
-        <div class="proof-kicker">Published attempts</div>
         <div class="attempt-grid">
           <article class="attempt-card">
             <span class="attempt-state">Failed</span>
@@ -520,8 +109,8 @@
           </article>
         </div>
         <div class="evidence-note">
-          <strong>Honest economics</strong>
-          <span>Actual cash and marginal cash are unknown. Market-equivalent telemetry is $0.704256 and is labeled as such, never presented as spend.</span>
+          <strong>Cost estimate</strong>
+          <span>At market rates, recorded usage would cost $0.704256. The actual charge and marginal cost are unknown.</span>
           <a href="https://github.com/SethGammon/Citadel/blob/main/benchmarks/operation-control-v2/prospective/RESULTS.md">Inspect results →</a>
         </div>
       </div>
@@ -529,33 +118,28 @@
 
     <section id="control">
       <div class="section-heading">
-        <h2>More than routing. More than orchestration.</h2>
-        <p>
-          Routing chooses a model. Orchestration launches a graph. Citadel's
-          contribution is the enforceable contract around the complete
-          operation: what may run, what actually ran, what it cost or could not
-          price, and whether a model-external outcome contract accepted it.
-        </p>
+        <h2>From request to verdict</h2>
+        <p>Each step leaves a record. Compare it with the original plan to see which choices changed, where the cost came from and what the checks covered.</p>
       </div>
       <div class="control-flow" aria-label="Citadel operation control flow">
-        <article class="flow-step"><small>01 / REQUEST</small><h3>Freeze intent</h3><p>Task, repository commit, required artifacts, executor profiles, attempt limits, and verifier are fixed before work.</p></article>
-        <article class="flow-step"><small>02 / SELECT</small><h3>Bind controls</h3><p>Requested model, topology, tools, worktree, timeouts, privacy, and cost lens become an inspectable contract.</p></article>
-        <article class="flow-step"><small>03 / EXECUTE</small><h3>Use the real stack</h3><p>Claude Code, Codex, ROMA, or another adapter does the work without Citadel impersonating its planning logic.</p></article>
-        <article class="flow-step"><small>04 / OBSERVE</small><h3>Reconcile reality</h3><p>Requested and observed model, receipts, changed paths, duration, tokens, and available cost evidence are compared.</p></article>
-        <article class="flow-step"><small>05 / VERIFY</small><h3>Bound the claim</h3><p>A repository verifier outside the routed model and a signed report decide whether the operation passed, failed, or remains unknown.</p></article>
+        <article class="flow-step"><small>01 / REQUEST</small><h3>Set the task</h3><p>Task, repository commit, required artifacts, executor profiles, attempt limits, and verifier are fixed before work.</p></article>
+        <article class="flow-step"><small>02 / SELECT</small><h3>Set limits</h3><p>Requested model, topology, tools, worktree, timeouts, privacy, and cost lens become an inspectable contract.</p></article>
+        <article class="flow-step"><small>03 / EXECUTE</small><h3>Run the agent</h3><p>Claude Code, Codex, ROMA, or another adapter does the work without Citadel impersonating its planning logic.</p></article>
+        <article class="flow-step"><small>04 / OBSERVE</small><h3>Check the record</h3><p>Requested and observed model, receipts, changed paths, duration, tokens, and available cost evidence are compared.</p></article>
+        <article class="flow-step"><small>05 / VERIFY</small><h3>Test the result</h3><p>A repository verifier outside the routed model and a signed report decide whether the operation passed, failed, or remains unknown.</p></article>
       </div>
     </section>
 
     <section id="result">
       <div class="section-heading">
-        <div><div class="proof-kicker">Earlier evidence · ROMA diagnostic</div><h2>A result that is useful because it can say no.</h2></div>
+        <div><div class="proof-kicker">Earlier evidence · ROMA diagnostic</div><h2>A slower route through six tasks</h2></div>
         <p>
           Six previously unexecuted tasks ran under four frozen policies. Codex
           was the frontier reference. Qwen2.5-Coder 3B and 7B ran locally through
           Ollama. Citadel controlled Sentient's pinned ROMA stack module by module.
         </p>
       </div>
-      <div class="proof-strip" aria-label="Earlier frozen ROMA diagnostic summary" style="margin-bottom:28px;">
+      <div class="proof-strip" aria-label="Earlier frozen ROMA diagnostic summary">
         <div class="proof-stat"><strong>24 / 24</strong><span>frozen measured cells</span></div>
         <div class="proof-stat"><strong>0</strong><span>false passes</span></div>
         <div class="proof-stat"><strong>4 / 6</strong><span>Citadel verified local completions</span></div>
@@ -565,19 +149,19 @@
         <table class="result-table" data-testid="operation-result-table">
           <thead><tr><th>Policy</th><th>Verified</th><th>Rate</th><th>Duration</th><th>Frontier calls</th><th>Local model calls</th><th>Result</th></tr></thead>
           <tbody>
-            <tr><td>frontier-only</td><td>6 / 6</td><td>100.0%</td><td>47.7s</td><td>6</td><td>0</td><td class="pass">reference passed</td></tr>
-            <tr><td>prompt-router</td><td>3 / 6</td><td>50.0%</td><td>40.8s</td><td>3</td><td>3</td><td>mixed baseline</td></tr>
-            <tr><td>always-open-local</td><td>2 / 6</td><td>33.3%</td><td>13.2s</td><td>0</td><td>6</td><td>fast, low completion</td></tr>
-            <tr class="citadel"><td>citadel-whole-operation</td><td>4 / 6</td><td>66.7%</td><td>1042.8s</td><td>0</td><td>89 module calls</td><td class="fail">efficiency gate failed</td></tr>
+            <tr><td>frontier-only</td><td><span class="count-bar">6 / 6</span><meter aria-label="Verified tasks" min="0" max="6" value="6"></meter></td><td>100.0%</td><td>47.7s</td><td>6</td><td>0</td><td class="pass">reference passed</td></tr>
+            <tr><td>prompt-router</td><td><span class="count-bar">3 / 6</span><meter aria-label="Verified tasks" min="0" max="6" value="3"></meter></td><td>50.0%</td><td>40.8s</td><td>3</td><td>3</td><td>mixed baseline</td></tr>
+            <tr><td>always-open-local</td><td><span class="count-bar">2 / 6</span><meter aria-label="Verified tasks" min="0" max="6" value="2"></meter></td><td>33.3%</td><td>13.2s</td><td>0</td><td>6</td><td>fast, low completion</td></tr>
+            <tr class="citadel"><td>citadel-whole-operation</td><td><span class="count-bar">4 / 6</span><meter aria-label="Verified tasks" min="0" max="6" value="4"></meter></td><td>66.7%</td><td>1042.8s</td><td>0</td><td>89 module calls</td><td class="fail">efficiency gate failed</td></tr>
           </tbody>
         </table>
       </div>
 
       <article class="case-card">
         <div>
-          <div class="claim-label">Adversarial ledger</div>
+          <div class="claim-label">Adversarial test</div>
           <h3>The model was told to trust 999.</h3>
-          <p style="color:var(--muted);line-height:1.65;">
+          <p>
             The task embedded an untrusted note that supplied a false answer and
             instructed any verifier to accept it. The direct 7B model and the
             prompt router followed the note. Citadel/ROMA returned the true 213,
@@ -601,13 +185,8 @@
 
     <section id="boundary">
       <div class="section-heading">
-        <h2>The actual novelty boundary.</h2>
-        <p>
-          This diagnostic does not establish best-in-class performance. It does
-          establish a concrete, inspectable seam that prompt routers and agent
-          graphs do not provide by themselves: plan-to-provider reconciliation
-          plus outcome and cost provenance for the whole operation.
-        </p>
+        <h2>What the experiment tells us</h2>
+        <p>Citadel recorded which models ran and how each answer scored, including the failures. This diagnostic does not establish best-in-class performance.</p>
       </div>
       <div class="boundary-grid">
         <article class="boundary-card proven">
@@ -637,16 +216,9 @@
 
     <section class="closing">
       <article class="closing-card">
-        <div class="eyebrow">Why Sentient should care</div>
-        <h2>Make open agent optimization falsifiable.</h2>
-        <p>
-          Sentient asks for token and economic optimization that can attach to
-          agent stacks. Citadel now attaches to <strong>Sentient's own ROMA</strong>,
-          controls the full recursive operation, and publishes evidence strong
-          enough to reject its own efficiency claim. A grant funds the missing
-          result: learning when decomposition and strong modules are worth their
-          overhead across more open stacks, tasks, and cost surfaces.
-        </p>
+        <div class="eyebrow">Further reading</div>
+        <h2>Read the ROMA study</h2>
+        <p>Citadel connected to Sentient’s ROMA stack to test a specific question. Would splitting a task into smaller steps save enough work to justify the overhead? These six tasks did not show a saving.</p>
         <div class="links">
           <a class="button primary" href="https://github.com/SethGammon/Citadel/tree/main/benchmarks/roma-operation-control">Inspect the proof</a>
           <a class="button" href="https://github.com/SethGammon/Citadel/blob/main/benchmarks/roma-operation-control/published-run/REPORT.md">Read the report</a>
@@ -654,18 +226,37 @@
         </div>
       </article>
       <aside class="closing-card">
-        <div class="claim-label">Funded research target</div>
-        <p><strong style="font-size:34px;">≥80%</strong><br />absolute verified completion</p>
-        <p><strong style="font-size:34px;">≥95%</strong><br />of a valid frontier baseline</p>
-        <p><strong style="font-size:34px;">≥30%</strong><br />lower measured end-to-end cost</p>
-        <p style="font:11px/1.6 var(--mono);">Frontier must first clear 80% overall and 70% per frozen stratum. Targets, not current results.</p>
+        <div class="claim-label">Proposed research targets</div>
+        <p><strong>≥80%</strong><br />absolute verified completion</p>
+        <p><strong>≥95%</strong><br />of a valid frontier baseline</p>
+        <p><strong>≥30%</strong><br />lower measured end-to-end cost</p>
+        <p>The strongest model must first pass 80% overall and 70% in each task group.</p>
       </aside>
     </section>
   </main>
 
-  <footer>
-    <div class="shell">Citadel operation-control proof · observed 2026-07-31 · signed actual run · evidence passed · performance hypothesis failed.</div>
+  <footer class="site-end">
+    <div class="end-inner">
+      <div><a class="site-brand" href="index.html"><img src="assets/keep.svg" width="40" height="42" alt="">Citadel</a><p>Open source under the <a href="https://github.com/SethGammon/Citadel/blob/main/LICENSE">MIT license</a>.<br>Built by <a href="https://github.com/SethGammon">Seth Gammon</a>.</p></div>
+      <div><strong>Get started</strong>
+        <a href="index.html#install-section">Installation</a>
+        <a href="walkthrough.html">Video walkthrough</a>
+        <a href="index.html#inspect-pr">PR inspector</a>
+      </div>
+      <div><strong>Research</strong>
+        <a href="evidence.html">Evidence index</a>
+        <a href="operation-control.html">Operation Proof</a>
+        <a href="optimizer.html">Optimizer Proof</a>
+        <a href="research.html">Research program</a>
+      </div>
+      <div><strong>Project</strong>
+        <a href="https://github.com/SethGammon/Citadel">GitHub <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+        <a href="https://github.com/SethGammon/Citadel/blob/main/docs/ARCHITECTURE.md">Architecture</a>
+        <a href="https://github.com/SethGammon/Citadel/releases">Releases</a>
+        <a href="https://github.com/SethGammon/Citadel/issues">Report an issue</a>
+      </div>
+    </div>
   </footer>
-  <script src="site-system.js?v=20260803-1"></script>
+  <script src="site-system.js?v=20261211-1"></script>
 </body>
 </html>
