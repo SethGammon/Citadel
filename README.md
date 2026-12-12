@@ -21,10 +21,12 @@ campaign in another session or split independent tasks across Git worktrees.
 with a failing test. Use `/do` in Claude Code or `$citadel.do` in Codex.
 
 ```text
-/do Reproduce one failing test, fix its cause and run the related suite.
-Keep the existing assertions. Show me what failed before and passed after.
-If you can't reproduce it, stop and tell me what you tried. Leave the
-changes local for review.
+/do Fix one failing test.
+Reproduce it first or stop.
+Keep all existing assertions.
+Run the related tests.
+Show the before and after.
+Leave changes local for review.
 ```
 
 For a longer job, inspect the next step with `/do operator` and resume an
