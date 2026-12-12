@@ -23,6 +23,11 @@ same declared work and Citadel can prove where the results differ.
 
 ## User contract
 
+Run these examples from the target repository with a full Citadel checkout.
+Use `node "/absolute/path/to/Citadel/bin/citadel.js"` in place of `citadel`
+and substitute the path to your checkout. The [slim release CLI](CLI.md)
+omits `fork`. Check `citadel fork --help` before starting an agent run.
+
 An operator can create a fork with a single command:
 
 ```bash

@@ -54,13 +54,13 @@
     },
     {
       "path": "assets/citadel-social-preview.png",
-      "bytes": 63374,
-      "digest": "sha256:e4c9a307ececf2bb5de902940495b11324902d5c582176e2a7da81caa1f4c4e8"
+      "bytes": 127249,
+      "digest": "sha256:0dc0dd339465b125db043bfb66f1895e552dbda8ea087bd2a043f38de4427377"
     },
     {
       "path": "assets/citadel-social-preview.svg",
-      "bytes": 3902,
-      "digest": "sha256:22a9ee6a9cb72215b7f9cd9ec5211b2092c9f6c7749403aa85ee6c0fa7e3944d"
+      "bytes": 6599,
+      "digest": "sha256:e2446da8ff8adcd1dc984eb2b58f1f617c94bb77287b314cd750c86386254568"
     },
     {
       "path": "evidence-manifest.json",
@@ -69,8 +69,8 @@
     },
     {
       "path": "evidence.html",
-      "bytes": 30060,
-      "digest": "sha256:46796e7a6b8dbb7dfa2ec41d07fbc9834173e704cccffb5483133a1f3cac6d03"
+      "bytes": 30677,
+      "digest": "sha256:b3b1104b2aa4a21e8e36a7c15ed287d075b33034074e872f04841b09874812d7"
     },
     {
       "path": "grants/APPLICANT_AND_ADOPTION.md",
@@ -99,8 +99,8 @@
     },
     {
       "path": "grants/EVALUATOR_START_HERE.md",
-      "bytes": 4081,
-      "digest": "sha256:43dfe6ed251b834b8a81ed77efde013922f1cffd36b5bd5f6d8e40fd86697e50"
+      "bytes": 4378,
+      "digest": "sha256:48646c5cb11a31d3a9533a4ef490137f74fc02c04d781827f10a60e1bcc42e17"
     },
     {
       "path": "grants/GITHUB_DELIVERY_EVIDENCE.md",
@@ -154,23 +154,23 @@
     },
     {
       "path": "index.html",
-      "bytes": 207112,
-      "digest": "sha256:108fe60f2b66f3ead2ab74c7c4a641ec0cd7af5ac75ff87f4a99a7710a7eeeec"
+      "bytes": 199576,
+      "digest": "sha256:d6e60dd7808c48da47f5c32daaa1b8b96b59cb1af568963ba21b6180ba2b31f4"
     },
     {
       "path": "operation-control.html",
-      "bytes": 26473,
-      "digest": "sha256:dd16b178123c8ba738663a657699395a890b44d3b8f22a7f16dc85df895dd782"
+      "bytes": 26770,
+      "digest": "sha256:7889b944979c5dde79518b5f0dedef2e01a3b3757739f74b2953cc088dfbbdb6"
     },
     {
       "path": "optimizer.html",
-      "bytes": 33914,
-      "digest": "sha256:2c63cd1f477e967e6686734a673eed51ebee6cc7e63b27ea377599b926603b8b"
+      "bytes": 34211,
+      "digest": "sha256:1c55627fa5478ad5fc73fb3fefbc183bf1670dd56e31274791878df04b4b459b"
     },
     {
       "path": "research.html",
-      "bytes": 19274,
-      "digest": "sha256:a7413d7bb98ec76d07b1f5cd7e838e910955d9440f2f9f01f5f78215b0c007e7"
+      "bytes": 19571,
+      "digest": "sha256:305d9f35f1cf817ffeaf83814fd2ad0b6d0927e2498f74c0f620c8cc04ee5544"
     },
     {
       "path": "robots.txt",
@@ -199,9 +199,9 @@
     },
     {
       "path": "walkthrough.html",
-      "bytes": 11562,
-      "digest": "sha256:4ade6149f757c62ab3c60a0cce5c72214093bf3f3b214c553c5c44bb48e16495"
+      "bytes": 11454,
+      "digest": "sha256:829f18aa36d9abacd4f441d3771fc8fe70ec207856402c9c3c4634bcd9ae50f2"
     }
   ],
-  "source_digest": "sha256:f8a209996fcd219770c58fccfda5776e243292d69f0f52b0b21e4ba687261a40"
+  "source_digest": "sha256:c5041010a42048c2b611bbd1a332f9a28ed69c7cb5b15cd7b3b25b24a3fe55ba"
 }

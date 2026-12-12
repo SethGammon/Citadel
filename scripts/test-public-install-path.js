@@ -94,6 +94,7 @@ const releaseFiles = new Set([
   'docs/RELEASES.md',
   'docs/ROUTING_PREVIEW.md',
   'docs/ARCHITECTURE.md',
+  'assets/citadel-banner.svg',
   'assets/icon.svg',
   'assets/terminal-demo.svg',
 ]);
@@ -110,6 +111,9 @@ const shippedDocs = [
 assert.match(README, /\[Evaluator start here\]\(docs\/grants\/EVALUATOR_START_HERE\.md\)/, 'source README must retain its maintainer proof entry point');
 assert.doesNotMatch(RELEASE_README, /### Source-only proof program|docs\/grants\/EVALUATOR_START_HERE\.md/, 'release README leaked source-only proof instructions');
 assert.match(RELEASE_README, /## Trust boundary/, 'release README projection lost the public trust boundary');
+assert.match(README, /node scripts\/inspect-pr\.js --demo/, 'source README must offer the offline PR demo');
+assert.doesNotMatch(RELEASE_README, /inspect-pr|INSPECT_PR/, 'release README leaked source-only PR inspector');
+assert.throws(() => projectReleaseReadme(README.replace('<!-- END SOURCE-ONLY: inspect-pr -->', '')), /partial source-only/);
 for (const [name, document] of shippedDocs) {
   for (const match of document.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
     const target = match[1];
@@ -121,7 +125,9 @@ for (const [name, document] of shippedDocs) {
   }
 }
 assert(README.includes('src="assets/terminal-demo.svg"'), 'README must retain the shipped terminal demo');
-assert(!/src="assets\/(?!terminal-demo\.svg|icon\.svg)/.test(README), 'README references an asset outside the release');
+for (const [, src] of README.matchAll(/src="(assets\/[^"]+)"/g)) {
+  assert(releaseFiles.has(src) && fs.existsSync(path.join(ROOT, src)), 'README references an unavailable release asset: ' + src);
+}
 
 const cliHelp = childProcess.execFileSync(process.execPath, [path.join(ROOT, 'bin', 'citadel.js'), '--help'], { encoding: 'utf8' });
 const stableCommands = new Set(['install', 'doctor', 'update', 'rollback', 'uninstall']);

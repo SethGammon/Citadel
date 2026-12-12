@@ -787,6 +787,8 @@ try {
   }
   const sourceReadme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   const releaseReadme = fs.readFileSync(path.join(productRoot, 'README.md'), 'utf8');
+  assert(productPaths.has('assets/citadel-banner.svg'), 'release omitted the README banner');
+  assert.doesNotMatch(releaseReadme, /inspect-pr|INSPECT_PR/, 'release README leaked the source-only PR inspector');
   assert.match(sourceReadme, /### Source-only proof program/, 'source README must retain the maintainer proof boundary');
   assert.match(sourceReadme, /docs\/EXPERIMENTS\.md/, 'source README must link the detailed proof record');
   assert.doesNotMatch(releaseReadme, /### Source-only proof program|npm run grant:verify|docs\/EXPERIMENTS\.md/, 'release README leaked source-only proof instructions');
@@ -916,7 +918,11 @@ try {
   }
   assert.deepEqual(releaseMetadata.interoperability, { remote_registry_verification: 'not-claimed' });
   const releaseCodexManifest = JSON.parse(fs.readFileSync(path.join(productRoot, '.codex-plugin', 'plugin.json'), 'utf8'));
-  assert(!/\b49 skills\b|PR triage/i.test(JSON.stringify(releaseCodexManifest)), 'release Codex metadata overstates excluded surfaces');
+  const codexMetadata = JSON.stringify(releaseCodexManifest);
+  for (const match of codexMetadata.matchAll(/\b(\d+)\s+skills?\b/gi)) {
+    assert.equal(Number(match[1]), shippedSkillCount, 'Codex skill count must match the archive');
+  }
+  assert(!/PR triage/i.test(codexMetadata), 'release Codex metadata overstates excluded surfaces');
   assert.deepEqual(releaseCodexManifest.interface?.screenshots, ['./assets/terminal-demo.svg'],
     'release Codex metadata must expose the shipped terminal demo screenshot');
 

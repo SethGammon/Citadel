@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220">
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-labelledby="card-fleet-title">
+  <title id="card-fleet-title">Fleet (/fleet). Assigns independent tasks to separate agents. Shares findings before the next group starts. Checks results and flags conflicts for review.</title>
   <defs>
     <linearGradient id="cf-bg" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
       <stop offset="0%" stop-color="#0a0e14"/>
@@ -100,11 +101,11 @@
 
   <!-- Bullets -->
   <circle cx="136" cy="134" r="3.5" fill="#bc8cff" opacity="0.85"/>
-  <text x="149" y="138" class="cf-sans" font-size="13" fill="#c9d1d9">2–3 agents per wave in isolated worktrees</text>
+  <text x="149" y="138" class="cf-sans" font-size="13" fill="#c9d1d9">Assigns independent tasks to separate agents</text>
 
   <circle cx="136" cy="160" r="3.5" fill="#bc8cff" opacity="0.85"/>
-  <text x="149" y="164" class="cf-sans" font-size="13" fill="#c9d1d9">Discoveries compressed and relayed forward</text>
+  <text x="149" y="164" class="cf-sans" font-size="13" fill="#c9d1d9">Shares findings before the next group starts</text>
 
   <circle cx="136" cy="186" r="3.5" fill="#bc8cff" opacity="0.85"/>
-  <text x="149" y="190" class="cf-sans" font-size="13" fill="#c9d1d9">Platform-scale work, no race conditions</text>
+  <text x="149" y="190" class="cf-sans" font-size="13" fill="#c9d1d9">Checks results and flags conflicts for review</text>
 </svg>

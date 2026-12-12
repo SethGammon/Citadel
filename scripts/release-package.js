@@ -1008,7 +1008,12 @@ function projectReleaseReadme(source) {
   if (!sourceOnlyProof.test(source)) {
     throw new Error('Release README projection cannot find the source-only proof boundary');
   }
-  return source.replace(sourceOnlyProof, '');
+  const sourceDemo = /<!-- BEGIN SOURCE-ONLY: inspect-pr -->[\s\S]*?<!-- END SOURCE-ONLY: inspect-pr -->\r?\n?/;
+  const projected = source.replace(sourceOnlyProof, '').replace(sourceDemo, '');
+  if (/SOURCE-ONLY: inspect-pr|scripts\/inspect-pr\.js|docs\/INSPECT_PR\.md/.test(projected)) {
+    throw new Error('Release README contains a partial source-only PR inspection demo');
+  }
+  return projected;
 }
 
 function sanitizeReleaseInstructions(entries, knownSkillNames) {

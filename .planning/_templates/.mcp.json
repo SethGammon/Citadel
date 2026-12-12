@@ -1,15 +1,13 @@
 {
   "_comment": "MCP server configuration for this project. See https://registry.modelcontextprotocol.io",
-  "mcpServers": {
-    "_instructions": "Uncomment and configure the servers you want to use.",
-
+  "mcpServers": {},
+  "_instructions": "Examples are disabled. To enable one, copy its entry from _examples into mcpServers and remove the leading underscore from its name (for example, _github becomes github).",
+  "_examples": {
     "_github": {
-      "_comment": "GitHub MCP server — issues, PRs, code search. Requires GITHUB_TOKEN.",
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github"],
-      "env": {
-        "GITHUB_TOKEN": "${GITHUB_TOKEN}"
-      }
+      "_comment": "Install Docker and set GITHUB_PERSONAL_ACCESS_TOKEN in the environment that starts your client. Never paste the token here. See https://github.com/github/github-mcp-server.",
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "-e", "GITHUB_PERSONAL_ACCESS_TOKEN", "ghcr.io/github/github-mcp-server"],
+      "_codex": { "env_vars": ["GITHUB_PERSONAL_ACCESS_TOKEN"] }
     },
 
     "_filesystem": {

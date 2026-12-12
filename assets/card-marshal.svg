@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220">
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-labelledby="card-marshal-title">
+  <title id="card-marshal-title">Marshal (/marshal). Plans related steps for one session. Runs each skill when its inputs are ready. Checks the result before the next step.</title>
   <defs>
     <linearGradient id="cm-bg" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
       <stop offset="0%" stop-color="#0a0e14"/>
@@ -62,7 +63,7 @@
   <text x="134" y="56" class="cm-sans" font-size="28" font-weight="900" fill="#e6edf3" letter-spacing="4">MARSHAL</text>
 
   <!-- Role -->
-  <text x="134" y="76" class="cm-mono" font-size="10" fill="#58a6ff" letter-spacing="2.5" opacity="0.85">SESSION COMMANDER</text>
+  <text x="134" y="76" class="cm-mono" font-size="10" fill="#58a6ff" letter-spacing="2.5" opacity="0.85">SESSION COORDINATOR</text>
 
   <!-- Invoke badge -->
   <rect x="134" y="84" width="84" height="18" rx="9" fill="#08121e" stroke="#58a6ff" stroke-width="1" stroke-opacity="0.5"/>
@@ -73,11 +74,11 @@
 
   <!-- Bullets -->
   <circle cx="136" cy="134" r="3.5" fill="#58a6ff" opacity="0.85"/>
-  <text x="149" y="138" class="cm-sans" font-size="13" fill="#c9d1d9">Chains skills autonomously, single session</text>
+  <text x="149" y="138" class="cm-sans" font-size="13" fill="#c9d1d9">Plans related steps for one session</text>
 
   <circle cx="136" cy="160" r="3.5" fill="#58a6ff" opacity="0.85"/>
-  <text x="149" y="164" class="cm-sans" font-size="13" fill="#c9d1d9">Enforces quality gates between steps</text>
+  <text x="149" y="164" class="cm-sans" font-size="13" fill="#c9d1d9">Runs each skill when its inputs are ready</text>
 
   <circle cx="136" cy="186" r="3.5" fill="#58a6ff" opacity="0.85"/>
-  <text x="149" y="190" class="cm-sans" font-size="13" fill="#c9d1d9">Safest default for multi-step work</text>
+  <text x="149" y="190" class="cm-sans" font-size="13" fill="#c9d1d9">Checks the result before the next step</text>
 </svg>

@@ -386,21 +386,12 @@ function generatePluginMcpConfig() {
 
 // ---- 3. Generate .codex-plugin/plugin.json ----------------------------------
 
-function countSkills() {
-  const skillsDir = path.join(CITADEL_ROOT, 'skills');
-  if (!fs.existsSync(skillsDir)) return 0;
-  return fs.readdirSync(skillsDir).filter(d =>
-    fs.existsSync(path.join(skillsDir, d, 'SKILL.md'))
-  ).length;
-}
-
 function generatePluginManifest() {
   console.log('Generating .codex-plugin/plugin.json...');
 
   const pkg = readJSON(path.join(CITADEL_ROOT, 'package.json')) || {};
   const repoUrl = (pkg.repository && pkg.repository.url) || '';
   const repositoryUrl = repoUrl.replace(/^git\+/, '').replace(/\.git$/, '');
-  const skillCount = countSkills();
   const pluginInCitadelRoot = PROJECT_IS_CITADEL_ROOT;
   const rootIconPath = pluginInCitadelRoot ? './assets/icon.svg' : './.agents/assets/icon.svg';
   const rootScreenshotPath = pluginInCitadelRoot
@@ -429,7 +420,7 @@ function generatePluginManifest() {
       websiteURL: 'https://sethgammon.github.io/Citadel/',
       privacyPolicyURL: 'https://github.com/SethGammon/Citadel/blob/main/PRIVACY.md',
       termsOfServiceURL: 'https://github.com/SethGammon/Citadel/blob/main/LICENSE',
-      shortDescription: `Codex-native orchestration: ${skillCount} skills, campaigns, fleet coordination, quality gates`,
+      shortDescription: 'Codex-native workflows for reviewing changes, running checks and resuming work',
       longDescription: 'Citadel adds durable planning state, reusable skills, lifecycle hooks, telemetry, intent routing, and coordinated multi-agent workflows to Codex.',
       developerName: 'Citadel',
       category: 'Developer Tools',

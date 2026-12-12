@@ -32,7 +32,7 @@
     "websiteURL": "https://sethgammon.github.io/Citadel/",
     "privacyPolicyURL": "https://github.com/SethGammon/Citadel/blob/main/PRIVACY.md",
     "termsOfServiceURL": "https://github.com/SethGammon/Citadel/blob/main/LICENSE",
-    "shortDescription": "Codex-native orchestration: 48 skills, campaigns, fleet coordination, quality gates",
+    "shortDescription": "Codex-native workflows for reviewing changes, running checks and resuming work",
     "longDescription": "Citadel adds durable planning state, reusable skills, lifecycle hooks, telemetry, intent routing, and coordinated multi-agent workflows to Codex.",
     "developerName": "Citadel",
     "category": "Developer Tools",

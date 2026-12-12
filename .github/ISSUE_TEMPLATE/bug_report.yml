@@ -6,8 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for the report. Full error text beats screenshots of text, and
-        please scrub anything from `.planning/` you would not want public.
+        This report will be public. Remove secrets, private paths and project
+        data from examples and logs. [Report security vulnerabilities privately](https://github.com/SethGammon/Citadel/security/advisories/new).
   - type: textarea
     id: expected
     attributes:
@@ -26,9 +26,9 @@ body:
     attributes:
       label: Steps to reproduce
       placeholder: |
-        1. Codex: $do setup --express (Claude Code: /do setup --express)
-        2. Codex: $do review src/auth (Claude Code: /do review src/auth)
-        3. ...
+        1. Describe how you installed Citadel or which source revision you used.
+        2. Include the exact request or command that triggered the problem.
+        3. Describe what happened next.
     validations:
       required: true
   - type: dropdown
@@ -39,15 +39,22 @@ body:
         - Claude Code
         - OpenAI Codex
         - Both
+        - Standalone command or source checkout
+        - Other
     validations:
       required: true
   - type: input
     id: environment
     attributes:
       label: OS, shell, and Node version
-      placeholder: "Windows 11 / PowerShell 7 / Node 20.11"
+      placeholder: "Windows 11 / PowerShell 7 / Node 22.17"
     validations:
       required: true
+  - type: input
+    id: version
+    attributes:
+      label: Citadel and runtime versions (if known)
+      description: Include the release tag or commit and your coding agent version, if applicable.
   - type: textarea
     id: diagnostics
     attributes:

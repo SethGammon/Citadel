@@ -49,9 +49,14 @@ node scripts/test-experiment-package-bloat.js
 node scripts/test-experiment-judge-eval.js
 node scripts/test-experiment-fleet-ablation.js
 node scripts/test-product-proof-v2.js
-npm run grant:verify
 node scripts/test-all.js --strict
 ```
+
+For the 17 historical evidence checks, extract the [study source at `9bebf1a`](https://github.com/SethGammon/Citadel/archive/9bebf1a0bb3ae4136a6f502dc8169c3ae28561e5.zip)
+to a separate directory. Run `npm run grant:verify` from the extracted root.
+The hybrid calibration, hybrid v2 and public holdout checks compare source
+digests. They reject the changed files in v1.4.5. Keep the original digests
+when reproducing the study.
 
 `experiment-package-bloat.js verify` now verifies the frozen record's
 self-consistency and reports that it did not replay the current tree. Current

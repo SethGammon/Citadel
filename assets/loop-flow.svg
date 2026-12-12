@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="524" viewBox="0 0 1200 524" role="img" aria-labelledby="lf-title">
-  <title id="lf-title">Citadel operating loop: a /do request routes through tiers 0-3 to a skill, marshal, archon, or fleet; every path runs the same lifecycle hooks (protect, verify, record), which persist state to .planning/ memory, and the next session resumes from the router.</title>
+  <title id="lf-title">Examples of how /do routes work. A local edit can finish after checks. A campaign or fleet can save progress in .planning/ for a later session. Hooks vary by runtime and project.</title>
   <defs>
     <linearGradient id="lf-bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0d1117"/>
@@ -49,15 +49,15 @@
 
   <!-- ── HEADER ── -->
   <text x="48" y="48" class="lf-sans" font-size="18" font-weight="700" fill="#e6edf3" letter-spacing="4">CITADEL</text>
-  <text x="152" y="48" class="lf-mono" font-size="11" fill="#00d2ff" opacity="0.65" letter-spacing="2">/ OPERATING LOOP</text>
-  <text x="1152" y="48" class="lf-sans" font-size="12" fill="#8b949e" text-anchor="end">Route, enforce, persist, resume.</text>
+  <text x="152" y="48" class="lf-mono" font-size="11" fill="#00d2ff" opacity="0.95" letter-spacing="2">/ OPERATING LOOP</text>
+  <text x="1152" y="48" class="lf-sans" font-size="12" fill="#8b949e" text-anchor="end">Example routes in a project with hooks enabled</text>
 
   <!-- Column headers -->
-  <text x="135"  y="78" class="lf-sans" font-size="10" fill="#4a5568" letter-spacing="2" font-weight="600" text-anchor="middle">REQUEST</text>
-  <text x="355"  y="78" class="lf-sans" font-size="10" fill="#4a5568" letter-spacing="2" font-weight="600" text-anchor="middle">ROUTE</text>
-  <text x="585"  y="78" class="lf-sans" font-size="10" fill="#4a5568" letter-spacing="2" font-weight="600" text-anchor="middle">EXECUTE</text>
-  <text x="840"  y="78" class="lf-sans" font-size="10" fill="#4a5568" letter-spacing="2" font-weight="600" text-anchor="middle">ENFORCE</text>
-  <text x="1077" y="78" class="lf-sans" font-size="10" fill="#4a5568" letter-spacing="2" font-weight="600" text-anchor="middle">PERSIST</text>
+  <text x="135"  y="78" class="lf-sans" font-size="10" fill="#9aaabd" letter-spacing="2" font-weight="600" text-anchor="middle">REQUEST</text>
+  <text x="355"  y="78" class="lf-sans" font-size="10" fill="#9aaabd" letter-spacing="2" font-weight="600" text-anchor="middle">ROUTE</text>
+  <text x="585"  y="78" class="lf-sans" font-size="10" fill="#9aaabd" letter-spacing="2" font-weight="600" text-anchor="middle">WORKFLOW EXAMPLES</text>
+  <text x="840"  y="78" class="lf-sans" font-size="10" fill="#9aaabd" letter-spacing="2" font-weight="600" text-anchor="middle">CHECKS</text>
+  <text x="1077" y="78" class="lf-sans" font-size="10" fill="#9aaabd" letter-spacing="2" font-weight="600" text-anchor="middle">SAVED STATE</text>
 
   <!-- Header divider -->
   <line x1="30" y1="90" x2="1170" y2="90" stroke="#21262d" stroke-width="1.5"/>
@@ -65,6 +65,9 @@
   <!-- ═══════════ CONNECTORS (drawn first, under the boxes) ═══════════ -->
   <!-- you -> router -->
   <line x1="230" y1="288" x2="274" y2="288" stroke="#00d2ff" stroke-width="1.6" stroke-opacity="0.7" marker-end="url(#lf-ar-cyan)"/>
+
+  <!-- A direct edit can finish without a campaign record. -->
+  <line x1="355" y1="260" x2="355" y2="199" stroke="#00d2ff" stroke-width="1.5" stroke-opacity="0.7" marker-end="url(#lf-ar-cyan)"/>
 
   <!-- router -> ladder -->
   <path d="M430 288 C 455 288, 455 171, 474 171" fill="none" stroke="#3fb950" stroke-width="1.4" stroke-opacity="0.7" marker-end="url(#lf-ar-skill)"/>
@@ -79,57 +82,62 @@
   <path d="M690 405 C 720 405, 720 288, 743 288" fill="none" stroke="#bc8cff" stroke-width="1.4" stroke-opacity="0.7" marker-end="url(#lf-ar-cyan)"/>
 
   <!-- hooks -> .planning -->
-  <line x1="935" y1="288" x2="982" y2="288" stroke="#00d2ff" stroke-width="1.6" stroke-opacity="0.7" marker-end="url(#lf-ar-cyan)"/>
+  <line x1="935" y1="288" x2="982" y2="288" stroke="#00d2ff" stroke-dasharray="5 4" stroke-width="1.6" stroke-opacity="0.7" marker-end="url(#lf-ar-cyan)"/>
 
   <!-- .planning -> router (loop back, animated) -->
   <path class="lf-loop" d="M1077 326 V 452 a6 6 0 0 1 -6 6 H 361 a6 6 0 0 1 -6 -6 V 320" fill="none" stroke="#00d2ff" stroke-width="1.6" stroke-opacity="0.85" marker-end="url(#lf-ar-cyan)"/>
-  <text x="716" y="446" class="lf-sans" font-size="11" fill="#00d2ff" opacity="0.8" text-anchor="middle" font-style="italic">next session resumes &#8594; router</text>
+  <text x="716" y="446" class="lf-sans" font-size="11" fill="#00d2ff" opacity="0.8" text-anchor="middle" font-style="italic">/do continue checks for saved work</text>
 
   <!-- ═══════════ NODES ═══════════ -->
 
   <!-- YOU / request -->
   <rect x="40" y="262" width="190" height="52" rx="10" fill="#0d1b22" stroke="#00d2ff" stroke-width="1.5" stroke-opacity="0.8"/>
   <text x="58" y="285" class="lf-mono" font-size="15" fill="#79c0ff">/do &lt;task&gt;</text>
-  <text x="58" y="303" class="lf-sans" font-size="10" fill="#8b949e" opacity="0.7">plain-English request</text>
+  <text x="58" y="303" class="lf-sans" font-size="10" fill="#8b949e" opacity="0.95">describe the task</text>
 
   <!-- ROUTER -->
   <rect x="280" y="260" width="150" height="56" rx="10" fill="#0d2027" stroke="#00d2ff" stroke-width="1.6" stroke-opacity="0.9"/>
   <text x="355" y="285" class="lf-sans" font-size="13" fill="#00d2ff" text-anchor="middle" font-weight="700" letter-spacing="1">ROUTER</text>
-  <text x="355" y="303" class="lf-sans" font-size="10" fill="#00d2ff" text-anchor="middle" opacity="0.7">tiers 0&#8211;3</text>
+  <text x="355" y="303" class="lf-sans" font-size="10" fill="#00d2ff" text-anchor="middle" opacity="0.95">scope and active work</text>
+
+  <!-- Direct edit -->
+  <rect x="265" y="148" width="180" height="46" rx="8" fill="#0d2027" stroke="#00d2ff" stroke-width="1.5" stroke-opacity="0.85"/>
+  <text x="355" y="169" class="lf-sans" font-size="14" fill="#00d2ff" font-weight="600" text-anchor="middle">Direct edit</text>
+  <text x="355" y="185" class="lf-sans" font-size="10" fill="#8bdae8" text-anchor="middle">Make and check a local change.</text>
 
   <!-- LADDER: skill -->
   <rect x="480" y="148" width="210" height="46" rx="8" fill="#0e1f0e" stroke="#3fb950" stroke-width="1.5" stroke-opacity="0.85"/>
-  <text x="498" y="169" class="lf-sans" font-size="14" fill="#3fb950" font-weight="600">&#9671;  skill</text>
-  <text x="498" y="185" class="lf-sans" font-size="10" fill="#3fb950" opacity="0.65">focused task &#183; loads on demand</text>
+  <text x="498" y="169" class="lf-sans" font-size="14" fill="#3fb950" font-weight="600">&#9671;  Skill</text>
+  <text x="498" y="185" class="lf-sans" font-size="10" fill="#3fb950" opacity="0.95">one task, such as a code review</text>
 
   <!-- LADDER: marshal -->
   <rect x="480" y="226" width="210" height="46" rx="8" fill="#0e1219" stroke="#58a6ff" stroke-width="1.5" stroke-opacity="0.85"/>
-  <text x="498" y="247" class="lf-sans" font-size="14" fill="#58a6ff" font-weight="600">&#9670;  marshal</text>
-  <text x="498" y="263" class="lf-sans" font-size="10" fill="#58a6ff" opacity="0.65">multi-step &#183; one session</text>
+  <text x="498" y="247" class="lf-sans" font-size="14" fill="#58a6ff" font-weight="600">&#9670;  /marshal</text>
+  <text x="498" y="263" class="lf-sans" font-size="10" fill="#58a6ff" opacity="0.95">related steps in one session</text>
 
   <!-- LADDER: archon -->
   <rect x="480" y="304" width="210" height="46" rx="8" fill="#1c1108" stroke="#f0883e" stroke-width="1.5" stroke-opacity="0.85"/>
-  <text x="498" y="325" class="lf-sans" font-size="14" fill="#f0883e" font-weight="600">&#11041;  archon</text>
-  <text x="498" y="341" class="lf-sans" font-size="10" fill="#f0883e" opacity="0.65">multi-session campaign</text>
+  <text x="498" y="325" class="lf-sans" font-size="14" fill="#f0883e" font-weight="600">&#11041;  /archon</text>
+  <text x="498" y="341" class="lf-sans" font-size="10" fill="#f0883e" opacity="0.95">a campaign across sessions</text>
 
   <!-- LADDER: fleet -->
   <rect x="480" y="382" width="210" height="46" rx="8" fill="#120c1c" stroke="#bc8cff" stroke-width="1.5" stroke-opacity="0.85"/>
-  <text x="498" y="403" class="lf-sans" font-size="14" fill="#bc8cff" font-weight="600">&#11042;  fleet</text>
-  <text x="498" y="419" class="lf-sans" font-size="10" fill="#bc8cff" opacity="0.65">parallel &#183; isolated worktrees</text>
+  <text x="498" y="403" class="lf-sans" font-size="14" fill="#bc8cff" font-weight="600">&#11042;  /fleet</text>
+  <text x="498" y="419" class="lf-sans" font-size="10" fill="#bc8cff" opacity="0.95">parallel work with consent</text>
 
   <!-- HOOKS -->
   <rect x="745" y="256" width="190" height="64" rx="10" fill="#0d2027" stroke="#00d2ff" stroke-width="1.6" stroke-opacity="0.9"/>
-  <text x="840" y="281" class="lf-sans" font-size="12" fill="#00d2ff" text-anchor="middle" font-weight="700" letter-spacing="1">LIFECYCLE HOOKS</text>
-  <text x="840" y="301" class="lf-sans" font-size="10" fill="#00d2ff" text-anchor="middle" opacity="0.7">protect &#183; verify &#183; record</text>
+  <text x="840" y="281" class="lf-sans" font-size="12" fill="#00d2ff" text-anchor="middle" font-weight="700" letter-spacing="1">EVENT HOOKS</text>
+  <text x="840" y="301" class="lf-sans" font-size="10" fill="#00d2ff" text-anchor="middle" opacity="0.95">checks depend on configuration</text>
 
   <!-- .planning store (cylinder) -->
   <circle class="lf-write" cx="1077" cy="289" r="8" fill="none" stroke="#00d2ff" stroke-width="1.5" opacity="0"/>
   <path d="M985 254 V 324 A 92 11 0 0 0 1169 324 V 254" fill="#0d2027" stroke="#00d2ff" stroke-width="1.6" stroke-opacity="0.9"/>
   <ellipse cx="1077" cy="254" rx="92" ry="11" fill="#0e242b" stroke="#00d2ff" stroke-width="1.6" stroke-opacity="0.9"/>
   <text x="1077" y="290" class="lf-mono" font-size="13" fill="#00d2ff" text-anchor="middle" font-weight="600">.planning/</text>
-  <text x="1077" y="308" class="lf-sans" font-size="9.5" fill="#8b949e" text-anchor="middle" opacity="0.85">state &#183; telemetry &#183; handoffs</text>
+  <text x="1077" y="308" class="lf-sans" font-size="9.5" fill="#8b949e" text-anchor="middle" opacity="0.85">campaign and fleet records</text>
 
   <!-- Footer -->
   <line x1="30" y1="490" x2="1170" y2="490" stroke="#21262d" stroke-width="1"/>
-  <text x="600" y="508" class="lf-sans" font-size="11" fill="#4a5568" text-anchor="middle" letter-spacing="1">State persists to .planning so the next session can resume from the recorded result.</text>
+  <text x="600" y="508" class="lf-sans" font-size="11" fill="#9aaabd" text-anchor="middle" letter-spacing="1">Configured hooks can apply to direct edits and workflows. Campaigns and fleets can save progress for another session.</text>
 </svg>

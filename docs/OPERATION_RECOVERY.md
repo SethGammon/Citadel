@@ -91,7 +91,8 @@ verification should always supply a separately acquired public key.
 
 ## Offline verification
 
-The verifier reads local files and performs no network operation:
+Run these commands from the root of a full Citadel source checkout. The slim
+release omits both verification scripts. The verifier uses local files only.
 
 ```bash
 node scripts/receipt.js verify \

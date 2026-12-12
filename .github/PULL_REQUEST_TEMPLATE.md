@@ -5,11 +5,13 @@
 ## Verification
 
 - [ ] `npm test` passes locally
-- [ ] Tested on: <!-- Windows / macOS / Linux -->
-- [ ] No hardcoded Unix paths; `path.join()` for separators; `execFileSync` over `execSync`
-- [ ] Hook changes: `node hooks_src/smoke-test.js` passes and hooks-template.json is updated
-- [ ] Skill changes: `node scripts/skill-lint.js {name}` passes
-- [ ] Security-relevant changes: the [SECURITY.md checklist](../SECURITY.md#security-checklist-for-harness-changes) is covered and THREAT_MODEL.md updated if boundaries moved
+- [ ] I checked that file paths and command execution work across supported platforms.
+
+<!-- Name the OS, Node version and commands you actually ran. Note any checks skipped or blocked. Delete inapplicable lines below. -->
+
+- [ ] For hooks, I ran `node hooks_src/smoke-test.js`, `node scripts/verify-hooks.js` and `node scripts/integration-test.js`. I updated hook registrations where needed.
+- [ ] For skills, I ran `node scripts/skill-lint.js {name}` and validated any new scenarios with `node scripts/skill-bench.js --skill {name}`.
+- [ ] For security changes, I covered the [security checklist](https://github.com/SethGammon/Citadel/blob/main/SECURITY.md#security-checklist-for-harness-changes) and updated `THREAT_MODEL.md` if the boundary changed.
 
 ## Notes for the reviewer
 

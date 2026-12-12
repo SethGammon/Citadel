@@ -1,61 +1,112 @@
 <div align="center">
 
+# <img src="assets/citadel-banner.svg" width="100%" alt="Citadel" />
+
+**Hand work to Claude Code or OpenAI Codex and pick it up again with the evidence intact.**
+
 [![Tests](https://github.com/SethGammon/Citadel/actions/workflows/tests.yml/badge.svg)](https://github.com/SethGammon/Citadel/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Node.js 22+](https://img.shields.io/badge/Node.js-22%2B-green.svg)
-[![Interactive demo](https://img.shields.io/badge/Interactive_demo-00d2ff.svg)](https://sethgammon.github.io/Citadel/)
 
-# Citadel
-
-**An open-source operating layer for Claude Code and OpenAI Codex.**
-
-Citadel routes requests, preserves repository state between sessions,
-coordinates parallel work, applies repository safeguards, and records evidence
-and handoffs around the coding agent you already use.
-
-[Install](#install) · [Start using it](#start-using-it) · [Trust boundary](#trust-boundary) · [Documentation](#documentation)
+[Install](#install) · [First request](#start-using-it) · [Demo](https://sethgammon.github.io/Citadel/) · [Evidence](#what-citadel-can-prove) · [Docs](#documentation)
 
 </div>
 
+Citadel started with a long refactor. New sessions kept retracing old steps,
+and agents working in parallel got in each other's way. Citadel keeps the plan
+and progress of longer jobs in your repository. You can pick up an active
+campaign in another session or split independent tasks across Git worktrees.
+
+**Give it one job.** After [installation](#install), try this in a project
+with a failing test. Use `/do` in Claude Code or `$citadel.do` in Codex.
+
+```text
+/do Fix one failing test.
+Reproduce it first or stop.
+Keep all existing assertions.
+Run the related tests.
+Show the before and after.
+Leave changes local for review.
+```
+
+For a longer job, inspect the next step with `/do operator` and resume an
+active campaign with `/do continue`. For one-off work, `/session-handoff`
+gives you a short summary to paste into the next session.
+
+<details>
+<summary><strong>See an example of a fix and handoff</strong></summary>
+
+<img src="assets/terminal-demo.svg" width="100%" alt="Illustrative session. An empty cart fails one test. After a local fix all eight cart tests pass. A text handoff leaves the browser checkout for the next session." />
+
+</details>
+
+<!-- BEGIN SOURCE-ONLY: inspect-pr -->
+
+## Try it without installing the plugin
+
+**A PR merged. Did the checkout flow pass on the code that landed?**
+The [PR inspector](docs/INSPECT_PR.md) is a separate tool in the development
+source checkout. From this repository's root, run the offline example with
+Node.js 22 or newer. It uses synthetic data and needs no API key or model.
+
+```bash
+node scripts/inspect-pr.js --demo
+```
+
+| Revision | Check results |
+|---|---|
+| PR head `a1b2c3d4a1b2` | Two checks passed. |
+| Merge commit `f3e2d1c0f3e2` | One check passed. **Checkout journey** was skipped. |
+
+The two passing checks belong to an earlier revision. Run **Checkout journey**
+on the merge commit before signing off on that flow. Review approval and
+deployment are outside this inspection.
+
+For a real example, use an authenticated [GitHub CLI](https://cli.github.com/)
+to inspect [Citadel's own release PR](https://github.com/SethGammon/Citadel/pull/373).
+The command reads GitHub without changing the PR.
+
+```bash
+node scripts/inspect-pr.js --pr https://github.com/SethGammon/Citadel/pull/373
+```
+
+The stable v1.4.5 plugins below do not include the inspector.
+
+<!-- END SOURCE-ONLY: inspect-pr -->
+
 ## Install
 
-**Requires:** Claude Code or OpenAI Codex, Node.js 22+, and a git repository.
+Use Node.js 22+ and run the commands for your agent from your Git repository.
+Both paths pin [v1.4.5](https://github.com/SethGammon/Citadel/releases/tag/v1.4.5).
+Reserve floating `main` for development.
 
-Citadel is installed through the plugin marketplace already built into your
-coding agent. The commands below pin the complete `v1.4.5` release; if that tag
-is not present on [GitHub Releases](https://github.com/SethGammon/Citadel/releases),
-do not substitute floating `main`.
-
-**Verified release · Project-local activation · Removable · No npm package**
+**Native plugin marketplaces · No npm package · [Removal instructions](INSTALL.md#update-rollback-restore-and-leave)**
 
 ### OpenAI Codex
-
-Run these commands from the repository you want Citadel to manage:
 
 ```bash
 codex plugin marketplace add SethGammon/Citadel --ref v1.4.5
 codex plugin add citadel@citadel-local
 ```
 
-Start a new Codex task, review Citadel through `/hooks`, then give it a real
-request such as `/do review README.md`.
+Start a new Codex task and review Citadel's hooks through `/hooks`.
 
 ### Claude Code
-
-Run these commands from the repository you want Citadel to manage:
 
 ```bash
 claude plugin marketplace add SethGammon/Citadel@v1.4.5 --scope local
 claude plugin install citadel@citadel-local --scope local
 ```
 
-Run `/reload-plugins` if Claude Code is already open, then give Citadel a real
-request such as `/do review README.md`.
+Run `/reload-plugins` if Claude Code is already open. Local scope applies to
+plugin registration. To configure project hooks, run `/do setup` in the
+target repository, start a fresh Claude Code session and check `/hooks`
+before relying on them.
 
-### Prefer to have your agent install it?
+<details>
+<summary><strong>Prefer to have your agent install it?</strong></summary>
 
-Paste this into Claude Code or Codex. It explains both what Citadel is and the
-boundary the installer must preserve:
+Paste this into Claude Code or Codex.
 
 ```text
 Citadel is an open-source operating layer for Claude Code and OpenAI Codex. It
@@ -73,9 +124,7 @@ Only interrupt me for a platform-required trust or reload action, or for a real
 configuration conflict. Verify the result, then tell me the single next action.
 ```
 
-The platform owns plugin acquisition and executable-code trust. Citadel owns
-bounded project state and recovery. Plans, digests, receipts, and doctor checks
-remain available as evidence, but are not user chores on the normal path.
+</details>
 
 <details>
 <summary><strong>Manual, offline, and high-assurance installation</strong></summary>
@@ -99,9 +148,14 @@ quoted `$env:CITADEL_ROOT` PowerShell path in [Installation](INSTALL.md).
 node "$CITADEL_ROOT/scripts/adopt.js" plan "$CITADEL_ROOT" \
   --target . --project-runtime codex \
   --out ../citadel-adoption.plan.json --json
+```
 
+Review the saved plan. Replace `TOKEN` with the confirmation token from
+that plan only when you are ready to apply it.
+
+```bash
 node "$CITADEL_ROOT/scripts/adopt.js" apply ../citadel-adoption.plan.json \
-  --confirm <plan-token> --json
+  --confirm TOKEN --json
 
 node "$CITADEL_ROOT/scripts/adopt.js" doctor --target . --json
 ```
@@ -114,176 +168,122 @@ Keep every saved plan outside the target repository. Writing the plan inside
 the target changes the preflight snapshot and causes apply to reject
 `TARGET_DRIFT`.
 
+See [Installation](INSTALL.md) for checksum verification, updates and rollback.
+
 </details>
-
-For contributor testing only, a source checkout may use
-`git clone --branch main https://github.com/SethGammon/Citadel.git`. That path
-is development-only: it has no release trio or immutable version boundary and
-must not be presented as a stable install.
-
-See [Installation](INSTALL.md) for platform-specific checksum commands,
-runtime enable steps, rollback, and uninstall. See [Releases](docs/RELEASES.md)
-for the artifact and provenance contract.
 
 ## Start using it
 
-<img src="assets/terminal-demo.svg" width="100%" alt="An illustrative live Citadel runtime session moving from request through run and evidence to resume" />
+Start with a read-only request in a repository you know. Choose the line
+for your installed plugin.
 
-Start with `/do` and describe the outcome:
-
-```text
-/do review README.md
-/do generate tests for the changed files
-/do preview build a caching layer
-/do next
-```
-
-Exact commands resolve only when the normalized whole request matches. The
-project commands `/do test`, `/do build`, and `/do typecheck` additionally
-require the corresponding non-empty target `package.json` script. Larger
-requests collect generated candidates and then require runtime semantic
-classification.
-
-`/do preview` shares only the exact-command and built-in candidate preflight.
-It does not inspect active state, discover project-local skills, or run the
-runtime LLM classifier. Every natural-language preview is non-executable:
-`selected` and `command` are null, `canRunNow` is false, and the boundary is
-`semantic-classification-required`.
-
-If you already know the destination, a validated override is available without
-bypassing activation or safety boundaries:
+**Codex**
 
 ```text
-/do --route /test-gen -- generate tests for the changed files
+$citadel.do review README.md for setup steps a first-time contributor might miss
 ```
 
-The operating loop uses five public states:
+**Claude Code**
 
-| State | What it means |
+```text
+/do review README.md for setup steps a first-time contributor might miss
+```
+
+The examples below use Claude Code syntax. In Codex use `$citadel.do`
+for `/do` and `$citadel.session-handoff` for `/session-handoff`.
+
+| When | Request |
 |---|---|
-| **Request** | You describe the outcome through `/do` or a known skill. |
-| **Run** | The selected workflow acts within runtime, repository, and approval boundaries. |
-| **Evidence** | Checks and artifacts report `passed`, `failed`, `blocked`, or `unknown`. |
-| **Needs You** | Citadel stops with the exact approval, conflict, or missing evidence required. |
-| **Resume** | Repo-local state names the next useful action for a fresh session. |
+| Before a larger change | `/do preview build a caching layer` to inspect possible routes without running them |
+| While reviewing a change | `/do generate tests for the changed files` |
+| Before leaving | `/session-handoff` to summarize decisions, checks and remaining work. Copy the response into your next session. |
+| Returning to an active campaign or fleet | `/do operator` to inspect the next action, then `/do continue` when ready to proceed |
 
-## When Citadel is useful
+<details>
+<summary><strong>How routing works</strong></summary>
 
-Citadel is most useful when coding-agent work extends beyond one prompt:
+The runtime chooses a workflow for a request in plain language. A preview
+shows built-in candidates. It skips active work, local skills and the model's
+final choice. See [Routing Preview](docs/ROUTING_PREVIEW.md) for exact commands
+and preview limits.
 
-| You are dealing with... | Citadel adds... |
-|---|---|
-| Repeated setup and lost context | Repo-local decisions, discoveries, and handoffs |
-| Unclear workflow choice | One natural-language entry point through `/do` |
-| Risky or multi-step changes | Approval boundaries and explicit verification |
-| Several agents or branches | Isolated worktrees, ownership, and shared discoveries |
-| Work interrupted between sessions | Durable state and a concrete resume action |
+To choose a skill explicitly, use `/do --route /test-gen -- generate tests for the changed files`.
+Activation and repository safeguards still apply.
 
-For a short one-off edit, your coding agent may already be enough. Citadel does
-not replace `CLAUDE.md`, `AGENTS.md`, branch protection, or human review.
+</details>
 
 ## What Citadel can prove
 
-Citadel publishes positive and negative outcomes from the same evidence
-contract. Its v1 experiment does not support a savings claim: one matched
-baseline timeout drove the aggregate advantage, and excluding that pair
-reversed the economic direction. A later capability-profile run preserved the
-verified rate but used more measured GPU energy. A representative fixture
-shakedown reached 6/12 verified cells with zero false passes, but missed its
-frozen energy gate. The [research site](https://sethgammon.github.io/Citadel/research.html)
-publishes the bounded results and limitations together.
+**Coordination.** In three matched trials on disposable GitHub repositories,
+independent workers and a single Citadel steward each merged 45 of 45 pull
+requests. The workers had 106 failed merge attempts and 315 stale branch
+updates. The steward merged one PR at a time and avoided both problems.
+The trials used GitHub deployment records. Production rollout and speed
+remain untested.
+
+**Recovery.** In a local interruption test, restarting blindly repeated three
+actions. Citadel's journal repeated none and paused four times when it could
+not tell whether the action had taken effect.
+
+**Cost.** The v1 experiment does not support a savings claim. Removing one
+timeout pair reversed the result. The [research notes](https://sethgammon.github.io/Citadel/research.html)
+include both successful and failed experiments.
 
 ### Source-only proof program
 
-The full source checkout retains a broader, reproducible proof program. These
-maintainer instruments and their detailed artifacts are not included in the
-slim GitHub Release.
+<details>
+<summary><strong>Inspect the trials and reproduce the evidence</strong></summary>
 
-| Evidence | Result | Boundary |
-|---|---|---|
-| Outside-authored public holdout | 24 distinct repositories, sealed routes, and 32 official verdicts. The controller verified 3/16 tasks versus 2/16 for direct Claude at 1.26% lower comparison cost. | Direct Claude verified only 12.5%, so the baseline was invalid. This is a diagnostic, not proof of reliability or savings. |
-| Bounded hybrid pilot | Both policies verified 12/12 synthetic tasks. A local Qwen 3B support route used 38.7% less comparison cost than always-Claude. | One model pair, one machine, and author-selected tasks. Actual subscription cash and production generalization remain unknown. |
-| Offline evidence replay | In a full source checkout, `npm run grant:verify` checks signed artifacts, source bindings, receipt chains, reports, and public claims without calling a model. | This maintainer command is source-only. Artifact integrity does not prove that an agent produced good work. |
-| Deterministic recovery and safety comparisons | Journaled recovery produced 0 duplicate effects versus 3 for naive restart across six injected boundaries. Safety gates achieved 100% malicious recall and 0% benign false positives across 12 matched decisions. | Local deterministic fixtures only. No process-kill, power-loss, real exploit, or cross-OS claim. |
-| Leased deploy-steward state machine | Across three 15-PR batches per arm, independent loops produced 315 stale-head race attempts; the leased steward produced 0. | Fake provider only. This is not GitHub, Actions, branch protection, or real-deployment evidence. |
-| Protected GitHub deploy-steward comparison | Across three valid matched public runs, both policies merged 45/45 PRs through strict Actions checks and recorded exactly one successful GitHub Deployment per merge SHA. Independent loops incurred 106 failed merge races, 315 stale updates, and 421 interventions; the steward incurred 0 of each. | Six disposable public repositories under one account, plus one disclosed invalid run. Deployments are GitHub API records, not production releases. No speed, cost, human-utility, or broad reliability claim. |
-| Historical npm-pack profile | At source commit `9bebf1a`, the private source package measured 9,123,375 packed bytes and 1,888 files, 5.7385% and 66 files below its frozen baseline. | Native marketplaces consume an exact GitHub release tag; the release trio remains the manual and offline assurance path. This frozen source-only measurement is not a current release-size or public-package claim. |
+Run two offline tests from this checkout to see how Citadel handles
+interrupted work and competing merges. Both use local fixtures.
 
-The public claim is deliberately narrow: Citadel can make agent evaluations
-inspectable, reproducible, and fail-honest. Comparative real-user utility
-remains open.
+```bash
+node scripts/test-experiment-operation-recovery.js
+node scripts/test-experiment-deploy-steward.js
+```
 
-- [Evaluator start here](docs/grants/EVALUATOR_START_HERE.md)
-- [Generated evidence manifest](docs/EVIDENCE_MANIFEST.md)
-- [Experiment results, boundaries, and reproduction commands](docs/EXPERIMENTS.md)
-- [Deploy-steward public case study](docs/CASE_STUDY_DEPLOY_STEWARD.md)
-- [Public deploy control](https://github.com/SethGammon/citadel-steward-proof-20260804-control) and [steward treatment](https://github.com/SethGammon/citadel-steward-proof-20260804-treatment)
-- [Outside-authored holdout](benchmarks/public-holdout-pilot/REPORT.md)
-- [Bounded hybrid pilot](benchmarks/hybrid-economic-pilot-v2/published-run/REPORT.md)
+To verify the historical research, extract the [study source at `9bebf1a`](https://github.com/SethGammon/Citadel/archive/9bebf1a0bb3ae4136a6f502dc8169c3ae28561e5.zip)
+and run `npm run grant:verify` in that directory. Three of the 17 checks
+reject newer source files, including those in v1.4.5. The signed records
+cover the study revision.
+
+- [Deploy steward case study](docs/CASE_STUDY_DEPLOY_STEWARD.md), including the interrupted trial excluded from the totals
+- [Experiment results and reproduction commands](docs/EXPERIMENTS.md)
+- [Public holdout](benchmarks/public-holdout-pilot/REPORT.md) and [bounded hybrid pilot](benchmarks/hybrid-economic-pilot-v2/published-run/REPORT.md)
+- [Evaluator start here](docs/grants/EVALUATOR_START_HERE.md) · [Evidence manifest](docs/EVIDENCE_MANIFEST.md)
+
+</details>
 
 ## Trust boundary
 
-- Citadel runs with the permissions of Claude Code or Codex. It is not a
-  sandbox and does not replace code review or branch protection.
-- Verification reports `passed`, `failed`, `blocked`, or `unknown`. Missing
-  evidence is not promoted to success.
-- Project state and telemetry stay local by default. Citadel does not commit,
-  push, or transmit them automatically.
-- The automated suite validates Citadel's contracts and fixtures. It does not
-  guarantee the quality of agent-written code.
+Citadel runs with your agent's permissions. Keep branch protection, sandbox
+settings and human review in place. Checks can report `passed`, `failed`,
+`blocked` or `unknown`. A passing check only covers what it tested.
 
-Read [Security](SECURITY.md) and [Privacy](PRIVACY.md) before enabling Citadel in
-a sensitive repository.
+Project state and telemetry stay local by default. Review [Security](SECURITY.md)
+and [Privacy](PRIVACY.md) before enabling Citadel in a sensitive repository.
+
+<details>
+<summary><strong>What gets installed, and how do I remove it?</strong></summary>
+
+This distribution includes <!-- GENERATED: skill-count -->48<!-- /GENERATED --> skills and <!-- GENERATED: hook-script-count -->36<!-- /GENERATED --> hook scripts across <!-- GENERATED: hook-event-count -->29<!-- /GENERATED --> lifecycle events. The downloadable archive contains a smaller selection of skills than the full source checkout. The active set depends on your runtime and project configuration.
+
+| Location | Contents |
+|---|---|
+| `.planning/` | Campaigns, runs, evidence, handoffs and telemetry |
+| `.citadel/scripts/` | Project-local coordination and reporting utilities |
+| `.claude/agent-context/` | Rules for delegated agents |
+| `.claude/harness.json` | Project configuration generated by setup |
+
+Use `/unharness` to preview the files Citadel can identify from its installation
+records. Review the plan before applying it. Older installs may need manual
+cleanup. Remove the marketplace plugin separately using the
+[uninstall instructions](INSTALL.md#update-rollback-restore-and-leave).
+
+</details>
 
 ## Documentation
 
-The stable release intentionally ships a small public documentation surface:
+[Installation](INSTALL.md) · [CLI reference](docs/CLI.md) · [Agent models](docs/CLI.md#agent-model-configuration) · [Architecture](docs/ARCHITECTURE.md) · [Releases](docs/RELEASES.md) · [Changelog](CHANGELOG.md)
 
-| Goal | Document |
-|---|---|
-| Acquire, install, update, roll back, or remove Citadel | [Installation](INSTALL.md) |
-| Verify release archives and provenance | [Releases](docs/RELEASES.md) |
-| Understand exact commands, candidates, and preview limits | [Routing Preview](docs/ROUTING_PREVIEW.md) |
-| Understand runtime, state, and orchestration boundaries | [Architecture](docs/ARCHITECTURE.md) |
-| Use package commands and supported flags | [CLI reference](docs/CLI.md) |
-| Review shipped changes | [Changelog](CHANGELOG.md) |
-
-The extracted release includes <!-- GENERATED: skill-count -->48<!-- /GENERATED --> skills and <!-- GENERATED: hook-script-count -->36<!-- /GENERATED --> hook scripts across <!-- GENERATED: hook-event-count -->29<!-- /GENERATED --> lifecycle events. They are an internal catalog, not a prerequisite checklist.
-
-Citadel keeps operational state separate from application code:
-
-```text
-.planning/                 Campaigns, runs, evidence, handoffs, and telemetry
-.citadel/scripts/          Project-local coordination and reporting utilities
-.claude/agent-context/     Rules supplied to delegated agents
-.claude/harness.json       Project configuration generated by setup
-```
-
-## Common questions
-
-**Does Citadel work on Windows?**
-
-Yes. Hooks and scripts run on Node.js, and the Codex installer includes Windows
-readiness checks.
-
-**Can I choose which model each agent uses?**
-
-Yes. Codex agent models and reasoning effort are project configuration, not
-hardcoded internals. Citadel ships current Sol, Terra, and Luna defaults and
-supports per-family or per-agent overrides, including `max` and `ultra` where
-the selected Codex model supports them. See
-[Agent model configuration](docs/CLI.md#agent-model-configuration).
-
-**How do I remove it?**
-
-Use `/unharness` to create a receipt-owned leave plan, review the exact
-footprint, and apply it with the plan token. Legacy installs are inventoried
-first and cannot claim exact removal. See [Installation](INSTALL.md).
-
-**Where should I report a problem?**
-
-Use [GitHub Discussions](https://github.com/SethGammon/Citadel/discussions) for
-questions or [GitHub Issues](https://github.com/SethGammon/Citadel/issues) for
-reproducible defects.
-
-[MIT License](LICENSE)
+[Ask a question](https://github.com/SethGammon/Citadel/discussions) · [Report a bug](https://github.com/SethGammon/Citadel/issues) · [MIT License](LICENSE)

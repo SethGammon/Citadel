@@ -3,22 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Citadel is the progressive operating layer for Claude Code and Codex: start with /do, then add durable state, coordination, and verifiable operation control only when the work needs it." />
-<meta name="theme-color" content="#06111f" />
+  <meta name="description" content="Citadel keeps plans, checks and handoffs in your repository so work can continue across Claude Code and OpenAI Codex sessions." />
+  <meta name="theme-color" content="#06111f" />
   <link rel="canonical" href="https://sethgammon.github.io/Citadel/" />
   <link rel="manifest" href="site.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Citadel" />
-  <meta property="og:title" content="Citadel | Start with /do. Prove what actually ran." />
-  <meta property="og:description" content="A progressive operating and evidence layer for Claude Code and Codex: durable state, bounded control, model-external verification, and signed receipts." />
+  <meta property="og:title" content="Citadel | Start with /do. Pick up where you left off." />
+  <meta property="og:description" content="Give your agent a task, inspect the checks, and pick up the work in another session. Open source for Claude Code and OpenAI Codex." />
   <meta property="og:url" content="https://sethgammon.github.io/Citadel/" />
   <meta property="og:image" content="https://sethgammon.github.io/Citadel/assets/citadel-social-preview.png" />
+  <meta property="og:image:alt" content="Citadel. Give your agent a job. Pick it up next session. Open source for Claude Code and OpenAI Codex." />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Citadel | Start with /do. Prove what actually ran." />
-  <meta name="twitter:description" content="A progressive operating and evidence layer for coding agents." />
+  <meta name="twitter:title" content="Citadel | Start with /do. Pick up where you left off." />
+  <meta name="twitter:description" content="Keep decisions, checks and handoffs in your repository across Claude Code and OpenAI Codex sessions." />
   <meta name="twitter:image" content="https://sethgammon.github.io/Citadel/assets/citadel-social-preview.png" />
+  <meta name="twitter:image:alt" content="Citadel. Give your agent a job. Pick it up next session. Open source for Claude Code and OpenAI Codex." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23070b12%22/><path d=%22M8 8h16v5H13v6h11v5H8z%22 fill=%22%2345ddff%22/></svg>" />
   <title>Citadel | The operating layer for Claude Code and Codex</title>
   <style>
@@ -751,21 +753,6 @@
       scrollbar-width: thin; scrollbar-color: var(--border) transparent;
       user-select: text; -webkit-user-select: text;
     }
-    .panel-step { display: flex; gap: 16px; margin-bottom: 28px; }
-    .panel-step-num {
-      width: 26px; height: 26px; border-radius: 50%;
-      border: 1.5px solid var(--cyan); color: var(--cyan);
-      font-size: 12px; font-weight: 700; display: flex;
-      align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
-    }
-    .panel-step-body { flex: 1; min-width: 0; }
-    .panel-step-label { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
-    .panel-code {
-      font-family: 'SF Mono', monospace; font-size: 12px;
-      background: var(--bg); border: 1px solid var(--border);
-      border-radius: 8px; padding: 10px 14px; color: var(--cyan);
-      margin-bottom: 6px; word-break: break-all;
-    }
     .panel-note { font-size: 12px; color: var(--muted); line-height: 1.6; }
     .panel-section-label {
       font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
@@ -1176,12 +1163,15 @@
     }
     .install-step-body { flex: 1; min-width: 0; }
     .install-step-label { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
-    .install-platform { margin: 9px 0 5px; color: var(--dim); font: 700 9px/1 'SF Mono', Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; }
+    .install-aside { margin: 20px 0 0; padding-top: 18px; border-top: 1px solid var(--border); }
+    .install-aside .install-code-row { margin: 12px 0; }
+    .install-aside a, .install-left a { color: var(--cyan); }
+    .install-note { color: var(--muted); font-size: 13px; line-height: 1.7; }
     .install-code {
       font-family: 'SF Mono', monospace; font-size: 12px;
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 8px; padding: 10px 14px; color: var(--cyan);
-      overflow-x: auto; white-space: nowrap; scrollbar-width: thin;
+      overflow-wrap: anywhere; line-height: 1.6; white-space: normal; user-select: all;
     }
     .install-guide-link {
       display: block; text-align: right;
@@ -1193,7 +1183,7 @@
     .runtime-tab { min-height: 44px; flex: 1; padding: 10px 14px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--muted); font: 700 12px 'SF Mono', Consolas, monospace; cursor: pointer; }
     .runtime-tab[aria-selected="true"] { color: var(--cyan); border-color: var(--cyan); background: color-mix(in srgb, var(--cyan) 7%, var(--surface)); }
     .runtime-path[hidden] { display: none; }
-    .install-code-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .install-code-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
     .install-copy { width: 68px; min-width: 68px; padding: 0 12px; overflow: hidden; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-2); color: transparent; font: 0/1 'SF Mono', Consolas, monospace; cursor: pointer; }
     .install-copy::after { content: "Copy"; color: var(--muted); font: 700 11px/1 'SF Mono', Consolas, monospace; }
     .install-copy.is-copied::after { content: "Copied"; color: var(--green); }
@@ -1362,18 +1352,6 @@
       .nav-right { gap: 8px; }
     }
 
-    /* ─── Copy button ─── */
-    .copy-btn {
-      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
-      font-size: 10px; padding: 3px 9px; border-radius: 4px;
-      background: var(--surface-2); border: 1px solid var(--border);
-      color: var(--muted); cursor: pointer; font-family: 'SF Mono', monospace;
-      transition: border-color 0.15s, color 0.15s, background 0.15s;
-      white-space: nowrap; z-index: 1;
-    }
-    .copy-btn:hover { border-color: var(--cyan); color: var(--cyan); background: color-mix(in srgb, var(--cyan) 6%, var(--surface-2)); }
-    .copy-btn.copied { border-color: var(--green); color: var(--green); background: color-mix(in srgb, var(--green) 6%, var(--surface-2)); }
-
     /* ─── Try bar ─── */
     .try-bar {
       padding: 12px 24px 16px;
@@ -1394,22 +1372,6 @@
     .try-btn:hover {
       border-color: var(--tc); color: var(--tc);
       background: color-mix(in srgb, var(--tc) 8%, transparent);
-    }
-
-    /* ─── Live agents indicator ─── */
-    .eyebrow-sep { opacity: 0.4; margin: 0 2px; }
-    .live-agents {
-      display: inline-flex; align-items: center; gap: 5px;
-      color: var(--green); font-size: 10px;
-    }
-    .live-dot {
-      width: 5px; height: 5px; border-radius: 50%;
-      background: currentColor;
-      animation: live-pulse 2.2s ease-in-out infinite;
-    }
-    @keyframes live-pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.25; transform: scale(0.7); }
     }
 
     /* ─── Gen card ambient glow ─── */
@@ -1447,7 +1409,6 @@
       .t3-chip { animation: none !important; opacity: 1 !important; transform: none !important; }
       .tf-f1, .tf-f2, .tf-f3 { animation: none !important; width: 60% !important; }
       .gen-btn { animation: none !important; }
-      .live-dot { animation: none !important; }
       .cascade-connector-line, .cascade-connector-chevron { animation: none !important; opacity: 0.5 !important; }
       .story-progress-bar, .story-scenario, .story-control, .story-file-tab,
       .runtime-tab, .proof-card, .install-copy, .operation-fork-runtime { animation: none !important; transition: none !important; }
@@ -1517,44 +1478,44 @@
   <div class="hero site-home-hero">
     <div class="home-hero-grid">
       <div class="home-hero-copy">
-        <div class="hero-eyebrow">The operating layer for Claude Code and Codex</div>
-        <h1>Start with <code>/do</code>.<br><span class="h1-sub">Scale when the work demands it.</span></h1>
-        <p>Citadel adds <strong>durable state, verification, recovery, and coordination</strong> around the coding agent you already use. No new IDE. No orchestration vocabulary to memorize.</p>
+        <div class="hero-eyebrow">Open source for Claude Code and OpenAI Codex</div>
+        <h1>Start with <code>/do</code>.<br><span class="h1-sub">Pick up where you left off.</span></h1>
+        <p>Give your agent an outcome. For longer work, Citadel saves <strong>the plan, decisions and checks</strong> in your repository. Start with <code>/do</code> in Claude Code or <code>$citadel.do</code> in the Codex plugin.</p>
         <div class="site-button-row">
-          <a class="site-button primary" href="#do-demo">Preview route evidence</a>
-          <a class="site-button" href="#product-story">See the work survive a session</a>
+          <a class="site-button primary" href="#product-story">See the work survive a session</a>
+          <a class="site-button" href="#do-demo">Try a request</a>
         </div>
-        <div class="home-proof-line" aria-label="Citadel product proof">
-          <div class="home-proof-item"><strong>15/15</strong><span>PRs landed</span></div>
-          <div class="home-proof-item"><strong>30/30</strong><span>hosted journeys</span></div>
-          <div class="home-proof-item"><strong>120</strong><span>signed operation-control cells</span></div>
-          <div class="home-proof-item"><strong>0</strong><span>adversarial false passes</span></div>
+        <div class="home-proof-line" aria-label="Citadel deploy steward results in matched GitHub trials">
+          <div class="home-proof-item"><strong>3</strong><span>matched GitHub trials</span></div>
+          <div class="home-proof-item"><strong>45/45</strong><span>PRs merged per approach</span></div>
+          <div class="home-proof-item"><strong>106</strong><span>failed merge attempts by independent workers</span></div>
+          <div class="home-proof-item"><strong>0</strong><span>failed merge attempts with one steward</span></div>
         </div>
       </div>
       <aside class="level-map" aria-label="Four progressive Citadel usage levels" data-site-reveal>
-        <div class="level-map-head"><span class="level-map-title">One entry point, four levels</span><span class="level-map-note">Most users stay at 1-2</span></div>
-        <div class="level-card active"><span class="level-number">01</span><span class="level-copy"><strong>Do the work</strong><span>Route a task and verify the result.</span></span><code class="level-command">/do &lt;request&gt;</code></div>
-        <div class="level-card"><span class="level-number">02</span><span class="level-copy"><strong>Keep going</strong><span>Resume the next action from repository state.</span></span><code class="level-command">/do next</code></div>
-        <div class="level-card"><span class="level-number">03</span><span class="level-copy"><strong>Coordinate</strong><span>Make long and parallel work visible and recoverable.</span></span><code class="level-command">campaign · fleet</code></div>
-        <div class="level-card"><span class="level-number">04</span><span class="level-copy"><strong>Control</strong><span>Constrain models, tools, privacy, cost, and proof.</span></span><code class="level-command">citadel operation</code></div>
+        <div class="level-map-head"><span class="level-map-title">One entry point, four levels</span><span class="level-map-note">Start with one task</span></div>
+        <div class="level-card active"><span class="level-number">01</span><span class="level-copy"><strong>Describe the work</strong><span>Ask for a review, a fix or a test.</span></span><code class="level-command">/do &lt;request&gt;</code></div>
+        <div class="level-card"><span class="level-number">02</span><span class="level-copy"><strong>Pick it up later</strong><span>Inspect what the next session should do.</span></span><code class="level-command">/do operator</code></div>
+        <div class="level-card"><span class="level-number">03</span><span class="level-copy"><strong>Split independent tasks</strong><span>Give each agent a separate Git worktree.</span></span><code class="level-command">/fleet --quick</code></div>
+        <div class="level-card"><span class="level-number">04</span><span class="level-copy"><strong>Verify the result</strong><span>Compare the checks on a PR and its merge.</span></span><a class="level-command" href="#inspect-pr">Source demo</a></div>
       </aside>
     </div>
   </div>
 
   <section class="do-demo" id="do-demo" aria-labelledby="do-demo-title" data-site-reveal>
   <div class="do-demo-heading">
-    <div><div class="section-kicker">Level 1 · Do</div><h2 id="do-demo-title">Describe the outcome. Inspect the routing evidence.</h2></div>
-    <p>This local visualization resolves only exact commands. For natural-language work it shows generated skill candidates, then stops where the real <code>/do</code> agent performs semantic classification.</p>
+    <div><div class="section-kicker">Level 1 · Do</div><h2 id="do-demo-title">What would Citadel do with your request?</h2></div>
+    <p>Type a task or choose an example. This preview looks up exact commands and matching skills in your browser. Only your agent can inspect your repository and run the work.</p>
   </div>
   <!-- Search bar -->
   <div class="search-wrap">
     <div class="search-bar">
       <span class="search-prompt">/do</span>
-      <input id="cmd-input" type="text" placeholder="Type any engineering task…"
+      <input id="cmd-input" type="text" aria-label="Engineering task to preview" placeholder="Type any engineering task…"
              autocomplete="off" spellcheck="false" />
       <div class="search-actions">
         <span class="live-badge" id="live-badge"></span>
-        <button class="enter-key" id="enter-key" title="Preview (Enter)" onclick="triggerRoute()">↵</button>
+        <button class="enter-key" id="enter-key" aria-label="Preview routing" title="Preview (Enter)" onclick="triggerRoute()">↵</button>
       </div>
     </div>
     <div class="search-hint">
@@ -1570,29 +1531,29 @@
       <button class="gen-btn" style="--gc:var(--green)" onclick="generate('instant')">
         <span class="gen-icon">⚡</span>
         <div class="gen-name">Exact command</div>
-        <div class="gen-meta">~0 tokens · &lt;1ms</div>
-        <div class="gen-desc">whole-input match  -  final locally</div>
+        <div class="gen-meta">local preview</div>
+        <div class="gen-desc">Match a complete command</div>
         <div class="gen-again">try another →</div>
       </button>
       <button class="gen-btn" style="--gc:var(--cyan)" onclick="generate('skill')">
         <span class="gen-icon">◆</span>
         <div class="gen-name">Skill candidates</div>
-        <div class="gen-meta">~0 tokens · &lt;10ms</div>
-        <div class="gen-desc">keyword evidence  -  no automatic dispatch</div>
+        <div class="gen-meta">keyword lookup</div>
+        <div class="gen-desc">Find relevant skills</div>
         <div class="gen-again">try another →</div>
       </button>
       <button class="gen-btn" style="--gc:var(--orange)" onclick="generate('campaign')">
         <span class="gen-icon">⬡</span>
-        <div class="gen-name">Persistence signal</div>
-        <div class="gen-meta">candidate evidence</div>
-        <div class="gen-desc">shows likely routes  -  classifier decides</div>
+        <div class="gen-name">Across sessions</div>
+        <div class="gen-meta">campaign example</div>
+        <div class="gen-desc">Plan a longer change</div>
         <div class="gen-again">try another →</div>
       </button>
       <button class="gen-btn" style="--gc:var(--purple)" onclick="generate('fleet')">
         <span class="gen-icon">⬢</span>
-        <div class="gen-name">Parallel signal</div>
-        <div class="gen-meta">candidate evidence</div>
-        <div class="gen-desc">shows likely routes  -  classifier decides</div>
+        <div class="gen-name">Parallel work</div>
+        <div class="gen-meta">fleet example</div>
+        <div class="gen-desc">Split independent tasks</div>
         <div class="gen-again">try another →</div>
       </button>
     </div>
@@ -1612,7 +1573,7 @@
         <div class="tier-row" id="tier0" style="--match-color: var(--green)">
           <div class="tier-left">
             <span class="tier-badge" style="color:var(--green)">TIER 0</span>
-            <span class="tier-sub">~0 tokens</span>
+            <span class="tier-sub">local</span>
           </div>
           <div class="tier-center">
             <div class="tier-name">Exact Command</div>
@@ -1624,7 +1585,7 @@
         <div class="tier-row" id="tier1" style="--match-color: var(--blue)">
           <div class="tier-left">
             <span class="tier-badge" style="color:var(--blue)">TIER 1</span>
-            <span class="tier-sub">~0 tokens</span>
+            <span class="tier-sub">runtime</span>
           </div>
           <div class="tier-center">
             <div class="tier-name">Active State</div>
@@ -1636,7 +1597,7 @@
         <div class="tier-row" id="tier2" style="--match-color: var(--cyan)">
           <div class="tier-left">
             <span class="tier-badge" style="color:var(--cyan)">TIER 2</span>
-            <span class="tier-sub">~0 tokens</span>
+            <span class="tier-sub">local</span>
           </div>
           <div class="tier-center">
             <div class="tier-name">Candidate Lookup</div>
@@ -1648,7 +1609,7 @@
         <div class="tier-row" id="tier3" style="--match-color: var(--orange)">
           <div class="tier-left">
             <span class="tier-badge" style="color:var(--orange)">TIER 3</span>
-            <span class="tier-sub">~500 tokens</span>
+            <span class="tier-sub">runtime</span>
           </div>
           <div class="tier-center">
             <div class="tier-name">Runtime Semantic Classifier</div>
@@ -1714,8 +1675,8 @@
 
   <div class="hero-outcomes" aria-label="Citadel first-success path">
     <div class="hero-outcome"><span class="hero-outcome-step">01</span><span>Install into your repository</span></div>
-    <div class="hero-outcome"><span class="hero-outcome-step">02</span><span>Route one task with <code>/do</code></span></div>
-    <div class="hero-outcome"><span class="hero-outcome-step">03</span><span>Resume from disk with <code>/do next</code></span></div>
+    <div class="hero-outcome"><span class="hero-outcome-step">02</span><span>Ask for a README review</span></div>
+    <div class="hero-outcome"><span class="hero-outcome-step">03</span><span>Copy the handoff into a new session</span></div>
   </div>
   </section>
 
@@ -1725,8 +1686,8 @@
 
   <section class="story-section" id="product-story" aria-labelledby="story-title">
     <div class="story-heading">
-      <div><div class="section-kicker">Level 2 · Continue</div><h2 id="story-title">Operate a real Citadel journey</h2></div>
-      <p>Choose a task, step through the operating loop, and inspect the repository state that survives after the conversation ends.</p>
+      <div><div class="section-kicker">Level 2 · Continue</div><h2 id="story-title">What survives a session?</h2></div>
+      <p>Step through an example and inspect the files an agent can leave for the next session. The deploy replay uses recorded trial counts. No agents run on this page.</p>
     </div>
     <div class="story-shell">
       <div class="story-toolbar">
@@ -1767,12 +1728,12 @@
     <div class="operation-fork-inner">
       <div class="operation-fork-heading">
         <div><div class="section-kicker">Level 3 · Coordinate</div><h2 id="operation-fork-title">One objective. Two runtimes. One proof standard.</h2></div>
-        <p>Operation Fork runs Claude Code and Codex from the same commit, under the same workflow and verifier, then compares receipts instead of personalities.</p>
+        <p>This fixture illustrates a comparison from the full source checkout. Each agent starts at the same commit and works toward the same objective under the same checks.</p>
       </div>
       <div class="operation-fork-shell">
         <div class="operation-fork-contract">
           <div>
-            <div class="operation-fork-command">citadel fork start "Find and eliminate the authentication race"</div>
+            <div class="operation-fork-command">Find and eliminate the authentication race</div>
             <div class="operation-fork-contract-meta">same objective · scope · policy · budget · workflow · verifier</div>
           </div>
           <div class="operation-fork-controls" aria-label="Comparison evidence modes">
@@ -1826,13 +1787,13 @@
           <div class="cascade-summary-name">Exact Command Match</div>
           <div class="cascade-summary-sub">Generated whole-input command contract</div>
         </div>
-        <div class="cascade-summary-cost">~0 tokens · &lt;1ms</div>
+        <div class="cascade-summary-cost">Local match</div>
         <span class="cascade-toggle">+</span>
       </summary>
       <div class="cascade-body">
         <div class="card-vis">
           <div class="t0-code"><span class="t0-pre">/do </span><span class="t0-word">typecheck</span></div>
-          <div class="t0-tag">✓ EXACT COMMAND · &lt;1ms · 0 TOKENS</div>
+          <div class="t0-tag">✓ EXACT COMMAND</div>
         </div>
         <p class="how-card-desc">The normalized whole input must equal a registered deterministic command. A word inside a larger request never triggers execution. Project commands such as "build" become executable only after the target package declares that script; "build a caching layer" always continues to semantic routing.</p>
         <div class="how-examples">
@@ -1858,7 +1819,7 @@
           <div class="cascade-summary-name">Candidate Lookup</div>
           <div class="cascade-summary-sub">Generated from every routable skill</div>
         </div>
-        <div class="cascade-summary-cost">~0 tokens · &lt;10ms</div>
+        <div class="cascade-summary-cost">Local lookup</div>
         <span class="cascade-toggle">+</span>
       </summary>
       <div class="cascade-body">
@@ -1892,7 +1853,7 @@
           <div class="cascade-summary-name">LLM Classifier</div>
           <div class="cascade-summary-sub">Performed by the real /do agent</div>
         </div>
-        <div class="cascade-summary-cost">~500 tokens · &lt;2s</div>
+        <div class="cascade-summary-cost">Agent decision</div>
         <span class="cascade-toggle">+</span>
       </summary>
       <div class="cascade-body">
@@ -1905,7 +1866,7 @@
             <span class="t3-chip t3-c5">parallel: false</span>
             <span class="t3-chip t3-c6">taste: true</span>
           </div>
-          <div class="t3-route">→ /classifier dispatched</div>
+          <div class="t3-route">→ runtime decision</div>
         </div>
         <p class="how-card-desc">The runtime agent classifies scope, complexity, intent, persistence, parallelism, and judgment using the request plus candidate evidence. This static visualization does not imitate that model decision or claim a final route.</p>
         <div class="tier3-fork">
@@ -1934,11 +1895,11 @@
     </details>
   </div><!-- /cascade-section -->
 
-  <!-- Output previews  -  real Citadel output, not wireframes -->
+  <!-- Illustrative output previews -->
   <div class="previews-section">
     <div class="previews-heading">
-      <h2>What you actually get</h2>
-      <p>Real output from real sessions. No wireframes, no mockups.</p>
+      <h2>Inside a handoff</h2>
+      <p>Three examples show what changed, what passed and what still needs attention.</p>
     </div>
 
     <!-- Preview 1: /do routing -->
@@ -1973,7 +1934,7 @@
 - Session middleware rewritten  -  JWT with refresh rotation
 - <span class="pv-green">typecheck: clean</span> · <span class="pv-green">tests: 47 pass, 0 fail</span> · <span class="pv-green">build: success</span>
 - Next: Phase 4 (verify)  -  security audit + integration test
-- Session resumes automatically  -  campaign state preserved to disk
+- Campaign saved to disk. Use /do continue to resume.
 <span class="pv-orange">---</span></div>
     </div>
 
@@ -2002,9 +1963,9 @@
   <div class="campaign-depth">
     <div class="campaign-depth-inner">
       <div class="campaign-depth-header">
-        <h2>Work that spans sessions. Automatically.</h2>
+        <h2>Pick up a longer change</h2>
       </div>
-      <p class="campaign-depth-setup">Complex tasks run across sessions without losing direction  -  or your confidence.</p>
+      <p class="campaign-depth-setup">A campaign saves its direction, checks and next action as the work progresses.</p>
       <div class="feature-grid">
         <div class="feature-point">
           <div class="feature-icon">⧫</div>
@@ -2018,12 +1979,12 @@
         </div>
         <div class="feature-point">
           <div class="feature-icon">◈</div>
-          <div class="feature-title">Nothing breaks silently</div>
-          <div class="feature-desc">Type baselines and test counts are captured before the campaign and verified after every build phase.</div>
+          <div class="feature-title">Compare the results</div>
+          <div class="feature-desc">Compare new type errors and test failures against the baseline recorded before the work began.</div>
         </div>
       </div>
       <div class="campaign-cta">
-        <a href="CAMPAIGNS.md" onclick="openPanel('campaigns'); return false;">Read the full campaign lifecycle →</a>
+        <a href="CAMPAIGNS.md" onclick="openPanel('campaigns'); return false;">See a campaign example →</a>
       </div>
     </div>
   </div>
@@ -2032,7 +1993,7 @@
     <div class="proof-inner">
       <div class="proof-heading">
         <div>
-          <h2>Proof receipts, not confidence theater</h2>
+          <h2>What Citadel can prove</h2>
           <p>Every result names what happened, where to inspect it, and what the evidence does not prove.</p>
         </div>
         <span class="proof-rule">missing source → unknown</span>
@@ -2040,16 +2001,16 @@
       <div class="proof-grid">
         <article class="proof-card">
           <div class="proof-card-kind">Mainline coordination</div>
-          <div class="proof-card-result">15 / 15 landed</div>
-          <p class="proof-card-claim">Fifteen PRs merged and deployed through one serialized steward lane.</p>
-          <div class="proof-card-boundary">Boundary: controlled public stress test, not a customer production deployment.</div>
-          <a href="https://github.com/SethGammon/agents-md-deploy-steward-proof">Inspect public repository →</a>
+          <div class="proof-card-result">45 / 45 merged</div>
+          <p class="proof-card-claim">Both approaches merged every PR in three matched trials. Serializing merges avoided 106 failed attempts and 315 stale updates.</p>
+          <div class="proof-card-boundary">Boundary: disposable GitHub repositories and deployment records. An interrupted trial is documented separately.</div>
+          <a href="https://github.com/SethGammon/Citadel/blob/main/docs/CASE_STUDY_DEPLOY_STEWARD.md">Inspect the matched trials →</a>
         </article>
         <article class="proof-card">
           <div class="proof-card-kind">Operating journey</div>
           <div class="proof-card-result">30 / 30 passed</div>
-          <p class="proof-card-claim">Claude Code and Codex completed install, route, verify, handoff, resume, and rollback across three operating systems.</p>
-          <div class="proof-card-boundary">Boundary: deterministic fixtures, not thirty human sessions.</div>
+          <p class="proof-card-claim">A v1.1.0 fixture matrix covered install, routing, verification, handoff, resume and rollback on three operating systems.</p>
+          <div class="proof-card-boundary">Boundary: scripted journeys with deterministic agents. Human adoption remains unmeasured.</div>
           <a href="GOLDEN_PATH.md">Inspect matrix contract →</a>
         </article>
         <article class="proof-card">
@@ -2068,16 +2029,16 @@
         </article>
         <article class="proof-card">
           <div class="proof-card-kind">Release integrity</div>
-          <div class="proof-card-result">v1.1.0 reproducible</div>
-          <p class="proof-card-claim">The release includes an archive, file manifest, SHA-256 sidecar, update plan, and rollback path.</p>
-          <div class="proof-card-boundary">Boundary: integrity proves artifact identity, not universal compatibility.</div>
-          <a href="https://github.com/SethGammon/Citadel/releases/tag/v1.1.0">Inspect release →</a>
+          <div class="proof-card-result">v1.4.5 release</div>
+          <p class="proof-card-claim">The release includes an archive, a file manifest and a SHA-256 checksum. Compare all three before extracting.</p>
+          <div class="proof-card-boundary">Boundary: matching bytes establish archive integrity. Verify the installed plugin in your own project.</div>
+          <a href="https://github.com/SethGammon/Citadel/releases/tag/v1.4.5">Inspect the release →</a>
         </article>
         <article class="proof-card">
-          <div class="proof-card-kind">Economic falsification</div>
-          <div class="proof-card-result">168 prospective cells</div>
-          <p class="proof-card-claim">Three separately frozen local studies retained every failure. V1's apparent savings reverse under timeout sensitivity; v2 shows verifier escalation costing more; v3 verifies repository artifacts while missing its economic gates.</p>
-          <div class="proof-card-boundary">Boundary: one GPU and one model family; the funded multi-stack savings target remains open.</div>
+          <div class="proof-card-kind">Model comparison</div>
+          <div class="proof-card-result">3 / 16 verified</div>
+          <p class="proof-card-claim">In an outside-authored holdout, the controller verified three tasks and direct Claude verified two. The baseline missed the study's minimum completion rate.</p>
+          <div class="proof-card-boundary">Boundary: this study cannot support a general savings or reliability claim.</div>
           <a href="evidence.html">Inspect the evidence index →</a>
         </article>
       </div>
@@ -2087,7 +2048,7 @@
   <!-- Stats bar -->
   <div class="stat-bar">
     <div class="stat">
-      <div class="stat-num">49</div>
+      <div class="stat-num">48</div>
       <div class="stat-label">Skills</div>
       <div class="stat-caption">covering code quality, debugging, research, orchestration, and more</div>
     </div>
@@ -2099,12 +2060,12 @@
     <div class="stat">
       <div class="stat-num">29</div>
       <div class="stat-label">Hook Events</div>
-      <div class="stat-caption">automatic quality gates without agent intervention</div>
+      <div class="stat-caption">available in the hook template, with support varying by runtime</div>
     </div>
     <div class="stat">
       <div class="stat-num">2</div>
-      <div class="stat-label">Runtime Surfaces</div>
-      <div class="stat-caption">the same operating journey for Claude Code and OpenAI Codex</div>
+      <div class="stat-label">Marketplace plugins</div>
+      <div class="stat-caption">for Claude Code and OpenAI Codex</div>
     </div>
   </div>
 
@@ -2112,8 +2073,17 @@
   <div class="install-section" id="install-section">
     <div class="install-inner">
       <div class="install-left">
-        <h2>Try it now.</h2>
-        <p>Install for Claude Code or OpenAI Codex.<br>Citadel detects the runtime and prepares the current git repository.</p>
+        <h2>Install Citadel</h2>
+        <p>Use Node.js 22+ and run these commands from the Git repository where you work. Both plugins use the <a href="https://github.com/SethGammon/Citadel/releases/tag/v1.4.5">v1.4.5 release</a>.</p>
+        <div class="install-aside" id="inspect-pr">
+          <div class="section-kicker">Source checkout only</div>
+          <p>Prefer to try a check offline? From the development source, run this example without installing a plugin.</p>
+          <div class="install-code-row">
+            <code class="install-code" id="inspect-demo">node scripts/inspect-pr.js --demo</code>
+            <button class="install-copy" type="button" data-copy="inspect-demo">Copy offline demo command</button>
+          </div>
+          <p>Two checks passed on the PR. See which check was skipped after the merge. <a href="https://github.com/SethGammon/Citadel/blob/main/docs/INSPECT_PR.md">Try your own PR →</a></p>
+        </div>
       </div>
       <div class="install-right">
         <div class="runtime-tabs" role="tablist" aria-label="Choose your coding agent runtime">
@@ -2122,32 +2092,72 @@
         </div>
         <div class="runtime-path" id="runtime-panel-claude" role="tabpanel" aria-labelledby="runtime-tab-claude" data-runtime-path="claude">
           <div class="install-steps">
-            <div class="install-step"><div class="install-step-num">1</div><div class="install-step-body"><div class="install-step-label">Clone Citadel once</div><div class="install-platform">PowerShell</div><div class="install-code-row"><div class="install-code">git clone https://github.com/SethGammon/Citadel.git "$env:USERPROFILE\Citadel"</div><button class="install-copy" type="button" data-copy='git clone https://github.com/SethGammon/Citadel.git "$env:USERPROFILE\Citadel"'>Copy PowerShell clone command</button></div><div class="install-platform">macOS / Linux</div><div class="install-code-row"><div class="install-code">git clone https://github.com/SethGammon/Citadel.git "$HOME/Citadel"</div><button class="install-copy" type="button" data-copy='git clone https://github.com/SethGammon/Citadel.git "$HOME/Citadel"'>Copy shell clone command</button></div></div></div>
-            <div class="install-step"><div class="install-step-num">2</div><div class="install-step-body"><div class="install-step-label">From the repository Citadel should manage</div><div class="install-platform">PowerShell</div><div class="install-code-row"><div class="install-code">node "$env:USERPROFILE\Citadel\scripts\install.js" --runtime claude --install --scope local</div><button class="install-copy" type="button" data-copy='node "$env:USERPROFILE\Citadel\scripts\install.js" --runtime claude --install --scope local'>Copy PowerShell install command</button></div><div class="install-platform">macOS / Linux</div><div class="install-code-row"><div class="install-code">node "$HOME/Citadel/scripts/install.js" --runtime claude --install --scope local</div><button class="install-copy" type="button" data-copy='node "$HOME/Citadel/scripts/install.js" --runtime claude --install --scope local'>Copy shell install command</button></div></div></div>
-            <div class="install-step"><div class="install-step-num">3</div><div class="install-step-body"><div class="install-step-label">Start the fresh session requested by the installer</div><div class="install-code">/do setup --express</div></div></div>
+            <div class="install-step"><div class="install-step-num">1</div><div class="install-step-body">
+              <div class="install-step-label">Register the marketplace for this repository</div>
+              <div class="install-code-row">
+                <code class="install-code" id="claude-marketplace">claude plugin marketplace add SethGammon/Citadel@v1.4.5 --scope local</code>
+                <button class="install-copy" type="button" data-copy="claude-marketplace">Copy Claude Code marketplace command</button>
+              </div>
+            </div></div>
+            <div class="install-step"><div class="install-step-num">2</div><div class="install-step-body">
+              <div class="install-step-label">Install the Claude Code plugin</div>
+              <div class="install-code-row">
+                <code class="install-code" id="claude-plugin">claude plugin install citadel@citadel-local --scope local</code>
+                <button class="install-copy" type="button" data-copy="claude-plugin">Copy Claude Code plugin command</button>
+              </div>
+            </div></div>
+            <div class="install-step"><div class="install-step-num">3</div><div class="install-step-body">
+              <div class="install-step-label">Reload Claude Code and check your setup</div>
+              <p class="install-note">If Claude Code is open, run <code>/reload-plugins</code>. To configure project hooks, run <code>/do setup</code>, start a fresh session and review <code>/hooks</code> before relying on them.</p>
+            </div></div>
           </div>
           <a class="install-guide-link" href="CLAUDE_INSTALLATION_GUIDE.md">Claude Code install guide →</a>
+          <div class="install-success"><strong>After the review</strong>, run <code>/session-handoff</code>. Copy the handoff text into a fresh session. For a registered campaign, inspect the next step with <code>/do operator</code> and resume with <code>/do continue</code>.</div>
         </div>
         <div class="runtime-path" id="runtime-panel-codex" role="tabpanel" aria-labelledby="runtime-tab-codex" data-runtime-path="codex" hidden>
           <div class="install-steps">
-            <div class="install-step"><div class="install-step-num">1</div><div class="install-step-body"><div class="install-step-label">Clone Citadel once</div><div class="install-platform">PowerShell</div><div class="install-code-row"><div class="install-code">git clone https://github.com/SethGammon/Citadel.git "$env:USERPROFILE\Citadel"</div><button class="install-copy" type="button" data-copy='git clone https://github.com/SethGammon/Citadel.git "$env:USERPROFILE\Citadel"'>Copy PowerShell clone command</button></div><div class="install-platform">macOS / Linux</div><div class="install-code-row"><div class="install-code">git clone https://github.com/SethGammon/Citadel.git "$HOME/Citadel"</div><button class="install-copy" type="button" data-copy='git clone https://github.com/SethGammon/Citadel.git "$HOME/Citadel"'>Copy shell clone command</button></div></div></div>
-            <div class="install-step"><div class="install-step-num">2</div><div class="install-step-body"><div class="install-step-label">From the repository Citadel should manage</div><div class="install-platform">PowerShell</div><div class="install-code-row"><div class="install-code">node "$env:USERPROFILE\Citadel\scripts\install.js" --runtime codex --add-marketplace</div><button class="install-copy" type="button" data-copy='node "$env:USERPROFILE\Citadel\scripts\install.js" --runtime codex --add-marketplace'>Copy PowerShell install command</button></div><div class="install-platform">macOS / Linux</div><div class="install-code-row"><div class="install-code">node "$HOME/Citadel/scripts/install.js" --runtime codex --add-marketplace</div><button class="install-copy" type="button" data-copy='node "$HOME/Citadel/scripts/install.js" --runtime codex --add-marketplace'>Copy shell install command</button></div></div></div>
-            <div class="install-step"><div class="install-step-num">3</div><div class="install-step-body"><div class="install-step-label">Enable the plugin, start a fresh task, then prepare the project</div><div class="install-code">/do setup --express</div></div></div>
+            <div class="install-step"><div class="install-step-num">1</div><div class="install-step-body">
+              <div class="install-step-label">Register the pinned marketplace</div>
+              <div class="install-code-row">
+                <code class="install-code" id="codex-marketplace">codex plugin marketplace add SethGammon/Citadel --ref v1.4.5</code>
+                <button class="install-copy" type="button" data-copy="codex-marketplace">Copy Codex marketplace command</button>
+              </div>
+            </div></div>
+            <div class="install-step"><div class="install-step-num">2</div><div class="install-step-body">
+              <div class="install-step-label">Install the Codex plugin</div>
+              <div class="install-code-row">
+                <code class="install-code" id="codex-plugin">codex plugin add citadel@citadel-local</code>
+                <button class="install-copy" type="button" data-copy="codex-plugin">Copy Codex plugin command</button>
+              </div>
+            </div></div>
+            <div class="install-step"><div class="install-step-num">3</div><div class="install-step-body">
+              <div class="install-step-label">Start a new Codex task</div>
+              <p class="install-note">Open <code>/hooks</code> and review the Citadel hooks for this project.</p>
+            </div></div>
           </div>
           <a class="install-guide-link" href="CODEX_INSTALLATION_GUIDE.md">OpenAI Codex install guide →</a>
+          <div class="install-success"><strong>After the review</strong>, ask for a handoff and paste the text into a new task. For a registered campaign, inspect the next step with <code>$citadel.do operator</code> and resume with <code>$citadel.do continue</code>.</div>
         </div>
-        <div class="install-success"><strong>First verified success:</strong> run <code>/do review README.md</code>, inspect the route and handoff, then close the session and run <code>/do next</code> in a fresh one.</div>
       </div>
     </div>
   </div>
 
-  <!-- Final CTA  -  single copy-pasteable command -->
+  <!-- Final CTA follows the selected runtime. -->
   <div class="final-cta">
-    <div class="final-cta-label">One operating command after installation.</div>
-    <button class="final-cta-cmd" type="button" onclick="navigator.clipboard.writeText('/do setup --express').then(()=>{this.querySelector('.final-cta-copy').textContent='copied!';setTimeout(()=>{this.querySelector('.final-cta-copy').textContent='copy'},1500)})">
-      /do setup --express
-      <span class="final-cta-copy" aria-hidden="true">copy</span>
-    </button>
+    <div data-runtime-path="claude">
+      <div class="final-cta-label">Copy your first Claude Code request</div>
+      <button class="final-cta-cmd" type="button" data-copy="first-request">
+        <span id="first-request">/do review README.md</span>
+        <span class="final-cta-copy" aria-hidden="true">copy</span>
+      </button>
+    </div>
+    <div data-runtime-path="codex" hidden>
+      <div class="final-cta-label">Copy your first Codex request</div>
+      <button class="final-cta-cmd" type="button" data-copy="first-request-codex">
+        <span id="first-request-codex">$citadel.do review README.md</span>
+        <span class="final-cta-copy" aria-hidden="true">copy</span>
+      </button>
+    </div>
   </div>
 
   <button class="up-cue" onclick="goToScreen(0)" aria-label="Back to top" title="Back to top">
@@ -2157,7 +2167,7 @@
   </button>
 
   <footer>
-    <span>Citadel | The operating layer for Claude Code and Codex &nbsp;·&nbsp; <a href="https://repo-explainer.com/SethGammon/Citadel/">Architecture overview</a></span>
+    <span>Citadel · <a href="walkthrough.html">Walkthrough</a> · <a href="https://github.com/SethGammon/Citadel/blob/main/docs/ARCHITECTURE.md">Architecture</a> · <a href="https://github.com/SethGammon/Citadel/blob/main/INSTALL.md">Install and remove</a></span>
     <span>
       <a id="footer-star" href="https://github.com/SethGammon/Citadel">★ Star on GitHub</a>
       &nbsp;·&nbsp;
@@ -2172,61 +2182,17 @@
   <!-- Panel backdrop -->
   <div class="panel-backdrop" id="panel-backdrop" onclick="closePanel()" hidden></div>
 
-  <!-- Install panel -->
-  <div class="side-panel" id="panel-install" role="dialog" aria-modal="true" aria-labelledby="panel-install-title" hidden>
-    <div class="panel-header">
-      <span class="panel-title" id="panel-install-title">Install Citadel</span>
-      <button class="panel-close" type="button" aria-label="Close install panel" onclick="closePanel()">✕</button>
-    </div>
-    <div class="panel-body">
-      <div class="panel-section-label">Choose your runtime</div>
-      <div class="campaign-block">
-        <div class="campaign-block-title">Claude Code or OpenAI Codex</div>
-        <div class="campaign-block-body"><a href="CLAUDE_INSTALLATION_GUIDE.md">Claude Code guide</a> · <a href="CODEX_INSTALLATION_GUIDE.md">OpenAI Codex guide</a><br />The quick steps below are the Claude Code plugin path.</div>
-      </div>
-      <div class="panel-step">
-        <div class="panel-step-num">1</div>
-        <div class="panel-step-body">
-          <div class="panel-step-label">Install Claude Code</div>
-          <div class="panel-code">npm install -g @anthropic-ai/claude-code</div>
-          <div class="panel-note">Requires Node 18+ and an Anthropic API key or Claude.ai Pro.</div>
-        </div>
-      </div>
-      <div class="panel-step">
-        <div class="panel-step-num">2</div>
-        <div class="panel-step-body">
-          <div class="panel-step-label">Add Citadel as a plugin</div>
-          <div class="panel-code">claude plugin marketplace add SethGammon/Citadel</div>
-          <div class="panel-note">Adds the Citadel marketplace. Then install citadel@citadel-local from /plugin.</div>
-        </div>
-      </div>
-      <div class="panel-step">
-        <div class="panel-step-num">3</div>
-        <div class="panel-step-body">
-          <div class="panel-step-label">Open any project and start</div>
-          <div class="panel-code">cd your-project<br>claude<br>/do setup --express</div>
-          <div class="panel-note">Setup detects the stack, refreshes hooks, and creates the project state Citadel uses for campaigns, fleet work, and telemetry.</div>
-        </div>
-      </div>
-      <div class="panel-section-label">Optional: per-project config</div>
-      <div class="campaign-block">
-        <div class="campaign-block-title">Generate harness.json</div>
-        <div class="campaign-block-body">Run <code>/do setup</code> to create <code>.claude/harness.json</code> with project-specific settings  -  hook toggles, agent timeouts, doc sync, quality rules. All settings have working defaults so this step is optional.</div>
-      </div>
-    </div>
-  </div>
-
   <!-- Skills panel -->
   <div class="side-panel" id="panel-skills" role="dialog" aria-modal="true" aria-labelledby="panel-skills-title" hidden>
     <div class="panel-header">
-      <span class="panel-title" id="panel-skills-title">Skills  -  49 built in</span>
+      <span class="panel-title" id="panel-skills-title">Skills · 48 built in</span>
       <button class="panel-close" type="button" aria-label="Close capabilities panel" onclick="closePanel()">✕</button>
     </div>
     <div class="panel-body">
-      <div class="panel-note" style="margin-bottom:20px">Invoke any skill directly with <code style="font-family:'SF Mono',monospace;color:var(--cyan);font-size:11px">/skill-name</code>, or let <code style="font-family:'SF Mono',monospace;color:var(--cyan);font-size:11px">/do</code> route to the right one automatically.</div>
+      <div class="panel-note" style="margin-bottom:20px">These examples come from the <a href="https://github.com/SethGammon/Citadel/tree/main/skills">full skill catalog</a>. Availability depends on your project and runtime. Ask <code>/do</code> for an outcome or choose a skill directly.</div>
       <div class="panel-section-label">Routing</div>
       <div class="skill-list">
-        <div class="skill-row"><span class="skill-name">/do</span><span class="skill-desc">Universal intent router. Dispatches to the cheapest capable tool  -  no configuration needed.</span></div>
+        <div class="skill-row"><span class="skill-name">/do</span><span class="skill-desc">Checks your request against the available workflows and active project state.</span></div>
       </div>
       <div class="panel-section-label">Orchestration</div>
       <div class="skill-list">
@@ -2246,7 +2212,7 @@
         <div class="skill-row"><span class="skill-name">/review</span><span class="skill-desc">5-pass structured review: correctness, security, performance, readability, consistency.</span></div>
         <div class="skill-row"><span class="skill-name">/test-gen</span><span class="skill-desc">Generates runnable tests using your actual framework. Iterates up to 3× on failures.</span></div>
         <div class="skill-row"><span class="skill-name">/doc-gen</span><span class="skill-desc">Three modes: function-level, module-level, or API reference. Reads your existing doc style first.</span></div>
-        <div class="skill-row"><span class="skill-name">/refactor</span><span class="skill-desc">Safe multi-file refactoring. Typechecks before and after every change. Auto-reverts on failure.</span></div>
+        <div class="skill-row"><span class="skill-name">/refactor</span><span class="skill-desc">Plans and checks changes across files against the existing behavior.</span></div>
         <div class="skill-row"><span class="skill-name">/scaffold</span><span class="skill-desc">Project-aware file generation. Reads naming conventions from existing code before generating.</span></div>
         <div class="skill-row"><span class="skill-name">/create-skill</span><span class="skill-desc">Extracts a repeated pattern into a reusable Citadel skill.</span></div>
       </div>
@@ -2276,26 +2242,26 @@
   <!-- Hooks panel -->
   <div class="side-panel" id="panel-hooks" role="dialog" aria-modal="true" aria-labelledby="panel-hooks-title" hidden>
     <div class="panel-header">
-      <span class="panel-title" id="panel-hooks-title">Hooks  -  13 events</span>
+      <span class="panel-title" id="panel-hooks-title">Example hook events</span>
       <button class="panel-close" type="button" aria-label="Close hooks panel" onclick="closePanel()">✕</button>
     </div>
     <div class="panel-body">
-      <div class="panel-note" style="margin-bottom:20px">Hooks fire automatically on Claude Code lifecycle events  -  no agent intervention needed.</div>
+      <div class="panel-note" style="margin-bottom:20px">After project setup, check <code>/hooks</code> to see which hooks are active. These examples depend on your configuration.</div>
       <table class="hook-table">
         <thead><tr><th style="width:145px">Event</th><th>What it does</th></tr></thead>
         <tbody>
           <tr><td class="hook-event">SessionStart</td><td class="hook-desc">Scans .planning/intake/, restores compressed context, scaffolds .planning/ on first run.</td></tr>
           <tr><td class="hook-event">PreCompact</td><td class="hook-desc">Detects unwritten work before context compression. Auto-saves a handoff to disk.</td></tr>
-          <tr><td class="hook-event">PostCompact</td><td class="hook-desc">Re-injects the saved handoff into the new compressed context so nothing is lost.</td></tr>
+          <tr><td class="hook-event">PostCompact</td><td class="hook-desc">Restores a saved handoff after context compression when available.</td></tr>
           <tr><td class="hook-event">PreToolUse</td><td class="hook-desc">Campaign scope enforcement  -  blocks edits outside a campaign's declared scope.</td></tr>
-          <tr><td class="hook-event">PostToolUse</td><td class="hook-desc">Runs a project-scope incremental typecheck on every TypeScript edit. Failures surface immediately; if the check cannot run, it says so instead of passing silently.</td></tr>
+          <tr><td class="hook-event">PostToolUse</td><td class="hook-desc">Can run a project typecheck after a TypeScript edit when the command is configured and approved.</td></tr>
           <tr><td class="hook-event">Stop</td><td class="hook-desc">Quality gate before session ends. Checks for uncommitted work and open campaign phases.</td></tr>
           <tr><td class="hook-event">StopFailure</td><td class="hook-desc">API failure telemetry  -  logs to .planning/telemetry/ and triggers recovery if configured.</td></tr>
           <tr><td class="hook-event">TaskCreated</td><td class="hook-desc">Logs agent task boundary start events to the audit trail.</td></tr>
           <tr><td class="hook-event">TaskCompleted</td><td class="hook-desc">Logs task completion with duration and outcome to agent-runs.jsonl.</td></tr>
           <tr><td class="hook-event">SubagentStop</td><td class="hook-desc">Ensures sub-agents write a HANDOFF block and release scope claims before exiting.</td></tr>
           <tr><td class="hook-event">SessionEnd</td><td class="hook-desc">Campaign cleanup, triggers the doc sync queue.</td></tr>
-          <tr><td class="hook-event">WorktreeCreate</td><td class="hook-desc">Installs hooks and scaffolds .planning/ in isolated Fleet worktrees.</td></tr>
+          <tr><td class="hook-event">WorktreeCreate</td><td class="hook-desc">Available to configured worktree integrations. Native checkout creation remains the default.</td></tr>
           <tr><td class="hook-event">WorktreeRemove</td><td class="hook-desc">Fleet cleanup  -  triggers merge conflict check and logs worktree metrics.</td></tr>
         </tbody>
       </table>
@@ -2314,35 +2280,26 @@
       <button class="panel-close" type="button" aria-label="Close campaigns panel" onclick="closePanel()">✕</button>
     </div>
     <div class="panel-body">
-      <div class="panel-note" style="margin-bottom:20px">A <strong style="color:var(--text)">campaign</strong> is work that spans multiple sessions. State is persisted to disk and resumed exactly where it left off.</div>
+      <div class="panel-note" style="margin-bottom:20px">A <strong style="color:var(--text)">campaign</strong> records a goal, the work completed and the checks that still need to run. Here is how a notifications feature might span two sessions.</div>
       <div class="campaign-block">
-        <div class="campaign-block-title">Starting a campaign</div>
-        <div class="campaign-block-body"><code>/archon build a real-time notifications system</code>  -  or let <code>/do</code> route there automatically. Archon creates a file at <code>.planning/campaigns/{slug}.md</code> before executing anything.</div>
+        <div class="campaign-block-title">Define the work</div>
+        <div class="campaign-block-body"><code>/archon add real-time notifications. Start with unread counts. Keep the existing API compatible.</code></div>
       </div>
       <div class="campaign-block">
-        <div class="campaign-block-title">Phase types</div>
-        <div class="campaign-block-body">Campaigns break into 3–8 ordered phases: <strong style="color:var(--text)">research</strong> → <strong style="color:var(--text)">plan</strong> → <strong style="color:var(--text)">build</strong> → <strong style="color:var(--text)">wire</strong> → <strong style="color:var(--text)">verify</strong> → <strong style="color:var(--text)">prune</strong>. Each has machine-verifiable end conditions (file exists, command passes, metric threshold)  -  a phase isn't marked complete until they pass.</div>
+        <div class="campaign-block-title">Define what counts as done</div>
+        <div class="campaign-block-body">For the first phase, require a test showing that marking one notification as read reduces the unread count by one. Keep the downstream UI work open until the test passes.</div>
       </div>
       <div class="campaign-block">
-        <div class="campaign-block-title">Self-correction (automatic)</div>
-        <div class="campaign-block-body">
-          · <strong style="color:var(--text)">Direction alignment</strong> every 2 phases  -  catches scope drift before it compounds<br>
-          · <strong style="color:var(--text)">Quality spot-check</strong> every phase  -  reads the most significant output, verifies it meets the project's bar<br>
-          · <strong style="color:var(--text)">Regression guard</strong> after build phases  -  runs typecheck, escalates on 5+ new errors<br>
-          · <strong style="color:var(--text)">Anti-pattern scan</strong>  -  catches transition-all, confirm(), missing Escape handlers
-        </div>
+        <div class="campaign-block-title">Reopen the project</div>
+        <div class="campaign-block-body">Start a fresh session in the same repository. Use <code>/do operator</code> to inspect the saved state. Compare it with the current branch and the last test result.</div>
       </div>
       <div class="campaign-block">
-        <div class="campaign-block-title">Resuming across sessions</div>
-        <div class="campaign-block-body">Run <code>/do continue</code> or <code>/archon</code> with no arguments. The SessionStart hook restores context. Archon reads the campaign's Active Context section and picks up at the exact sub-step.</div>
+        <div class="campaign-block-title">Resume the work</div>
+        <div class="campaign-block-body">If the next action still makes sense, run <code>/do continue</code>. It can change files. If the work is blocked, resolve the open decision first.</div>
       </div>
       <div class="campaign-block">
-        <div class="campaign-block-title">Archon vs Fleet</div>
-        <div class="campaign-block-body"><strong style="color:var(--orange)">Archon</strong>  -  sequential phases, one agent per phase. Best for complex single-domain work.<br><br><strong style="color:var(--purple)">Fleet</strong>  -  parallel agents in isolated worktrees, 2–3 per wave. Best for platform-wide work where phases are independent. <code>/do</code> routes to Fleet automatically when it detects platform-wide scope.</div>
-      </div>
-      <div class="campaign-block">
-        <div class="campaign-block-title">Circuit breakers</div>
-        <div class="campaign-block-body">Campaigns park automatically when: 3+ consecutive failures on the same approach · 5+ new type errors in a single phase · direction drift detected twice in a row · quality bar fails 3 times. You get a clear status and a decision point.</div>
+        <div class="campaign-block-title">Read the record</div>
+        <div class="campaign-block-body">Find the campaign in <code>.planning/campaigns/</code>. The <a href="CAMPAIGNS.md">campaign guide</a> covers phases, checks and stopping conditions.</div>
       </div>
     </div>
   </div>
@@ -2362,7 +2319,7 @@
     const storyScenarios = {
       campaign: [
         ['Request','request received','A persistent feature enters through one command','Citadel begins with the request, not a manually selected orchestrator.','/do rework authentication across the application','Illustrative scenario input; the page does not execute a router.',{'request.txt':'rework authentication across the application'}],
-        ['Route','tier 3 selected','Cheap routes miss, so complexity earns a campaign','Pattern, active-state, and keyword checks do not resolve the request. The runtime agent selects Archon because the work spans files and sessions.','Tier 0  no exact command\nTier 1  no active campaign\nTier 2  no registered skill candidate\nTier 3  → Archon','Illustrative semantic decision, not a route computed by this page.',{'routing.json':'{\n  "scope": "application",\n  "complexity": 4,\n  "persistence": true,\n  "route": "archon"\n}'}],
+        ['Route','tier 3 selected','The agent chooses a campaign for multi-session work','Pattern, active-state, and keyword checks do not resolve the request. The runtime agent selects Archon because the work spans files and sessions.','Tier 0  no exact command\nTier 1  no active campaign\nTier 2  no registered skill candidate\nTier 3  → Archon','Illustrative semantic decision, not a route computed by this page.',{'routing.json':'{\n  "scope": "application",\n  "complexity": 4,\n  "persistence": true,\n  "route": "archon"\n}'}],
         ['Contract','state written','The work becomes a repository contract','Direction, phases, end conditions, decisions, and the next action are written before long-running work advances.','Created .planning/campaigns/auth-overhaul.md\nPhase 1: map boundary\nPhase 2: implement rotation\nPhase 3: verify security\nPhase 4: package handoff','Campaign contract: docs/CAMPAIGNS.md', {'.planning/campaigns/auth-overhaul.md':'status: active\ncurrent_phase: 2\n\n✓ map current auth boundary\n→ implement token rotation\n○ verify security\n○ package handoff','.planning/discoveries/auth-boundary.md':'Decision: keep the old session path available until verification passes.'}],
         ['Verify','evidence recorded','Completion requires evidence, not confidence','Tests and source health update the contract. A missing source remains unknown instead of becoming a pass.','rotation-tests     PASS\nboundary-map       PASS\nexternal-review    BLOCKED\nproduction-source  UNKNOWN','Evidence contract: docs/DASHBOARD_SPEC.md',{'.planning/campaigns/auth-overhaul.md':'rotation-tests: pass\nboundary-map: pass\nexternal-review: blocked\nproduction-telemetry: unknown'}],
         ['Close','conversation closed','The conversation ends. The contract remains.','Chat context disappears. Campaign state, decisions, evidence, and the next action remain in repository files.','SESSION A CLOSED\n\nChat context: discarded\nRepository state: preserved','Deterministic representation of file-backed campaign state.',{'.planning/handoffs/latest.md':'Completed: token rotation implementation\nNext: independent security verification\nRisk: old session path must remain available'}],
@@ -2388,10 +2345,10 @@
         ['Restore','source restored','Restore the source and verify again','The status can advance only after the source returns and the evidence is evaluated.','RESTORE telemetry source\nVERIFY schema and latest event\nstatus  VERIFIED','Controlled deterministic challenge.',{'.planning/telemetry/agent-runs.jsonl':'{"event":"verification","status":"pass","schema":1}','.planning/evidence/receipt.json':'status: verified\nsource: healthy'}]
       ],
       deploy: [
-        ['Queue','15 PRs ready','Fifteen PRs enter one protected landing lane','Other agents can keep producing, but one steward owns the serialized path through main, CI, and deployment.','queued: 15\nlanded: 0\nmainline lease: steward','public deploy-steward proof repository',{'.agent-steward/queue.json':'queued: pr-1 through pr-15\npolicy: one landing candidate at a time'}],
+        ['Queue','15 PRs ready','Fifteen PRs enter one protected landing lane','Other agents can keep producing, but one steward owns the serialized path through main, CI and simulated deployment.','queued: 15\nlanded: 0\nmainline lease: steward','public deploy-steward proof repository',{'.agent-steward/queue.json':'queued: pr-1 through pr-15\npolicy: one landing candidate at a time'}],
         ['Update','branches refreshed','Fourteen stale branches update against moving main','After the first merge, each remaining branch must absorb the new mainline before its checks can be trusted.','branch updates  14\nrepair tasks     0','retained steward receipt',{'.planning/live-proof/receipt.json':'updatedBranchEvents: 14\nrepairEvents: 0'}],
         ['Wait','CI remains the gate','The steward waits instead of guessing','Fifty-nine waits represent real mergeability and CI polling. Waiting is visible operating work, not a hidden delay.','CI waits  59\nforced merges  0\nbypasses       0','retained steward receipt',{'.planning/live-proof/receipt.json':'waitingEvents: 59\npolicyBypasses: 0'}],
-        ['Land','15 merged and deployed','Every PR clears the serialized lane','All fifteen PRs merge and deploy. The final receipt records the result without rewriting the waits or branch updates as failures.','PRs       15 / 15 merged\ndeploys   15 / 15 complete\nupdates   14\nCI waits  59\nrepairs   0','github.com/SethGammon/agents-md-deploy-steward-proof',{'.planning/live-proof/receipt.json':'mergedPrs: 15\ndeploys: 15\nupdatedBranchEvents: 14\nwaitingEvents: 59\nrepairEvents: 0'}]
+        ['Land','15 merged in the trial','Every PR clears the serialized lane','All fifteen PRs merged in this earlier public stress test. The deployment step used a simulation.','PRs       15 / 15 merged\ndeploys   15 / 15 simulated\nupdates   14\nCI waits  59\nrepairs   0','github.com/SethGammon/agents-md-deploy-steward-proof',{'.planning/live-proof/receipt.json':'mergedPrs: 15\ndeploys: 15\nupdatedBranchEvents: 14\nwaitingEvents: 59\nrepairEvents: 0'}]
       ]
     };
 
@@ -2434,6 +2391,7 @@
 
     function storyPlay() {
       if (storyTimer) { storyStop(); return; }
+      if (storyIndex === storyScenarios[storyScenario].length - 1) { storyIndex = 0; storySelectedFile = null; storyRender(); }
       document.getElementById('story-play').textContent = 'Pause';
       storyTimer = setInterval(() => {
         const last = storyScenarios[storyScenario].length - 1;
@@ -2441,7 +2399,8 @@
         storyIndex += 1;
         storySelectedFile = null;
         storyRender();
-      }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 400 : 1200);
+        if (storyIndex === last) storyStop();
+      }, 4000);
     }
 
     function renderOperationFork(mode) {
@@ -2492,11 +2451,38 @@
         tabs[next].focus();
         tabs[next].click();
       }));
-      document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', async () => {
-        await navigator.clipboard.writeText(button.dataset.copy);
-        button.classList.add('is-copied');
-        setTimeout(() => { button.classList.remove('is-copied'); }, 1400);
-      }));
+      document.querySelectorAll('[data-copy]').forEach(button => {
+        let timer;
+        const label = button.querySelector('.final-cta-copy');
+        const target = document.getElementById(button.dataset.copy);
+        const notice = document.createElement('div');
+        notice.className = 'install-note';
+        notice.setAttribute('role', 'status');
+        const row = button.closest('.install-code-row') || button;
+        row.after(notice);
+        button.addEventListener('click', async () => {
+          clearTimeout(timer);
+          try {
+            await navigator.clipboard.writeText(target.textContent.trim());
+            button.classList.add('is-copied');
+            if (label) label.textContent = 'copied';
+            notice.textContent = 'Copied to clipboard.';
+          } catch {
+            button.classList.remove('is-copied');
+            const range = document.createRange();
+            range.selectNodeContents(target);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            notice.textContent = 'Clipboard unavailable. Copy the selected command manually.';
+          }
+          timer = setTimeout(() => {
+            button.classList.remove('is-copied');
+            if (label) label.textContent = 'copy';
+            notice.textContent = '';
+          }, 3000);
+        });
+      });
       document.querySelectorAll('[data-fork-mode]').forEach(button => button.addEventListener('click', () => {
         renderOperationFork(button.dataset.forkMode);
       }));
@@ -2644,7 +2630,7 @@
             tool: `Target package script check required: ${exact.projectScript}`,
             selected: null, suggestedRoute: null, command: null,
             icon: '◇', desc: `${exact.reason} This static page cannot inspect the target package.json, so the result is non-executable.`,
-            tokens: '0', latency: '<1ms', final: false, candidates: [],
+            final: false, candidates: [],
             canRunNow: false, boundary: 'semantic-classification-required'
           };
         }
@@ -2652,7 +2638,7 @@
           tier: 0, label: `exact command: ${exact.id}`, color: 'var(--green)',
           tool: exact.selected === 'direct-command' ? exact.command : exact.selected,
           selected: exact.selected, suggestedRoute: null, command: exact.command,
-          icon: '✎', desc: exact.reason, tokens: '0', latency: '<1ms',
+          icon: '✎', desc: exact.reason,
           final: true, candidates: [], canRunNow: false, boundary: 'static-demo-no-execution'
         };
       }
@@ -2668,7 +2654,7 @@
           selected: null, suggestedRoute: candidates.length === 1 ? candidates[0].skill : null, command: null,
           icon: candidates.length === 1 ? candidates[0].icon : '◇',
           desc: `Keyword evidence found ${names.join(', ')}. The real /do classifier uses these as candidates; this page does not choose the final workflow.`,
-          tokens: '0', latency: '<10ms', final: false, candidates: names,
+          final: false, candidates: names,
           canRunNow: false, boundary: 'semantic-classification-required'
         };
       }
@@ -2678,7 +2664,7 @@
         tool: 'Semantic classification required', icon: '⟳',
         selected: null, suggestedRoute: null, command: null,
         desc: 'No exact command or registered keyword candidate resolved this request. The real /do agent classifies intent, scope, persistence, parallelism, and judgment before choosing a workflow.',
-        tokens: '~500', latency: 'runtime-dependent', final: false, candidates: [],
+        final: false, candidates: [],
         canRunNow: false, boundary: 'semantic-classification-required'
       };
     }
@@ -2696,7 +2682,7 @@
         return;
       }
       const r = route(val.trim());
-      liveBadge.textContent = `→ T${r.tier} · ${r.tool} · ${r.tokens} tokens`;
+      liveBadge.textContent = `→ T${r.tier} · ${r.tool}`;
       liveBadge.style.color = r.color;
       liveBadge.className = 'live-badge active';
       enterKey.classList.add('lit');
@@ -2737,7 +2723,6 @@
       resultCmd.textContent = `/do ${cmd}`;
       spinner.classList.add('active');
       timerEl.textContent = '';
-      const t0 = performance.now();
 
       const result = route(cmd);
 
@@ -2748,7 +2733,7 @@
         if (i === 1) {
           await sleep(200);
           tierEl.classList.add('skipped');
-          statusEl.textContent = ' -  no active session';
+          statusEl.textContent = 'runtime only';
           statusEl.style.color = 'var(--muted)';
           continue;
         }
@@ -2790,8 +2775,7 @@
       }
 
       spinner.classList.remove('active');
-      const elapsed = Math.round(performance.now() - t0);
-      timerEl.textContent = `${elapsed}ms`;
+      timerEl.textContent = 'Preview only';
 
       // Classification breakdown for Tier 3
       if (result.tier === 3 && result.dims) {
@@ -2839,8 +2823,8 @@
 
       document.getElementById('output-meta').innerHTML = `
         <span class="meta-badge hi" style="--match-color:${result.color}">Tier ${result.tier}</span>
-        <span class="meta-badge">${result.tokens} tokens to classify</span>
-        <span class="meta-badge">${result.latency} dispatch</span>
+        <span class="meta-badge">Browser preview</span>
+        <span class="meta-badge">No command executed</span>
         ${result.dims && result.dims.persist ? `<span class="meta-badge hi" style="--match-color:${result.color}">multi-session</span>` : ''}
         ${result.dims && result.dims.parallel ? `<span class="meta-badge hi" style="--match-color:${result.color}">parallel fleet</span>` : ''}
       `;
@@ -3051,16 +3035,14 @@
       backdrop.hidden = false;
       panel.hidden = false;
       requestAnimationFrame(() => {
+        if (activePanel !== name) return;
         backdrop.classList.add('open');
         panel.classList.add('open');
       });
-      const btn = [...document.querySelectorAll('[onclick]')].find(
-        el => el.getAttribute('onclick') === `openPanel('${name}')`
-      );
-      if (btn) {
-        btn.classList.add('panel-active');
-        btn.setAttribute('aria-expanded', 'true');
-      }
+      document.querySelectorAll(`[aria-controls="panel-${name}"]`).forEach(trigger => {
+        trigger.classList.add('panel-active');
+        trigger.setAttribute('aria-expanded', 'true');
+      });
       document.body.style.overflow = 'hidden';
       panelFocusables(panel)[0]?.focus();
     }
@@ -3073,11 +3055,17 @@
       panel.classList.remove('open');
       backdrop.hidden = true;
       panel.hidden = true;
-      document.querySelectorAll('[aria-expanded="true"]').forEach(el => el.setAttribute('aria-expanded', 'false'));
-      document.querySelectorAll('.panel-active').forEach(el => el.classList.remove('panel-active'));
+      document.querySelectorAll('.panel-active').forEach(trigger => {
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.classList.remove('panel-active');
+      });
       document.body.style.overflow = '';
       activePanel = null;
-      if (restoreFocus && lastPanelTrigger instanceof HTMLElement) lastPanelTrigger.focus();
+      if (restoreFocus && lastPanelTrigger instanceof HTMLElement) {
+        const target = lastPanelTrigger.closest('[data-site-nav-mobile][hidden]')
+          ? document.querySelector('[data-site-nav-toggle]') : lastPanelTrigger;
+        target?.focus();
+      }
     }
 
     document.addEventListener('keydown', e => {
@@ -3312,9 +3300,9 @@
     // ─── Stats count-up on first screen-2 visit ────────────────────────────
     function animateStats() {
       const rows = document.querySelectorAll('.stat-num');
-      const targets = [49, 4, 29, 2];
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       rows.forEach((el, i) => {
-        const target = targets[i];
+        const target = Number(el.textContent);
         el.textContent = '0';
         const delay = i * 160;
         const duration = 900;
@@ -3329,22 +3317,6 @@
         requestAnimationFrame(tick);
       });
     }
-
-    // ─── Live agent counter ────────────────────────────────────────────────
-    (function liveAgentCounter() {
-      const el = document.getElementById('live-agent-count');
-      if (!el) return;
-      let count = 2 + Math.floor(Math.random() * 4);
-      function tick() {
-        if (!document.hidden) {
-          const delta = Math.random() < 0.5 ? 1 : -1;
-          count = Math.max(1, Math.min(12, count + delta));
-          el.textContent = count;
-        }
-        setTimeout(tick, 2500 + Math.random() * 3500);
-      }
-      setTimeout(tick, 4000);
-    })();
 
     // ─── Autonomous background pulses (background agent activity) ─────────
     (function autoPulse() {
@@ -3362,52 +3334,6 @@
       setTimeout(fire, 5000);
     })();
 
-    // ─── Copy-to-clipboard for code blocks ────────────────────────────────
-    (function initCopyButtons() {
-      document.querySelectorAll('.install-code:not(.install-code-row .install-code), .panel-code').forEach(block => {
-        const wrap = document.createElement('div');
-        wrap.style.cssText = 'position:relative;display:block';
-        block.parentNode.insertBefore(wrap, block);
-        wrap.appendChild(block);
-        block.style.paddingRight = '52px';
-        const btn = document.createElement('button');
-        btn.className = 'copy-btn';
-        btn.textContent = 'copy';
-        btn.addEventListener('click', e => {
-          e.stopPropagation();
-          navigator.clipboard.writeText(block.textContent.trim()).then(() => {
-            btn.textContent = 'copied!';
-            btn.classList.add('copied');
-            setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('copied'); }, 1600);
-          }).catch(() => {
-            const sel = window.getSelection();
-            const range = document.createRange();
-            range.selectNodeContents(block);
-            sel.removeAllRanges(); sel.addRange(range);
-          });
-        });
-        wrap.appendChild(btn);
-      });
-    })();
-
-    // ─── GitHub star count ─────────────────────────────────────────────────
-    (function fetchStars() {
-      const CACHE_KEY = 'citadel_stars';
-      const cached = sessionStorage.getItem(CACHE_KEY);
-      function applyCount(n) {
-        const label = `★ ${n.toLocaleString()} · Star on GitHub`;
-        const nav = document.getElementById('nav-star');
-        const footer = document.getElementById('footer-star');
-        if (nav) nav.textContent = label;
-        if (footer) footer.textContent = label;
-        sessionStorage.setItem(CACHE_KEY, n);
-      }
-      if (cached) { applyCount(Number(cached)); return; }
-      fetch('https://api.github.com/repos/SethGammon/Citadel')
-        .then(r => r.ok ? r.json() : null)
-        .then(d => { if (d && d.stargazers_count != null) applyCount(d.stargazers_count); })
-        .catch(() => {});
-    })();
   </script>
   <script src="site-system.js?v=20260803-1"></script>
 </body>

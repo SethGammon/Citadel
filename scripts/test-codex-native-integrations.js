@@ -228,6 +228,8 @@ function testGeneratedCodexArtifacts() {
       'Codex plugin manifest must not auto-load Claude-only MCP declarations');
     assert(!/claude/i.test(manifest.description), 'Codex manifest description should not be Claude-specific');
     assert(/Codex-native/.test(manifest.interface.shortDescription), 'manifest should be Codex-native');
+    assert.doesNotMatch(manifest.interface.shortDescription, /\b\d+\s+skills?\b/i,
+      'shared Codex copy must work for distributions with different skill counts');
 
     const mcp = readJson(path.join(tmp, '.mcp.json'));
     assert(mcp.mcpServers['citadel-state'], 'generated plugin MCP config must include citadel-state');

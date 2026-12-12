@@ -9,20 +9,36 @@ const fs   = require('fs');
 const path = require('path');
 const os   = require('os');
 const { execFileSync } = require('child_process');
+const { isDeepStrictEqual } = require('util');
 
 async function run() {
   const errors = [];
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'citadel-mcp-test-'));
 
   try {
+    const template = fs.readFileSync(path.join(__dirname, '../../.planning/_templates/.mcp.json'), 'utf8');
+    const starter = JSON.parse(template);
+    // Native clients can launch even underscore-prefixed entries in mcpServers.
+    if (!isDeepStrictEqual(starter.mcpServers, {}) || template.includes('@modelcontextprotocol/server-github')) {
+      errors.push('Keep all examples outside mcpServers and the archived GitHub package out of the starter template');
+    }
     fs.mkdirSync(path.join(tmpDir, '.claude'), { recursive: true });
 
-    // Create a test .mcp.json with active servers
+    const github = starter._examples?._github;
+    const tokenVar = 'GITHUB_PERSONAL_ACCESS_TOKEN';
+    const args = ['run', '-i', '--rm', '-e', tokenVar, 'ghcr.io/github/github-mcp-server'];
+    if (github?.command !== 'docker' || !isDeepStrictEqual(github.args, args) || github.env) {
+      errors.push('The GitHub example must run the official image with an inherited token, never an inline secret');
+    }
+
+    // Keep the disabled examples in place and explicitly opt into one copy.
     const mcpConfig = {
+      ...starter,
       mcpServers: {
-        github: {
-          command: 'npx',
-          args: ['-y', '@modelcontextprotocol/server-github'],
+        github,
+        example: {
+          command: 'node',
+          args: ['example-server.js'],
           env: { MCP_EXAMPLE_VAR: '${MCP_EXAMPLE_VAR}' },
         },
         filesystem: {
@@ -55,10 +71,20 @@ async function run() {
       errors.push('config.toml was not generated');
     } else {
       const content = fs.readFileSync(configPath, 'utf8');
+      if (content.includes('[mcp_servers._github]') || content.split('ghcr.io/github/github-mcp-server').length !== 2) {
+        errors.push('Only the explicitly enabled GitHub entry should appear in Codex config');
+      }
+      const githubSection = content.split('[mcp_servers.github]')[1]?.split('\n[')[0] || '';
+      if (!githubSection.includes('command = "docker"') ||
+          !githubSection.includes('ghcr.io/github/github-mcp-server') ||
+          !githubSection.includes('env_vars = ["GITHUB_PERSONAL_ACCESS_TOKEN"]') ||
+          githubSection.includes('env =')) {
+        errors.push('Opting in must forward the GitHub token by name to the Docker process');
+      }
 
       // Active servers should be present
-      if (!content.includes('[mcp_servers.github]')) {
-        errors.push('Missing: [mcp_servers.github]');
+      if (!content.includes('[mcp_servers.example]')) {
+        errors.push('Missing: [mcp_servers.example]');
       }
       if (!content.includes('[mcp_servers.filesystem]')) {
         errors.push('Missing: [mcp_servers.filesystem]');
@@ -71,8 +97,8 @@ async function run() {
       if (!content.includes('command = "npx"')) {
         errors.push('Missing: command = "npx"');
       }
-      if (!content.includes('@modelcontextprotocol/server-github')) {
-        errors.push('Missing: server-github in args');
+      if (!content.includes('example-server.js')) {
+        errors.push('Missing: example-server.js in args');
       }
       if (content.includes('${CLAUDE_PLUGIN_ROOT}')) {
         errors.push('Claude plugin root placeholder leaked into Codex config');
