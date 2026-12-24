@@ -245,6 +245,26 @@ console.log('\nCost-Tracker Tests\n' + '='.repeat(40));
   } finally { cleanup(dir); }
 }
 
+// Test 9: A response copied into a subagent transcript is counted with the parent only
+{
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'citadel-tokens-'));
+  try {
+    const line = (id, output) => JSON.stringify({
+      requestId: `req_${id}`,
+      message: { id, model: 'claude-sonnet-4-6', usage: { input_tokens: 2, output_tokens: output } },
+    });
+    fs.mkdirSync(path.join(dir, 'sess-9', 'subagents'), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'sess-9.jsonl'), line('msg_parent', 100));
+    fs.writeFileSync(path.join(dir, 'sess-9', 'subagents', 'agent-a.jsonl'),
+      [line('msg_parent', 100), line('msg_child', 40)].join('\n'));
+    const { combined, subagents } = require(path.join(CITADEL_ROOT, 'runtimes', 'claude-code', 'adapters', 'session-tokens'))
+      .readSessionTokens('sess-9', dir);
+    const got = [combined.messages, combined.output_tokens, subagents[0].output_tokens].join(' ');
+    if (got === '2 140 40') pass('a response copied into a subagent transcript is counted once');
+    else fail('a response copied into a subagent transcript is counted once', `got ${got}`);
+  } finally { cleanup(dir); }
+}
+
 // ── Summary ───────────────────────────────────────────────────────────────────
 
 console.log('\n' + '='.repeat(40));

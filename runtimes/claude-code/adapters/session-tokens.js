@@ -66,7 +66,7 @@ function listSessionIds(sessionsDir) {
     .sort();
 }
 
-function parseTokensFromFile(filePath) {
+function parseTokensFromFile(filePath, counted = new Set()) {
   if (!fs.existsSync(filePath)) return null;
 
   const totals = {
@@ -104,7 +104,7 @@ function parseTokensFromFile(filePath) {
     const key = id
       ? `${id} ${entry.requestId || [usage.input_tokens, usage.cache_creation_input_tokens, usage.cache_read_input_tokens]}`
       : messages.size;
-    messages.set(key, entry.message);
+    messages.set(key, entry);
 
     if (entry.timestamp) {
       if (!totals.first_timestamp || entry.timestamp < totals.first_timestamp) {
@@ -116,7 +116,13 @@ function parseTokensFromFile(filePath) {
     }
   }
 
-  for (const { usage, model = 'unknown' } of messages.values()) {
+  for (const [key, { requestId, message }] of messages) {
+    // A subagent transcript can start with a copy of the parent's response.
+    if (requestId) {
+      if (counted.has(key)) continue;
+      counted.add(key);
+    }
+    const { usage, model = 'unknown' } = message;
     totals.input_tokens += usage.input_tokens || 0;
     totals.output_tokens += usage.output_tokens || 0;
     totals.cache_creation_input_tokens += usage.cache_creation_input_tokens || 0;
@@ -131,7 +137,8 @@ function parseTokensFromFile(filePath) {
 function readSessionTokens(sessionId, sessionsDir) {
   const dir = sessionsDir || getSessionsDir();
   const mainFile = path.join(dir, `${sessionId}.jsonl`);
-  const main = parseTokensFromFile(mainFile);
+  const counted = new Set();
+  const main = parseTokensFromFile(mainFile, counted);
   if (!main) return null;
 
   const subagentDir = path.join(dir, sessionId, 'subagents');
@@ -139,7 +146,7 @@ function readSessionTokens(sessionId, sessionsDir) {
   if (fs.existsSync(subagentDir)) {
     const files = fs.readdirSync(subagentDir).filter((fileName) => fileName.endsWith('.jsonl'));
     for (const fileName of files) {
-      const tokens = parseTokensFromFile(path.join(subagentDir, fileName));
+      const tokens = parseTokensFromFile(path.join(subagentDir, fileName), counted);
       if (!tokens) continue;
       subagents.push({
         agentId: fileName.replace('.jsonl', ''),
