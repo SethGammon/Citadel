@@ -54,7 +54,13 @@ function getProjectSlug() {
   try { projectDir = fs.realpathSync(projectDir); } catch {}
   // macOS can report decomposed (NFD) names; Claude Code composes them first.
   if (process.platform === 'darwin') projectDir = projectDir.normalize('NFC');
-  return projectDir.replace(/[^a-zA-Z0-9]/g, '-');
+  const slug = projectDir.replace(/[^a-zA-Z0-9]/g, '-');
+  if (slug.length <= 200) return slug;
+  // Longer names are cut to 200 characters plus a hash of the full path, computed
+  // as in the Claude Agent SDK.
+  let hash = 0;
+  for (let i = 0; i < projectDir.length; i++) hash = (hash * 31 + projectDir.charCodeAt(i)) | 0;
+  return `${slug.slice(0, 200)}-${Math.abs(hash).toString(36)}`;
 }
 
 function getSessionsDir() {

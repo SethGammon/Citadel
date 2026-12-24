@@ -41,4 +41,10 @@ assert.equal(
   'Windows paths should follow the same rule'
 );
 
+assert.equal(
+  path.basename(sessionsDirFor(`/no-such-root/${'a'.repeat(220)}`)),
+  `-no-such-root-${'a'.repeat(186)}-10pe64`,
+  'names over 200 characters should be cut and end with a hash of the path'
+);
+
 console.log('claude runtime tests passed');
