@@ -30,8 +30,9 @@ function fail(name, msg) { console.log(`  FAIL  ${name}: ${msg}`); failed++; }
  * so we write JSONL to the exact path the adapter will look for.
  */
 function projectSlug(projectDir) {
-  const normalized = projectDir.replace(/\\/g, '/');
-  return normalized.replace(/^\//, '').replace(/:/g, '-').replace(/\//g, '-');
+  // The project folder may not exist yet, so resolve its parent (macOS tmpdir is a symlink).
+  const resolved = path.join(fs.realpathSync(path.dirname(projectDir)), path.basename(projectDir));
+  return resolved.replace(/[^a-zA-Z0-9]/g, '-');
 }
 
 function makeSandbox() {
@@ -106,6 +107,7 @@ function runCostTracker(sandbox, sessionId, stateOverride) {
       ...process.env,
       [homeKey]:            path.join(sandbox, 'home'),
       HOME:                 path.join(sandbox, 'home'),
+      CLAUDE_CONFIG_DIR:    '', // the developer's own setting must not leak into the sandbox
       CLAUDE_PROJECT_DIR:   path.join(sandbox, 'project'),
       CLAUDE_PLUGIN_DATA:   path.join(sandbox, 'project', '.claude'),
       CLAUDE_SESSION_ID:    sessionId,
@@ -216,6 +218,53 @@ console.log('\nCost-Tracker Tests\n' + '='.repeat(40));
     else fail('phase warning and threshold alert appear together',
       `hasCost=${hasCost} hasPhase=${hasPhase} output=${JSON.stringify(stdout)}`);
   } finally { cleanup(sandbox); }
+}
+
+// Test 8: A response written as several lines is counted once, with its final output count
+{
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'citadel-tokens-'));
+  try {
+    const line = (id, output, requestId = `req_${id}`, input = 2) => JSON.stringify({
+      requestId,
+      message: {
+        id, model: 'claude-sonnet-4-6',
+        usage: { input_tokens: input, output_tokens: output,
+                 cache_creation_input_tokens: 100, cache_read_input_tokens: 1000 },
+      },
+    });
+    fs.writeFileSync(path.join(dir, 'sess-8.jsonl'), [
+      line('msg_1', 7), line('msg_1', 1942), // thinking (placeholder output), then tool_use
+      line('msg_2', 50),
+      line('msg_3', 5, null, 10), line('msg_3', 5, null, 10), // no request ID
+      line('msg_3', 6, null, 20), // same ID reused for another response
+    ].join('\n'));
+    const { main } = require(path.join(CITADEL_ROOT, 'runtimes', 'claude-code', 'adapters', 'session-tokens'))
+      .readSessionTokens('sess-8', dir);
+    const got = [main.messages, main.input_tokens, main.output_tokens,
+      main.cache_creation_input_tokens, main.cache_read_input_tokens, main.models['claude-sonnet-4-6']].join(' ');
+    if (got === '4 34 2003 400 4000 4') pass('lines of one response are counted once');
+    else fail('lines of one response are counted once', `got ${got}`);
+  } finally { cleanup(dir); }
+}
+
+// Test 9: A response copied into a subagent transcript is counted with the parent only
+{
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'citadel-tokens-'));
+  try {
+    const line = (id, output) => JSON.stringify({
+      requestId: `req_${id}`,
+      message: { id, model: 'claude-sonnet-4-6', usage: { input_tokens: 2, output_tokens: output } },
+    });
+    fs.mkdirSync(path.join(dir, 'sess-9', 'subagents'), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'sess-9.jsonl'), line('msg_parent', 100));
+    fs.writeFileSync(path.join(dir, 'sess-9', 'subagents', 'agent-a.jsonl'),
+      [line('msg_parent', 100), line('msg_child', 40)].join('\n'));
+    const { combined, subagents } = require(path.join(CITADEL_ROOT, 'runtimes', 'claude-code', 'adapters', 'session-tokens'))
+      .readSessionTokens('sess-9', dir);
+    const got = [combined.messages, combined.output_tokens, subagents[0].output_tokens].join(' ');
+    if (got === '2 140 40') pass('a response copied into a subagent transcript is counted once');
+    else fail('a response copied into a subagent transcript is counted once', `got ${got}`);
+  } finally { cleanup(dir); }
 }
 
 // ── Summary ───────────────────────────────────────────────────────────────────
