@@ -100,7 +100,11 @@ function parseTokensFromFile(filePath) {
     if (!usage) continue;
 
     const { id } = entry.message;
-    messages.set(id ? `${id} ${entry.requestId}` : messages.size, entry.message);
+    // Without a request ID, also compare the input counts: some gateways reuse message IDs.
+    const key = id
+      ? `${id} ${entry.requestId || [usage.input_tokens, usage.cache_creation_input_tokens, usage.cache_read_input_tokens]}`
+      : messages.size;
+    messages.set(key, entry.message);
 
     if (entry.timestamp) {
       if (!totals.first_timestamp || entry.timestamp < totals.first_timestamp) {
