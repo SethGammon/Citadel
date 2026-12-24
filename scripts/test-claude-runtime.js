@@ -47,4 +47,14 @@ assert.equal(
   'names over 200 characters should be cut and end with a hash of the path'
 );
 
+const previousConfigDir = process.env.CLAUDE_CONFIG_DIR;
+process.env.CLAUDE_CONFIG_DIR = path.join('/no-such-root', 'claude-config');
+assert.equal(
+  sessionsDirFor('/no-such-root/app'),
+  path.join('/no-such-root', 'claude-config', 'projects', '-no-such-root-app'),
+  'CLAUDE_CONFIG_DIR should replace ~/.claude'
+);
+if (previousConfigDir === undefined) delete process.env.CLAUDE_CONFIG_DIR;
+else process.env.CLAUDE_CONFIG_DIR = previousConfigDir;
+
 console.log('claude runtime tests passed');

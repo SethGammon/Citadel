@@ -107,6 +107,7 @@ function runCostTracker(sandbox, sessionId, stateOverride) {
       ...process.env,
       [homeKey]:            path.join(sandbox, 'home'),
       HOME:                 path.join(sandbox, 'home'),
+      CLAUDE_CONFIG_DIR:    '', // the developer's own setting must not leak into the sandbox
       CLAUDE_PROJECT_DIR:   path.join(sandbox, 'project'),
       CLAUDE_PLUGIN_DATA:   path.join(sandbox, 'project', '.claude'),
       CLAUDE_SESSION_ID:    sessionId,

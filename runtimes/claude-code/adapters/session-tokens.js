@@ -65,8 +65,8 @@ function getProjectSlug() {
 
 function getSessionsDir() {
   const home = process.env.HOME || process.env.USERPROFILE || '';
-  const slug = getProjectSlug();
-  return path.join(home, '.claude', 'projects', slug);
+  const configDir = process.env.CLAUDE_CONFIG_DIR || path.join(home, '.claude');
+  return path.join(configDir, 'projects', getProjectSlug());
 }
 
 function listSessionIds(sessionsDir) {
