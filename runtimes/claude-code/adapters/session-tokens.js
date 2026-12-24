@@ -82,6 +82,10 @@ function parseTokensFromFile(filePath) {
 
   const content = fs.readFileSync(filePath, 'utf8');
   const lines = content.split('\n');
+  // Claude Code writes one line per content block, each repeating the message's usage.
+  // Early lines can hold a placeholder output count, so the last line of a message wins.
+  // https://code.claude.com/docs/en/agent-sdk/cost-tracking
+  const messages = new Map();
 
   for (const line of lines) {
     if (!line.trim()) continue;
@@ -95,14 +99,8 @@ function parseTokensFromFile(filePath) {
     const usage = entry.message?.usage;
     if (!usage) continue;
 
-    totals.input_tokens += usage.input_tokens || 0;
-    totals.output_tokens += usage.output_tokens || 0;
-    totals.cache_creation_input_tokens += usage.cache_creation_input_tokens || 0;
-    totals.cache_read_input_tokens += usage.cache_read_input_tokens || 0;
-    totals.messages++;
-
-    const model = entry.message?.model || 'unknown';
-    totals.models[model] = (totals.models[model] || 0) + 1;
+    const { id } = entry.message;
+    messages.set(id ? `${id} ${entry.requestId}` : messages.size, entry.message);
 
     if (entry.timestamp) {
       if (!totals.first_timestamp || entry.timestamp < totals.first_timestamp) {
@@ -112,6 +110,15 @@ function parseTokensFromFile(filePath) {
         totals.last_timestamp = entry.timestamp;
       }
     }
+  }
+
+  for (const { usage, model = 'unknown' } of messages.values()) {
+    totals.input_tokens += usage.input_tokens || 0;
+    totals.output_tokens += usage.output_tokens || 0;
+    totals.cache_creation_input_tokens += usage.cache_creation_input_tokens || 0;
+    totals.cache_read_input_tokens += usage.cache_read_input_tokens || 0;
+    totals.messages++;
+    totals.models[model] = (totals.models[model] || 0) + 1;
   }
 
   return totals.messages > 0 ? totals : null;

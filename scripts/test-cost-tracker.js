@@ -218,6 +218,31 @@ console.log('\nCost-Tracker Tests\n' + '='.repeat(40));
   } finally { cleanup(sandbox); }
 }
 
+// Test 8: A response written as several lines is counted once, with its final output count
+{
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'citadel-tokens-'));
+  try {
+    const line = (id, output, requestId = `req_${id}`) => JSON.stringify({
+      requestId,
+      message: {
+        id, model: 'claude-sonnet-4-6',
+        usage: { input_tokens: 2, output_tokens: output,
+                 cache_creation_input_tokens: 100, cache_read_input_tokens: 1000 },
+      },
+    });
+    fs.writeFileSync(path.join(dir, 'sess-8.jsonl'), [
+      line('msg_1', 7), line('msg_1', 1942), // thinking (placeholder output), then tool_use
+      line('msg_2', 50),
+    ].join('\n'));
+    const { main } = require(path.join(CITADEL_ROOT, 'runtimes', 'claude-code', 'adapters', 'session-tokens'))
+      .readSessionTokens('sess-8', dir);
+    const got = [main.messages, main.input_tokens, main.output_tokens,
+      main.cache_creation_input_tokens, main.cache_read_input_tokens, main.models['claude-sonnet-4-6']].join(' ');
+    if (got === '2 4 1992 200 2000 2') pass('lines of one response are counted once');
+    else fail('lines of one response are counted once', `got ${got}`);
+  } finally { cleanup(dir); }
+}
+
 // ── Summary ───────────────────────────────────────────────────────────────────
 
 console.log('\n' + '='.repeat(40));
