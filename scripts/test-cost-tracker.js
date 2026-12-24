@@ -30,8 +30,9 @@ function fail(name, msg) { console.log(`  FAIL  ${name}: ${msg}`); failed++; }
  * so we write JSONL to the exact path the adapter will look for.
  */
 function projectSlug(projectDir) {
-  const normalized = projectDir.replace(/\\/g, '/');
-  return normalized.replace(/^\//, '').replace(/:/g, '-').replace(/\//g, '-');
+  // The project folder may not exist yet, so resolve its parent (macOS tmpdir is a symlink).
+  const resolved = path.join(fs.realpathSync(path.dirname(projectDir)), path.basename(projectDir));
+  return resolved.replace(/[^a-zA-Z0-9]/g, '-');
 }
 
 function makeSandbox() {

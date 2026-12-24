@@ -46,10 +46,15 @@ function getPricing(model) {
   return PRICING[normalizeModel(model)] || PRICING._default;
 }
 
+// The folder name Claude Code uses under projects/: the resolved working directory
+// with every non-alphanumeric character replaced by "-".
+// https://code.claude.com/docs/en/sessions#where-transcripts-are-stored
 function getProjectSlug() {
-  const projectDir = process.env.CLAUDE_PROJECT_DIR || process.cwd();
-  const normalized = projectDir.replace(/\\/g, '/');
-  return normalized.replace(/^\//, '').replace(/:/g, '-').replace(/\//g, '-');
+  let projectDir = process.env.CLAUDE_PROJECT_DIR || process.cwd();
+  try { projectDir = fs.realpathSync(projectDir); } catch {}
+  // macOS can report decomposed (NFD) names; Claude Code composes them first.
+  if (process.platform === 'darwin') projectDir = projectDir.normalize('NFC');
+  return projectDir.replace(/[^a-zA-Z0-9]/g, '-');
 }
 
 function getSessionsDir() {
