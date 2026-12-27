@@ -78,8 +78,8 @@ function readBytes(file, max, owned = false) {
 
 function journal({ project, home = os.userInfo().homedir, name, initial, validate }) {
   check(['work', 'progress'].includes(name));
-  const root = fixedProjectRoot(project);
-  const base = path.join(fs.realpathSync(home), '.citadel-progress');
+  const root = fs.realpathSync.native(fixedProjectRoot(project));
+  const base = path.join(fs.realpathSync.native(home), '.citadel-progress');
   check(!inside(root, base) && !inside(base, root), 'UNSAFE_STORE');
   const key = digest(process.platform === 'win32' ? root.toLowerCase() : root);
   const dir = path.join(base, key);

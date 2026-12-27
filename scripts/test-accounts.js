@@ -288,6 +288,6 @@ async function test(root) {
 }
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'citadel-accounts-'));
-test(fs.realpathSync(root)).then(() => console.log('Account isolation, native adapters, CLI and handoff passed.'))
+test(fs.realpathSync.native(root)).then(() => console.log('Account isolation, native adapters, CLI and handoff passed.'))
   .catch(error => { console.error(error); process.exitCode = 1; })
   .finally(() => fs.rmSync(root, { recursive: true, force: true }));

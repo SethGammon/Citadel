@@ -12,7 +12,7 @@ function gitBinary(root, env) {
   for (const dir of (env.PATH || env.Path || '').split(path.delimiter)) {
     if (!path.isAbsolute(dir) || inside(root, dir) || /[\\/]node_modules[\\/]\.bin([\\/]|$)/i.test(dir)) continue;
     try {
-      const file = fs.realpathSync(path.join(dir, process.platform === 'win32' ? 'git.exe' : 'git'));
+      const file = fs.realpathSync.native(path.join(dir, process.platform === 'win32' ? 'git.exe' : 'git'));
       if (inside(root, file) || !fs.statSync(file).isFile()) continue;
       fs.accessSync(file, fs.constants.X_OK);
       return file;
@@ -23,7 +23,10 @@ function gitBinary(root, env) {
 
 // Only explicit terminal checkpoint operations run Git. A normal dashboard
 // refresh or status read must never run a tool inside a checkout.
-function workspace(root) {
+function workspace(project) {
+  // Git for Windows expands 8.3 names in --show-toplevel. Compare both
+  // physical directories, even when the caller inherited a short TEMP.
+  const root = fs.realpathSync.native(project);
   const env = { ...safeEnvironment([]), GIT_OPTIONAL_LOCKS: '0', GIT_TERMINAL_PROMPT: '0' };
   const git = gitBinary(root, env);
   function run(...args) {
@@ -37,7 +40,7 @@ function workspace(root) {
   const utf8 = new TextDecoder('utf-8', { fatal: true });
   const rev = () => utf8.decode(run('rev-parse', '--verify', 'HEAD^{commit}')).trim();
   const top = utf8.decode(run('rev-parse', '--show-toplevel')).replace(/\r?\n$/, '');
-  check(!path.relative(root, fs.realpathSync(top)), 'GIT_ROOT_REQUIRED');
+  check(!path.relative(root, fs.realpathSync.native(top)), 'GIT_ROOT_REQUIRED');
   const head = rev();
   const branch = digest(run('rev-parse', '--abbrev-ref', 'HEAD'));
   const index = digest(run('ls-files', '--stage', '-z'));

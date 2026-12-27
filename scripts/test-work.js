@@ -56,6 +56,7 @@ async function cli(argv, error) {
 async function run() {
   const privateHome = fs.realpathSync(home);
   const checkout = fs.realpathSync(project);
+  const physical = fs.realpathSync.native(project);
   assert.deepEqual((await cli([])).jobs, []);
   assert.equal((await cli(['demo'])).demo, true);
   assert.equal(probes, 0);
@@ -69,6 +70,9 @@ async function run() {
   git('-c', 'user.name=Fixture', '-c', 'user.email=test@example.invalid', '-c', 'commit.gpgSign=false',
     '-c', 'core.hooksPath=' + path.join(root, 'unused'), 'commit', '--quiet', '-m', 'fixture');
   const original = workspace(checkout);
+  // Hosted Windows sets TEMP to a short path. Exercise both spellings,
+  // including identity selection, journal lookup, and the subdirectory guard.
+  assert.deepEqual(workspace(physical), original);
   assert.equal(original.changed, 0);
   const sub = path.join(project, 'subproject');
   fs.mkdirSync(sub);
@@ -114,11 +118,13 @@ async function run() {
   assert.equal(saved.alias, 'studio');
   assert.equal(saved.github, 'maintainer');
   assert.equal(saved.head, original.head);
+  assert.equal(api.listAccounts(physical).find(p => p.alias === 'studio').selected, true);
+  assert.deepEqual(createWork({ ...opts, project: physical }).summary(), service.summary());
   await assert.rejects(call('start', initial), { code: 'DUPLICATE_ID' });
   assert.equal((await call('resume')).verified, true);
   assert.equal(interactions.length, 0);
   assert.equal((await call('resume', { launch: true })).launched, true);
-  assert.deepEqual(interactions, [['launch', 'studio', checkout]]);
+  assert.deepEqual(interactions, [['launch', 'studio', physical]]);
   for (const status of ['unknown', 'signed-out', 'unavailable', 'unbound']) {
     overrides.set('studio', { status });
     await assert.rejects(call('resume', { launch: true }), { code: 'OWNER_UNVERIFIED' });

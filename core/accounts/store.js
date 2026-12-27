@@ -101,10 +101,10 @@ function privateDirectory(dir, create) {
 function openStore(home, projectRoot) {
   let project;
   try {
-    project = fs.realpathSync(projectRoot);
+    project = fs.realpathSync.native(projectRoot);
     requireAccount(fs.statSync(project).isDirectory(), 'INVALID_PROJECT');
   } catch { throw new AccountError('INVALID_PROJECT'); }
-  const root = path.join(fs.realpathSync(home), '.citadel-accounts');
+  const root = path.join(fs.realpathSync.native(home), '.citadel-accounts');
   requireAccount(!inside(project, root) && !inside(root, project), 'UNSAFE_ACCOUNT_STORE');
   const registry = path.join(root, 'profiles.json');
   const instances = path.join(root, 'instances');

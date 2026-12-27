@@ -70,8 +70,8 @@ function parseLimits(result) {
 function trustedPath(target, project) {
   if (!path.isAbsolute(target) || /[\r\n\0]/.test(target)) return false;
   try {
-    const real = fs.realpathSync(target);
-    const cwd = fs.realpathSync(process.cwd());
+    const real = fs.realpathSync.native(target);
+    const cwd = fs.realpathSync.native(process.cwd());
     return !inside(project, real) && !inside(project, path.resolve(target))
       && !inside(cwd, real) && !inside(cwd, path.resolve(target))
       && !/[\\/]node_modules[\\/]\.bin(?:[\\/]|$)/i.test(target);
