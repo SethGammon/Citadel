@@ -122,10 +122,11 @@ function createAccounts({ home = os.userInfo().homedir, native = createNative(ho
     });
   }
 
-  async function select(project, provider, alias) {
+  async function select(project, provider, alias, { expectedRef } = {}) {
     const store = open(project);
     const before = store.load();
     const entry = findEntry(before, provider, alias);
+    requireAccount(!expectedRef || entry.ref === expectedRef, 'ACCOUNT_CHANGED');
     requireAccount(entry.fingerprint, 'ACCOUNT_UNBOUND');
     const observation = await probe(store, entry);
     const account = row(entry, true, observation);
@@ -150,7 +151,7 @@ function createAccounts({ home = os.userInfo().homedir, native = createNative(ho
     });
   }
 
-  async function launchAccount(project, provider, { expectedRef } = {}) {
+  async function launchAccount(project, provider, { expectedRef, beforeLaunch } = {}) {
     requireProvider(provider);
     requireAccount(provider !== 'github', 'GITHUB_NATIVE_ONLY');
     requireAccount(terminal(), 'INTERACTIVE_REQUIRED');
@@ -163,6 +164,9 @@ function createAccounts({ home = os.userInfo().homedir, native = createNative(ho
     requireAccount(selectedRef(current, store.projectKey, provider) === expectedRef, 'ACCOUNT_CHANGED');
     const entry = findEntry(current, provider, account.alias);
     requireAccount(entry.ref === expectedRef, 'ACCOUNT_CHANGED');
+    // A checkpoint may have changed while the provider was being probed.
+    // Recheck synchronously at the final boundary before invoking the CLI.
+    if (beforeLaunch) beforeLaunch();
     await native.interact('launch', entry, store.directory(entry), store.project);
     return { provider, alias: entry.alias, completed: true };
   }

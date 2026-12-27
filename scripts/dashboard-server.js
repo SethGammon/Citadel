@@ -21,6 +21,9 @@ const path = require('path');
 const { spawn } = require('child_process');
 
 const { collectDashboard } = require('./dashboard');
+const { createProgress } = require('../core/progress');
+const { createWork } = require('../core/progress/work');
+const { demoReport, demoWork } = require('../core/progress/demo');
 const configControl = require('../core/config');
 const { listLoops } = require('../core/loops/registry');
 const { report: activationReport } = require('../core/telemetry/activation');
@@ -903,6 +906,27 @@ function createServer(options) {
     }
 
     if (route.startsWith('/api/')) {
+      if (route === '/api/progress' || route === '/api/accounts') {
+        // Read-only projection. No account probes, Git, network or repository-
+        // supplied parameters. No raw identities, tokens or account refs.
+        if ([...url.searchParams.keys()].some(k => k !== 'demo') ||
+            (url.search && (url.searchParams.getAll('demo').length !== 1 || url.searchParams.get('demo') !== '1'))) {
+          json(res, 400, { error: 'invalid query' });
+          return;
+        }
+        try {
+          const demo = url.searchParams.get('demo') === '1';
+          const report = route === '/api/progress'
+            ? (demo ? demoReport() : createProgress({ project: projectRoot }).report())
+            : (demo ? demoWork() : createWork({ project: projectRoot }).summary());
+          res.writeHead(200, { 'content-type': MIME['.json'], 'cache-control': 'no-store',
+            'cross-origin-resource-policy': 'same-origin', 'x-content-type-options': 'nosniff' });
+          res.end(envelope(report));
+        } catch {
+          json(res, 503, { error: 'Private local state unavailable' });
+        }
+        return;
+      }
       if (route === '/api/control') {
         const operationsActivation = productActivation('archon');
         const parallelActivation = productActivation('fleet');

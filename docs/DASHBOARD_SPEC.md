@@ -67,6 +67,14 @@ input is `unreadable`, and neither may be presented as a green zero.
 | `/api/cost` | OTLP receiver + transcript fallback | see Cost modes |
 | `/api/activation` | activation report or local activation JSONL | redacted totals by stage, status, failure, and acquisition source |
 | `/api/control` | process memory | same-origin process nonce and allowed intent actions |
+| `/api/progress` | private development journal and bounded local hook records | next review, aggregate effort, trials, public CI windows and pinned references |
+| `/api/accounts` | private local profiles and work checkpoints | selected aliases, explicitly cached profile health and resumable work metadata |
+
+These two read-only endpoints accept only the optional query `?demo=1` for
+synthetic examples. Neither endpoint probes accounts, runs Git, reads native
+credentials or sends a request to GitHub. Use **Refresh** after terminal
+changes. Private journals live outside the watched planning directory.
+Account changes remain in the terminal. See [Development review](PROGRESS.md).
 
 ## Action contract
 
@@ -133,6 +141,8 @@ instruction to enable it, never zero. Provider-specific token and OTLP adapters 
 | Panel | Content | Evidence links |
 |---|---|---|
 | Needs You (home) | aggregated interrupts, age-sorted, count in tab title | each item links to its file/diff |
+| Progress | comparison results, test ideas, daily and longer windows | pinned upstream revisions and first-attempt jobs |
+| Accounts | profile status, primary quota when known, and handoff preview | local terminal commands for verification and explicit selection |
 | Campaigns | cards: phase progress, status, last handoff, evidence freshness | campaign md, handoff md |
 | Operations | state, revision, next executor effect, capability-aware controls, result feedback | operation control record, immutable pending intent |
 | Fleet | agents, scopes, worktrees, wave status, merge queue preview | worktree paths, discovery log |

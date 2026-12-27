@@ -91,6 +91,8 @@ if (typeof module !== 'undefined') module.exports = {
 
 if (typeof document !== 'undefined') (() => {
   const PANELS = {
+    progress: { title: 'Progress', endpoint: '/api/progress', local: true, render: (...args) => window.CitadelDevelopment.progress(...args) },
+    accounts: { title: 'Accounts', endpoint: '/api/accounts', local: true, render: (...args) => window.CitadelDevelopment.accounts(...args) },
     overview: { title: 'Needs You', endpoint: '/api/overview', render: renderOverview },
     campaigns: { title: 'Campaigns', endpoint: '/api/campaigns', render: renderCampaigns },
     fleet: { title: 'Fleet', endpoint: '/api/fleet', render: renderFleet },
@@ -105,8 +107,17 @@ if (typeof document !== 'undefined') (() => {
   const content = document.getElementById('content');
   const titleEl = document.getElementById('panel-title');
   const metaEl = document.getElementById('panel-meta');
+  const mobilePanel = document.getElementById('mobile-panel');
+  for (const a of document.querySelectorAll('#nav a')) {
+    mobilePanel.add(new Option(PANELS[a.dataset.panel].title, a.dataset.panel));
+  }
+  mobilePanel.addEventListener('change', () => {
+    const demo = PANELS[mobilePanel.value]?.local && window.location.hash.endsWith('/demo');
+    window.location.hash = '#/' + mobilePanel.value + (demo ? '/demo' : '');
+  });
 
   let activePanel = 'overview';
+  let renderRevision = 0;
   let selectedIndex = 0;
   let needsYouCount = 0;
   let controlSession = null;
@@ -939,26 +950,40 @@ if (typeof document !== 'undefined') (() => {
   }
 
   async function renderPanel(name) {
-    const panel = PANELS[name] || PANELS.overview;
-    activePanel = name in PANELS ? name : 'overview';
+    const revision = ++renderRevision;
+    const previous = activePanel;
+    activePanel = Object.hasOwn(PANELS, name) ? name : 'overview';
+    const panel = PANELS[activePanel];
+    const demo = panel.local && window.location.hash.endsWith('/demo');
+    if (previous !== activePanel || panel.local) content.scrollTop = 0;
+    mobilePanel.value = activePanel;
     titleEl.textContent = panel.title;
 
     document.querySelectorAll('#nav a').forEach((a) => {
       a.classList.toggle('active', a.dataset.panel === activePanel);
+      if (a.dataset.panel === activePanel) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+      if (PANELS[a.dataset.panel]?.local) a.href = '#/' + a.dataset.panel + (demo ? '/demo' : '');
     });
 
     try {
       const [body, overviewBody] = await Promise.all([
-        fetchView(panel.endpoint),
-        activePanel === 'overview' ? null : fetchView('/api/overview'),
+        fetchView(panel.endpoint + (demo ? '?demo=1' : '')),
+        activePanel === 'overview' || demo ? null : fetchView('/api/overview'),
       ]);
-      const overview = activePanel === 'overview' ? body.data : overviewBody.data;
-      updateChrome(overview);
-      metaEl.textContent = `as of ${new Date(body.generated_at).toLocaleTimeString()}`;
-      const rendered = panel.render(body.data);
+      if (revision !== renderRevision) return;
+      if (demo) {
+        document.title = 'Sample · Citadel';
+        document.querySelectorAll('#nav .nav-count').forEach(count => { count.textContent = ''; });
+        document.getElementById('health-dot').className = 'dot dot-unknown';
+        document.getElementById('health-text').textContent = 'sample data';
+      } else updateChrome(activePanel === 'overview' ? body.data : overviewBody.data);
+      metaEl.textContent = demo ? 'Offline example' : `as of ${new Date(body.generated_at).toLocaleTimeString()}`;
+      const rendered = panel.render(body.data, () => renderPanel(activePanel));
       const notice = sourceNotice(body.data);
       content.replaceChildren(notice || rendered);
     } catch (error) {
+      if (revision !== renderRevision) return;
       content.replaceChildren(emptyState(`Could not reach the dashboard server: ${error.message}`, 'node scripts/dashboard-server.js'));
     }
   }
@@ -974,7 +999,7 @@ if (typeof document !== 'undefined') (() => {
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.target instanceof HTMLInputElement) return;
+    if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) return;
     if (event.key === 'Escape' && activeConfirmation) {
       event.preventDefault();
       closeConfirmation();
@@ -1016,7 +1041,11 @@ if (typeof document !== 'undefined') (() => {
       sseDot.className = 'dot dot-ok';
       sseText.textContent = 'live updates';
     };
-    eventSource.onmessage = () => renderPanel(activePanel);
+    eventSource.onmessage = () => {
+      // Private journals are outside .planning. Preserve a review or a
+      // handoff preview across unrelated project events.
+      if (!PANELS[activePanel].local) renderPanel(activePanel);
+    };
     eventSource.onerror = () => {
       sseDot.className = 'dot dot-warn';
       sseText.textContent = 'reconnecting…';

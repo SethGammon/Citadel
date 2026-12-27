@@ -96,3 +96,9 @@ can appear only as Bash events. If either source stays silent, leave coverage
 unconfirmed and check which runtime, project root and hook installation
 handled the edit.
 
+The summary also checks the bounded, project-local `.codex/hooks.json`
+for Citadel pre-tool matchers. `coverage.local_codex` distinguishes
+`legacy`, `apply_patch`, `mixed`, `other`, `unreadable` and `absent`.
+It never executes or displays hook commands. A project file alone cannot
+establish which installation the host loaded. Review the active plugin
+and preserve local modifications before migrating older matchers.

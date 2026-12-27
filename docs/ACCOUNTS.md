@@ -6,7 +6,9 @@ select anything. Switching projects never changes the global login.
 
 ## Start a session
 
-Run these from a project in your own terminal. Use short public-safe aliases
+From the source checkout, substitute `node bin/citadel.js` for `citadel`.
+Use the absolute script path and `--project-root PATH` for another checkout.
+Run these in your own terminal. Use short public-safe aliases
 such as `work` or `personal`. Choose a lowercase letter first, followed by
 up to 31 lowercase letters, digits or hyphens.
 
@@ -90,6 +92,97 @@ is accepted. The provider runs in the selected project with its native
 policies. Review the project's trust prompts and provider settings, especially
 for fresh profiles. Profiles do not isolate files or OS processes. Other
 shells, Git and already running sessions retain their own environment.
+
+## Select a profile and pin work
+
+Use `citadel accounts pick codex` or `citadel accounts pick claude`
+in a terminal. Pick checks the listed profiles, accepts a number, then
+checks the chosen reference again. Press Enter to cancel. Existing
+checkpoints keep their original binding when the project selection changes.
+
+```sh
+citadel work check
+citadel work start docs-pass --provider codex --github --next implement
+citadel work save docs-pass --next verify
+citadel work list
+citadel work resume docs-pass
+citadel work resume docs-pass --launch
+```
+
+Use a trusted Git checkout root with an initial commit. `--github` requires
+a separately verified project selection. Omit it for work with no pinned
+GitHub actor. Neither choice permits a write or certifies repository
+permissions. Recheck the actual actor and scope at the destination before
+any approved external action. Provider sessions are interactive and enforce
+their own access controls. This tool does not intercept the actions of
+a running process.
+
+`work check` collects selected aliases and available health. Use
+`work check --all` only if you want other local aliases to appear in
+this checkout's dashboard for 15 minutes. Run the narrower check to
+replace that cache sooner. The cache never authorizes a launch. The
+dashboard is a snapshot. Refresh it after a change or an expired login.
+
+A checkpoint pins a branch, commit, index and fingerprint of Git-visible
+changes, including untracked files. Ignored files are outside this check.
+Review any changes, then explicitly save again under the original verified
+profile. A save preserves the current files in place and records digests.
+It does not back up their contents. Commit or back up valuable work
+separately. Very large changes, unsafe links and changed submodules can
+require a clean checkpoint. Never trust Git filters from an unknown project.
+
+### Resolve a lost response
+
+Before a separately authorized action with a possible external effect, use
+`citadel work save docs-pass --next review --pending`. If the response
+is lost, inspect the destination and acting account through a read-only
+path. Leave the job pending if the outcome is uncertain. Do not retry.
+
+```sh
+citadel work reconcile docs-pass --resolution applied --evidence local-readback.json
+```
+
+Use `absent` only for a confirmed absence. The journal keeps the
+operator's conclusion and a digest of the supplied file. It cannot
+independently validate a remote service from that file. Review is the
+next step. Reconciliation never issues a request, supplies an approval
+or changes the selected identities. An unrecorded effect cannot be detected.
+
+### Move between isolated profiles
+
+Select the destination first. Preview the target and files in the trusted
+checkout, confirm the exact preview, then ask for a **fresh** session.
+
+```sh
+citadel accounts pick claude
+citadel work handoff docs-pass --to claude
+citadel work handoff docs-pass --to claude --confirm TOKEN
+citadel work brief docs-pass
+citadel work resume docs-pass --launch
+citadel work finish docs-pass
+```
+
+Replace `TOKEN` with the value from the current preview. A changed
+workspace, selection or journal invalidates a stale preview. Use
+`--github` on both handoff calls to add or explicitly change a pinned
+GitHub actor. Otherwise that actor must match. The destination must be
+verifiable. An expired source login may be replaced through this manual
+review without reopening that profile. A pending action blocks transfer.
+
+If work changed after the last checkpoint and the original session expired,
+review the diff and untracked files, then use `--review-changes` on both
+handoff calls. Confirmation covers the current file fingerprints. Another
+edit invalidates the preview. `work brief` prints a small note to review
+before sharing. It omits profile aliases, paths and raw provider output.
+
+The new session can read the checkout. It does not receive conversation
+history, provider data, previous grants or an automatic prompt. The
+checkpoint is a local summary of the job id, owner, revision, changed-file
+count, effect and next step. Starting a provider does not mean the work
+passed. Verify outputs and save any new changes before finishing.
+
+These commands and [development review](PROGRESS.md) are available in
+the source distribution. The stable lifecycle CLI is separate.
 
 ## Manage local state
 

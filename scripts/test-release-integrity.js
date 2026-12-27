@@ -976,6 +976,12 @@ try {
     'citadel:install', 'claude:install', 'codex:install', 'release:verify', 'update',
   ]);
   assert.deepEqual(releasePackage.citadelRelease.lifecycleCommands, ['install', 'doctor', 'update', 'rollback', 'uninstall']);
+  const projectedCli = fs.readFileSync(path.join(productRoot, 'core/cli/package-cli.js'), 'utf8');
+  for (const command of ['accounts', 'work', 'progress']) {
+    assert(!projectedCli.includes("command === '" + command + "'"), 'source-only dispatch in stable archive');
+    assert(!productPaths.has('scripts/' + command + '.js'), 'source-only development tooling in stable archive');
+  }
+  assert(productPaths.has('core/hooks/decision-guidance.js'), 'shipped action gate needs its guidance module');
   for (const [name, command] of Object.entries(releasePackage.scripts)) {
     const match = /^node\s+([^\s]+\.js)(?:\s|$)/.exec(command);
     assert(match, `release package script ${name} is not a single Node target`);

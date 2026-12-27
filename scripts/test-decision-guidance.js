@@ -104,6 +104,7 @@ function checkCoverage() {
   assert.equal(after.state, 'available');
   assert.deepEqual(after.coverage, {
     audit_events: 2, shell_events: 1, edit_events: 1, timing_events: 1, post_edit_events: 1, status: 'observed',
+    local_codex: 'absent',
   });
   clean(after);
 }
@@ -160,10 +161,21 @@ try {
   checkDenials();
   checkCoverage();
   checkSampling();
+  const settings = path.join(temp, '.codex', 'hooks.json');
+  fs.mkdirSync(path.dirname(settings), { recursive: true });
+  const hook = matcher => ({ matcher, hooks: [{ command: 'node codex-adapter.js ' + canary }] });
+  for (const [matchers, expected] of [[['Edit|Write'], 'legacy'], [['apply_patch'], 'apply_patch'],
+    [['Edit|Write', 'apply_patch'], 'mixed'], [['Bash'], 'other']]) {
+    fs.writeFileSync(settings, JSON.stringify({ hooks: { PreToolUse: matchers.map(hook) } }));
+    const sample = readDecisionSummary(temp);
+    assert.equal(sample.coverage.local_codex, expected);
+    clean(sample);
+  }
+  fs.writeFileSync(settings, '{');
+  assert.equal(readDecisionSummary(temp).coverage.local_codex, 'unreadable');
   console.log('Decision guidance, consent, synthetic Codex edit routing and bounded local counts passed.');
 } finally {
   if (path.dirname(temp) === path.resolve(os.tmpdir()) && path.basename(temp).startsWith('citadel-decisions-')) {
     fs.rmSync(temp, { recursive: true, force: true });
   }
 }
-

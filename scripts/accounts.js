@@ -12,6 +12,7 @@ const HELP = [
   '  login PROVIDER ALIAS         Sign in with Codex or Claude and bind this identity',
   '  bind PROVIDER ALIAS          Bind an existing native sign-in (GitHub active user)',
   '  select PROVIDER ALIAS        Verify and select for this project',
+  '  pick PROVIDER                Inspect profiles and choose one in your terminal',
   '  launch PROVIDER              Open the selected Codex or Claude terminal',
   '  clear PROVIDER               Clear this project selection',
   '  logout PROVIDER ALIAS        Sign out through Codex or Claude',
@@ -68,10 +69,10 @@ function parse(argv, cwd) {
     }
   }
   const [action = 'list', provider, alias] = words;
-  const arity = { list: 0, add: 2, login: 2, bind: 2, select: 2, launch: 1, clear: 1, logout: 2, remove: 2 };
+  const arity = { list: 0, add: 2, login: 2, bind: 2, select: 2, pick: 1, launch: 1, clear: 1, logout: 2, remove: 2 };
   requireAccount(action === 'status' ? words.length <= 3
     : Object.hasOwn(arity, action) && Math.max(0, words.length - 1) === arity[action], 'INVALID_ARGUMENTS');
-  if (['login', 'bind', 'launch', 'logout'].includes(action)) requireAccount(!json, 'INTERACTIVE_REQUIRED');
+  if (['login', 'bind', 'launch', 'logout', 'pick'].includes(action)) requireAccount(!json, 'INTERACTIVE_REQUIRED');
   return { action, provider, alias, project: require('node:path').resolve(cwd, project || '.'), json };
 }
 
@@ -88,7 +89,23 @@ function format(result) {
       : result.status === 'ready' ? '  quota unknown' : '');
 }
 
-async function main(argv, { cwd = process.cwd(), io = process, accounts } = {}) {
+async function pick(api, project, provider, io, ask) {
+  requireAccount(ask || (io.stdin?.isTTY && io.stdout.isTTY), 'INTERACTIVE_REQUIRED');
+  const rows = await api.inspectAccounts(project, { provider });
+  requireAccount(rows.length, 'ACCOUNT_NOT_FOUND');
+  rows.forEach((row, i) => io.stdout.write((i + 1) + '  ' + format(row) + '\n'));
+  const term = ask ? null : require('node:readline/promises').createInterface({ input: io.stdin, output: io.stdout });
+  try {
+    const prompt = 'Choose a ready profile by number or press Enter to cancel > ';
+    const answer = (await (ask ? ask(prompt) : term.question(prompt))).trim();
+    if (!answer) return null;
+    const choice = rows.find((_, i) => String(i + 1) === answer);
+    requireAccount(choice?.status === 'ready', 'INVALID_ARGUMENTS');
+    return await api.select(project, provider, choice.alias, { expectedRef: choice.ref });
+  } finally { term?.close(); }
+}
+
+async function main(argv, { cwd = process.cwd(), io = process, accounts, ask } = {}) {
   try {
     if (argv.length === 1 && ['--help', '-h', 'help'].includes(argv[0])) {
       io.stdout.write(HELP + '\n');
@@ -100,6 +117,10 @@ async function main(argv, { cwd = process.cwd(), io = process, accounts } = {}) 
     switch (action) {
       case 'status': result = await api.inspectAccounts(project, { provider, alias }); break;
       case 'list': result = api.listAccounts(project); break;
+      case 'pick':
+        result = await pick(api, project, provider, io, ask);
+        if (!result) return 0;
+        break;
       case 'login':
       case 'bind': result = await api.bind(project, provider, alias, { login: action === 'login' }); break;
       case 'logout':

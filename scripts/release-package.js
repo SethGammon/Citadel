@@ -308,7 +308,7 @@ function sanitizeReleaseCli(entries) {
   source = withoutControlPlane;
   const advanced = new Set([
     'pack', 'journey', 'receipt', 'fork', 'adopt', 'config', 'governance',
-    'control-plane', 'trial', 'memory', 'operation',
+    'control-plane', 'trial', 'memory', 'operation', 'accounts', 'work', 'progress',
   ]);
   let removed = 0;
   source = source.split(/\r?\n/).filter((line) => {

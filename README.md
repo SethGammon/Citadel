@@ -231,6 +231,22 @@ include both successful and failed experiments.
 
 ### Source-only proof program
 
+**Improve Citadel on real work.** [Development review](docs/PROGRESS.md)
+separates first-attempt CI results from recoveries, tracks a small set of
+upstream references and measures active human time per verified result.
+[Project profiles](docs/ACCOUNTS.md) keep coding logins separate and let you
+review a checkpoint before changing its owner.
+
+Try both offline from the source checkout. The sample uses fictional profiles
+and results. Open Mission Control at `http://127.0.0.1:4180/#/progress/demo`
+after starting the server.
+
+```sh
+node scripts/progress.js demo
+node scripts/work.js demo
+node scripts/dashboard-server.js
+```
+
 <details>
 <summary><strong>Inspect the trials and reproduce the evidence</strong></summary>
 

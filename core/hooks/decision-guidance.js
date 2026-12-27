@@ -35,9 +35,9 @@ const WINDOW_MS = 24 * 60 * 60 * 1000;
 
 // The root is chosen by the caller. Never traverse a link inside a repository
 // or open a device, FIFO or multiply linked file on behalf of a dashboard.
-function readTail(root, name) {
+function readTail(root, name, segments = ['.planning', 'telemetry']) {
   let dir = path.resolve(root);
-  for (const segment of ['', '.planning', 'telemetry']) {
+  for (const segment of ['', ...segments]) {
     dir = path.join(dir, segment);
     if (!fs.lstatSync(dir).isDirectory()) throw new Error('Unsafe telemetry directory');
   }
@@ -114,6 +114,25 @@ function classify(item) {
   return 'other';
 }
 
+// This is only project metadata. A host can load a plugin, a global hook
+// or a different policy. Never execute a command read from this file.
+function localCodexMatch(root) {
+  try {
+    const input = readTail(root, 'hooks.json', ['.codex']);
+    if (input.truncated) return 'unreadable';
+    const pre = JSON.parse(input.lines.join('\n')).hooks?.PreToolUse;
+    if (!Array.isArray(pre)) return 'other';
+    let old = false, patch = false;
+    for (const entry of pre) {
+      if (typeof entry?.matcher !== 'string' || !Array.isArray(entry.hooks)) continue;
+      if (!entry.hooks.some(hook => typeof hook?.command === 'string' && hook.command.includes('codex-adapter.js'))) continue;
+      if (entry.matcher === 'apply_patch') patch = true;
+      if (['Edit|Write', 'Edit|Write|Bash|Agent'].includes(entry.matcher)) old = true;
+    }
+    return old ? patch ? 'mixed' : 'legacy' : patch ? 'apply_patch' : 'other';
+  } catch (e) { return e.code === 'ENOENT' ? 'absent' : 'unreadable'; }
+}
+
 function readDecisionSummary(projectRoot, { now = Date.now() } = {}) {
   if (!Number.isFinite(now)) throw new TypeError('Expected a numeric clock in milliseconds');
   const categories = { github_write: 0, git_write: 0, protected_branch: 0, invariant: 0, secret: 0, consent: 0, other: 0 };
@@ -150,6 +169,10 @@ function readDecisionSummary(projectRoot, { now = Date.now() } = {}) {
   if (all.some(s => s.invalid_lines)) limitations.push('Unrecognized or damaged records were omitted.');
   if (all.some(s => s.records === null)) limitations.push('Missing or unreadable sources have unknown counts.');
   const observed = edits > 0 && postEdits > 0;
+  const localCodex = localCodexMatch(projectRoot);
+  if (['legacy', 'mixed'].includes(localCodex)) {
+    limitations.push('Project-local Codex hooks include legacy edit matchers. Identify the active installation and check for duplicates before changing it.');
+  }
   limitations.push(observed
     ? 'Historical edit and timing records do not establish current hook health.'
     : 'Edit coverage unconfirmed. Check the active runtime hook configuration and run a fresh edit probe.');
@@ -166,6 +189,7 @@ function readDecisionSummary(projectRoot, { now = Date.now() } = {}) {
       edit_events: audit.records === null ? null : edits,
       timing_events: timing.records === null ? null : timings,
       post_edit_events: timing.records === null ? null : postEdits,
+      local_codex: localCodex,
       status: observed ? 'observed' : 'unconfirmed',
     },
     sources, limitations,
@@ -173,4 +197,3 @@ function readDecisionSummary(projectRoot, { now = Date.now() } = {}) {
 }
 
 module.exports = { terminalHandoff, readDecisionSummary };
-

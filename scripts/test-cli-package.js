@@ -128,7 +128,7 @@ assert.equal(help.status, 0, help.stderr);
 for (const command of ['install', 'doctor', 'update', 'rollback', 'uninstall']) {
   assert(help.stdout.includes(command), `root help missing ${command}`);
 }
-for (const command of ['pack', 'journey', 'receipt', 'fork', 'adopt', 'config', 'governance', 'control-plane', 'trial', 'memory', 'operation']) {
+for (const command of ['pack', 'journey', 'receipt', 'fork', 'adopt', 'config', 'governance', 'control-plane', 'trial', 'memory', 'operation', 'accounts', 'work', 'progress']) {
   assert(new RegExp(`\\n  ${command}\\s`).test(help.stdout), `source help lost maintainer command ${command}`);
   assert.equal(invoke([command, '--help']).status, 0, `source command help failed for ${command}`);
 }
@@ -195,6 +195,9 @@ const names = new Set(entries.map((entry) => entry.name));
 for (const required of [
   'package/bin/citadel.js', 'package/core/cli/package-cli.js', 'package/scripts/install.js',
   'package/core/adoption/index.js', 'package/scripts/adopt.js',
+  'package/core/accounts/index.js', 'package/scripts/accounts.js', 'package/docs/ACCOUNTS.md',
+  'package/core/progress/index.js', 'package/scripts/work.js', 'package/docs/PROGRESS.md',
+  'package/core/observations/index.js', 'package/scripts/progress.js', 'package/core/hooks/decision-guidance.js',
   'package/mcp-servers/codebase-memory/index.js',
   'package/skills/unharness/SKILL.md',
   'package/skills/do/SKILL.md', 'package/.planning/_templates/campaign.md',
@@ -257,6 +260,13 @@ if (process.platform !== 'win32') assert(fs.statSync(shim).mode & 0o111, 'instal
 assert(fs.existsSync(installedBin), 'installed Citadel package root must contain the CLI entrypoint');
 const installedSmoke = installedRuntimeSmoke(path.dirname(path.dirname(installedBin)), packRoot);
 assert.deepEqual(installedSmoke.surfaces, ['root-help', 'version']);
+for (const command of ['work', 'progress', 'accounts']) {
+  const args = command === 'accounts' ? [command, '--help'] : [command, 'demo', '--json'];
+  const child = invokeInstalled(path.dirname(path.dirname(installedBin)), args, packRoot);
+  assert.equal(child.status, 0, child.stderr);
+  if (command === 'accounts') assert(child.stdout.includes('pick PROVIDER'));
+  else assert.equal(JSON.parse(child.stdout).demo, true);
+}
 
 for (const directory of [markerRoot, installRoot, autoRoot, uninstallRoot, packRoot]) {
   fs.rmSync(directory, { recursive: true, force: true });
