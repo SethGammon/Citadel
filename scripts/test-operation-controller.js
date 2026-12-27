@@ -511,8 +511,19 @@ const scaleHistory = Array.from({ length: 20000 }, (_, index) => ({
   observed_tools: [],
 }));
 const scaleStarted = Date.now();
-operation.routeOperation({ request: scaleRequest, catalog: scaleCatalog, history: scaleHistory });
+const scaleDecision = operation.routeOperation({ request: scaleRequest, catalog: scaleCatalog, history: scaleHistory });
 assert(Date.now() - scaleStarted < 1500, '20,000-outcome route should stay below 1.5 seconds');
+// Fixed before optimizing validation and field serialization. The same
+// outcomes must keep exactly the same decisions and evidence identities.
+assert.equal(scaleDecision.decision_digest, 'sha256:ec44d7ad5907badd99c6da77ee4489f9659a3c9c96349a662c9c85665d963d71');
+const oddKeys = Object.fromEntries(Array.from({ length: 200 }, (_, i) => ['key"' + i + '\n', { value: i }]));
+const encodedKeys = Object.keys(oddKeys).sort().map(k => JSON.stringify(k) + ':' + JSON.stringify(oddKeys[k]));
+assert.equal(operation.canonical(oddKeys), '{' + encodedKeys.join(',') + '}');
+const missing = { ...scaleHistory[0], extra: true };
+delete missing.duration_ms;
+assert.throws(() => operation.validateHistory([missing]), /fields must exactly match/);
+Object.setPrototypeOf(missing, { duration_ms: 100 });
+assert.throws(() => operation.validateHistory([missing]), /fields must exactly match/);
 
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'citadel-operation-test-'));
 const initialized = path.join(temp, 'initialized');
