@@ -242,7 +242,7 @@ function sanitizeReleasePackage(entries) {
     name: pkg.name,
     version: pkg.version,
     private: true,
-    description: 'Verified Citadel GitHub release artifact and lifecycle CLI',
+    description: 'Citadel lifecycle, project accounts, work checkpoints and development review',
     license: pkg.license,
     bin: pkg.bin,
     scripts: {
@@ -257,6 +257,7 @@ function sanitizeReleasePackage(entries) {
     citadelRelease: {
       channel: 'github-release-trio',
       lifecycleCommands: ['install', 'doctor', 'update', 'rollback', 'uninstall'],
+      projectCommands: ['accounts', 'work', 'progress'],
     },
   };
   const data = Buffer.from(`${JSON.stringify(releasePackage, null, 2)}\n`);
@@ -279,6 +280,9 @@ function sanitizeReleaseCli(entries) {
     '  update       Plan/apply a receipt-owned update',
     '  rollback     Plan/apply a receipt-owned rollback',
     '  uninstall    Plan/apply receipt-owned removal',
+    '  accounts     Manage isolated coding profiles and verify a GitHub actor',
+    '  work         Checkpoint work and review a change of profile',
+    '  progress     Inspect CI and upstream changes, compare outcomes and replay gains',
     '  help         Show this help',
     '',
     'Run citadel <command> --help for command-specific help.',
@@ -1092,12 +1096,12 @@ function sanitizeReleaseInstructions(entries, knownSkillNames) {
           '### Included consumer surface',
           '',
           '- The slim GitHub Release artifact ships `/do`, durable continuation, coordinated work,',
-          '  the five-command lifecycle CLI, and local evidence/state adapters.',
+          '  five lifecycle commands, project accounts, work checkpoints and development review.',
           '- Hook policy enforcement and Codex/Claude projection fixes are included in the',
           '  extracted runtime.',
           '- Update and rollback preserve unowned files and verify target-bound backup receipts.',
           '- Broad Operation Control, Fork, Mission Control, scheduling, and lab command',
-          '  surfaces remain source-only; a dependency subset ships only to support installed workflows.',
+          '  surfaces require the full checkout. The archive contains their shared runtime dependencies.',
           '',
         ].join('\n');
       source = addedSection.test(source)

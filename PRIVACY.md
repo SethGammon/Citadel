@@ -5,6 +5,15 @@ require a Citadel account or send usage reports to the maintainer.
 
 ## What stays on disk
 
+- Account commands keep optional profile bindings and isolated provider
+  directories under `~/.citadel-accounts/`. Native provider files can contain
+  credentials. Keep this directory private. Local work checkpoints, aliases by
+  reference, sampled public metadata, artifact digests and experiment outcomes
+  live under `~/.citadel-progress/`. They outlive a deleted checkout.
+- The local dashboard can show project aliases, checkpoint labels and cached
+  status. Asking to check every profile also makes the other aliases visible
+  in this checkout for 15 minutes. Use neutral names and avoid sharing screenshots.
+
 - Check `.planning/`, `.citadel/`, `.claude/` and `.codex/` before sharing a
   checkout. Plans, handoffs and diagnostics can contain private project details.
 - Cost, hook timing and audit records live under `.planning/telemetry/`.
@@ -13,6 +22,11 @@ require a Citadel account or send usage reports to the maintainer.
   checkout leaves that database in place.
 
 ## When data can leave your machine
+
+- The optional development scan requests fixed public GitHub metadata
+  without credentials. GitHub receives the normal network request and IP address.
+  Profile checks use the native provider clients. They may contact their services.
+  A launched session can read the selected checkout under the provider's policies.
 
 - Your coding agent handles model requests under your account and the
   provider's policies. Project files and tool results can enter its context.

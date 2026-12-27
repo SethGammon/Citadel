@@ -6,6 +6,7 @@
   <meta name="color-scheme" content="dark light" />
   <title>Citadel</title>
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/progress.css" />
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%20width%3D%22512%22%20height%3D%22512%22%20role%3D%22img%22%20aria-labelledby%3D%22title%22%3E%3Ctitle%20id%3D%22title%22%3ECitadel%3C%2Ftitle%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%23102d40%22%2F%3E%3Cg%20transform%3D%22translate(47%2050)%20scale(9.5)%22%20fill%3D%22%23fffbef%22%3E%3Cpath%20fill%3D%22%23ff7c3c%22%20d%3D%22M21%201h2v1c4-2%208%203%2013%200-5%209-9%202-13%205v6h-2z%22%2F%3E%3Cpath%20d%3D%22M22%208%2015%2019h14zm-6%2012h12v22h-3v-9a3%203%200%200%200-6%200v9h-3zM2%2015h3v3h2v-3h3v3h2v-3h2v7H2zm1%208h11v18L3%2037zm27-8h3v3h2v-3h3v3h2v-3h2v7H30zm0%208h11v14l-11%204z%22%2F%3E%3Cpath%20d%3D%22M8%2027v5m28-5v5M22%2022v4%22%20stroke%3D%22%23102d40%22%20stroke-width%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
 </head>
@@ -23,6 +24,8 @@
 
       <nav class="nav" id="nav">
         <a href="#/overview" data-panel="overview">Needs You <span class="nav-count" id="count-needs"></span></a>
+        <a href="#/progress" data-panel="progress">Progress</a>
+        <a href="#/accounts" data-panel="accounts">Accounts</a>
         <a href="#/campaigns" data-panel="campaigns">Campaigns <span class="nav-count" id="count-campaigns"></span></a>
         <a href="#/fleet" data-panel="fleet">Fleet <span class="nav-count" id="count-fleet"></span></a>
         <a href="#/forks" data-panel="forks">Forks <span class="nav-count" id="count-forks"></span></a>
@@ -32,6 +35,7 @@
         <a href="#/handoffs" data-panel="handoffs">Handoffs</a>
         <a href="#/activation" data-panel="activation">Activation</a>
       </nav>
+      <select id="mobile-panel" aria-label="Dashboard panel"></select>
 
       <div class="sidebar-foot">
         <div class="health-line" id="health-line">
@@ -59,6 +63,7 @@
       <p><kbd>j</kbd> / <kbd>k</kbd> move through Needs You. <kbd>Enter</kbd> opens evidence. <kbd>Esc</kbd> closes a confirmation. <kbd>?</kbd> closes this help.</p>
     </div>
   </div>
+  <script src="/progress.js"></script>
   <script src="/app.js"></script>
 </body>
 </html>

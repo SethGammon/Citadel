@@ -35,6 +35,9 @@ Commands:
   trial        Operate the local-only Real User Proof v2 instrument
   memory       Preserve durable Citadel knowledge across disposable clones
   operation    Plan, run, explain, or verify a constrained execution path
+  accounts     Manage isolated coding profiles and verify a GitHub actor
+  work         Checkpoint work and review a change of profile
+  progress     Inspect CI and upstream changes, compare outcomes and replay gains
   help         Show this help
 
 Run citadel <command> --help for command-specific help.
@@ -373,6 +376,9 @@ function main(argv = process.argv.slice(2), options = {}) {
   if (command === 'trial') return child('product-proof-trial.js', args, { ...context, json: true });
   if (command === 'memory') return child('repository-memory.js', args, { ...context, json: has(args, '--json') });
   if (command === 'operation') return child('operation.js', args, { ...context, json: has(args, '--json') });
+  if (command === 'accounts') return child('accounts.js', args, { ...context, json: has(args, '--json') });
+  if (command === 'work') return child('work.js', args, { ...context, json: has(args, '--json') });
+  if (command === 'progress') return child('progress.js', args, { ...context, json: has(args, '--json') });
   const error = new Error(`unknown command: ${command}`);
   error.code = CODE.COMMAND_FAILED;
   error.exitCode = EXIT.USAGE;

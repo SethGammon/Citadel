@@ -88,6 +88,14 @@ function runNode(root, args, options = {}) {
 }
 
 function reapOwnedScripts(entries) {
+  // A completed CLI usually leaves a PID file for a process that is
+  // already gone. Avoid starting PowerShell just to confirm an ESRCH.
+  // Live PIDs still require all ownership and held-handle checks below.
+  if (process.platform === 'win32') entries = entries.filter(([pid, owner]) => {
+    if (alive(pid)) return true;
+    owner.exited = true;
+    return false;
+  });
   if (!entries.length) return;
   if (process.platform === 'win32') {
     // Hold the verified process handle through Kill/WaitForExit. A stale PID or

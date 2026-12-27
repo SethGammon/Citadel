@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.5.0 - 2026-12-27
+
+### Project accounts and development review
+
+- Select isolated Codex and Claude profiles per checkout. Pin the GitHub actor independently and verify the selected identity before launching a session.
+- Save account-bound work checkpoints, review a handoff and reconcile pending external actions before resuming.
+- Review first-attempt CI outcomes and pinned upstream changes on demand. Compare paired results with checked artifacts or signed receipts, then verify the gain on ten later jobs.
+- Run the account, work and progress commands from the verified archive or tagged checkout. The full checkout also includes the Progress and Accounts panels in Mission Control.
+
+### Fixed
+
+- Give the owner a verification path when policy blocks an action and stop repeating approval requests.
+- Reduce validation overhead for large routing decisions while preserving their evidence digests.
+- Distinguish unknown overview data from an empty queue. Avoid redundant cleanup checks in Windows tests and wait for the child process in the timeout fixture.
+
+### Acknowledgements
+
+The isolated profile design draws on [T3 Code](https://github.com/pingdotgg/t3code).
+The [reference guide](docs/DEVELOPMENT_SOURCES.md) credits the projects and links to the exact revisions reviewed.
+
 ## 1.4.6 - 2026-12-27
 
 ### Fixed

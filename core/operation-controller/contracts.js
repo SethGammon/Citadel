@@ -12,9 +12,23 @@ const ID_PATTERN = /^[a-z0-9][a-z0-9._:-]{0,127}$/;
 const RUNTIME_SETTING_FIELDS = Object.freeze(['reasoning_effort', 'service_tier']);
 
 function canonical(value) {
-  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
+  // A large outcome history repeats the same field names thousands of
+  // times. Reuse only the escaped keys within this call, never values.
+  const names = new Map();
+  return encode(value, names);
+}
+
+function encode(value, names) {
+  if (Array.isArray(value)) return `[${value.map(item => encode(item, names)).join(',')}]`;
   if (value && typeof value === 'object') {
-    return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${canonical(value[key])}`).join(',')}}`;
+    return `{${Object.keys(value).sort().map((key) => {
+      let quoted = names.get(key);
+      if (quoted === undefined) {
+        quoted = JSON.stringify(key);
+        if (names.size < 128) names.set(key, quoted);
+      }
+      return `${quoted}:${encode(value[key], names)}`;
+    }).join(',')}}`;
   }
   return JSON.stringify(value);
 }
@@ -30,10 +44,11 @@ function object(value, name) {
 
 function exact(value, fields, name) {
   object(value, name);
-  const actual = Object.keys(value).sort();
-  const expected = [...fields].sort();
-  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-    throw new TypeError(`${name} fields must exactly match: ${expected.join(', ')}`);
+  const actual = Object.keys(value);
+  // Object.keys is unique. Equal length plus membership proves equality
+  // for these small field lists without sorting and serializing both.
+  if (actual.length !== fields.length || actual.some(key => !fields.includes(key))) {
+    throw new TypeError(`${name} fields must exactly match: ${[...fields].sort().join(', ')}`);
   }
   return value;
 }

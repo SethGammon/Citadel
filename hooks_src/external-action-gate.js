@@ -5,10 +5,10 @@
  *
  * Uses the First-Encounter Consent pattern to handle external actions.
  *
- * Three tiers:
+ * Outcomes:
  *   SECRETS - Always blocked. Reading or writing .env files via Bash.
  *   INVARIANT - Always blocked and non-configurable (P-001, P-004).
- *   HARD    - Always blocked per-action. Irreversible by default (merge, close,
+ *   HARD    - Always blocked by the hook. Irreversible by default (merge, close,
  *             delete, release, fork). Configurable via policy.externalActions.hard.
  *   SOFT    - Governed by consent preference. Empty by default; teams can opt
  *             reversible actions into consent via policy.externalActions.soft.
@@ -17,7 +17,7 @@
  *
  * Policy overrides (harness.json):
  *   policy.externalActions.protectedBranches - branches that can never be deleted
- *   policy.externalActions.hard  - labels that are always per-action confirmed
+ *   policy.externalActions.hard  - labels that cannot use consent grants
  *   policy.externalActions.soft  - labels governed by consent preference
  *
  * When a label appears in both hard[] and soft[], hard wins.
@@ -32,6 +32,7 @@
 const fs = require('fs');
 const path = require('path');
 const health = require('./harness-health-util');
+const { terminalHandoff } = require('../core/hooks/decision-guidance');
 const {
   detectExternalAction,
   readExternalActionPolicy,
@@ -56,10 +57,10 @@ function hookOutput(hookName, action, message, data = {}) {
   }
 }
 
-function failClosed(reason, error) {
-  const detail = error?.message || String(error || reason);
+function failClosed(reason) {
   try {
-    health.logBlock('external-action-gate', reason, detail.slice(0, 200));
+    // Parse errors can include fragments of the command or local policy.
+    health.logBlock('external-action-gate', reason, reason);
   } catch { /* best effort only */ }
   hookOutput(
     'external-action-gate',
@@ -89,8 +90,8 @@ function main() {
   process.stdin.on('end', () => {
     try {
       run(input);
-    } catch (error) {
-      failClosed('runtime-failure', error);
+    } catch {
+      failClosed('runtime-failure');
     }
   });
 }
@@ -99,26 +100,26 @@ function run(input) {
   let event;
   try {
     event = JSON.parse(input);
-  } catch (error) {
-    failClosed('parse-failure', error);
+  } catch {
+    failClosed('parse-failure');
   }
 
   if (!event || typeof event !== 'object' || Array.isArray(event)) {
-    failClosed('invalid-input', new TypeError('hook input must be an object'));
+    failClosed('invalid-input');
   }
 
   if (typeof event.tool_name !== 'string' || !event.tool_name) {
-    failClosed('invalid-input', new TypeError('tool_name must be a non-empty string'));
+    failClosed('invalid-input');
   }
 
   if (event.tool_name !== 'Bash') process.exit(0);
 
   if (!event.tool_input || typeof event.tool_input !== 'object' || Array.isArray(event.tool_input)) {
-    failClosed('invalid-input', new TypeError('Bash tool_input must be an object'));
+    failClosed('invalid-input');
   }
   const command = event.tool_input.command;
   if (typeof command !== 'string' || !command.trim()) {
-    failClosed('invalid-input', new TypeError('Bash command must be a non-empty string'));
+    failClosed('invalid-input');
   }
 
   const policy = readGatePolicy();
@@ -127,21 +128,20 @@ function run(input) {
   if (!action) process.exit(0);
 
   if (action.kind === 'invariant') {
-    health.logBlock('external-action-gate', 'blocked-invariant', `${action.label}: ${command.slice(0, 200)}`);
+    health.logBlock('external-action-gate', 'blocked-invariant', action.rule);
     hookOutput(
       'external-action-gate',
       'blocked',
       `[Citadel] Blocked: constitutional invariant ${action.rule}\n` +
-      `Command: ${command.slice(0, 200)}\n\n` +
       `${action.label} is a deterministic, non-configurable safety rule. ` +
-      `Change the command before retrying.\n`,
-      { label: action.label, rule: action.rule, tier: action.tier }
+      `Do not retry. Leave the operation blocked.\n`,
+      { label: action.label, rule: action.rule, tier: action.tier, retry: false, chat_approval: false }
     );
     process.exit(2);
   }
 
   if (action.kind === 'secret') {
-    health.logBlock('external-action-gate', 'blocked', `${action.label}: ${command.slice(0, 200)}`);
+    health.logBlock('external-action-gate', 'blocked', action.label);
     hookOutput(
       'external-action-gate',
       'blocked',
@@ -149,20 +149,18 @@ function run(input) {
       (action.label.includes('secrets write')
         ? `Writing .env files via Bash is always blocked. Template files ending in .example, .sample, or .template are allowed.\n`
         : `Reading .env files and credentials is always blocked.\n`),
-      { label: action.label, tier: action.tier }
+      { label: action.label, tier: action.tier, retry: false, chat_approval: false }
     );
     process.exit(2);
   }
 
   if (action.kind === 'protected-branch') {
-    health.logBlock('external-action-gate', 'blocked', `delete protected branch ${action.branch}: ${command.slice(0, 200)}`);
+    health.logBlock('external-action-gate', 'blocked', 'protected branch');
     hookOutput(
       'external-action-gate',
       'blocked',
-      `[Citadel] Blocked: protected branch: "${action.branch}"\n` +
-      `This branch is configured as protected in harness.json and cannot be deleted.\n` +
-      `To unprotect it, remove it from policy.externalActions.protectedBranches.\n`,
-      { label: action.label, tier: action.tier }
+      `[Citadel] Blocked: protected branch. Deletion is prohibited. Do not retry or remove protections.\n`,
+      { label: 'protected branch', tier: action.tier, retry: false, chat_approval: false }
     );
     process.exit(2);
   }
@@ -170,16 +168,9 @@ function run(input) {
   if (action.tier === 'allow') process.exit(0);
 
   if (action.tier === 'hard') {
-    health.logBlock('external-action-gate', 'blocked', `${action.label}: ${command.slice(0, 200)}`);
-    hookOutput(
-      'external-action-gate',
-      'blocked',
-      `[Citadel] Approval required — irreversible action: "${action.label}"\n` +
-      `Command: ${command.slice(0, 200)}\n\n` +
-      `This action cannot be undone. Please review the exact command above and explicitly\n` +
-      `confirm with the user before proceeding. Do not retry until confirmed.\n`,
-      { label: action.label, tier: action.tier }
-    );
+    const handoff = terminalHandoff(action.label);
+    health.logBlock('external-action-gate', 'blocked', handoff.data.label);
+    hookOutput('external-action-gate', 'blocked', handoff.message, handoff.data);
     process.exit(2);
   }
 

@@ -31,7 +31,7 @@ non-draft GitHub Release. `v1.3.0` is an immutable failed release tag with no
 GitHub Release and must not be installed. The `1.2.0` source milestone was
 never tagged or published.
 
-Examples below use `v1.4.6`. They are not evidence of publication: before a
+Examples below use `v1.5.0`. They are not evidence of publication: before a
 consumer install or update, confirm that the tag has a non-draft Release with
 the complete verified assets.
 
@@ -40,7 +40,9 @@ the complete verified assets.
 `release-files.json` is the committed release allowlist. A path not selected by
 that policy is not shipped. The policy retains the package CLI, runtime
 adapters, installers, governed adoption, update, rollback, uninstall, hooks,
-selected skills and agents, two MCP servers, schemas, templates, and product documentation. It
+selected skills and agents, two MCP servers, schemas, templates, and product documentation.
+The [release CLI](CLI.md) includes project accounts, work checkpoints and development review.
+The Mission Control web server is available in the full tagged checkout. The archive
 excludes benchmark corpora, research and grant material, site media,
 screenshots, test programs, compatibility fixtures, and maintainer-only
 instrumentation.
@@ -66,10 +68,10 @@ of `refs/tags/v*`. Once the source and all version manifests are ready, the
 release tag must exactly match the package version. For example:
 
 ```sh
-TAG=v1.4.6
+TAG=v1.5.0
 node scripts/release-package.js --ref "$TAG" --dry-run --verify-reproducible
 node scripts/release-package.js --ref "$TAG" --output-dir dist/release --verify-reproducible
-node scripts/release-verify.js "dist/release/citadel-$TAG.tar.gz" --ref "$TAG" --version 1.4.6
+node scripts/release-verify.js "dist/release/citadel-$TAG.tar.gz" --ref "$TAG" --version 1.5.0
 ```
 
 A pushed `v*` tag runs the same strict and reproducibility checks on Node 22 and
@@ -89,8 +91,8 @@ Download the complete trio from the GitHub Release. From a trusted Citadel
 checkout, verify the archive's offline integrity and internal manifest consistency:
 
 ```sh
-node scripts/release-verify.js /path/to/citadel-v1.4.6.tar.gz \
-  --ref v1.4.6 --version 1.4.6
+node scripts/release-verify.js /path/to/citadel-v1.5.0.tar.gz \
+  --ref v1.5.0 --version 1.5.0
 ```
 
 This offline check proves that the archive, checksum sidecar, embedded manifest,
@@ -102,9 +104,9 @@ for authenticated build provenance. See [GitHub's artifact-attestation guide](ht
 When online, independently verify GitHub's signed build provenance:
 
 ```sh
-gh attestation verify /path/to/citadel-v1.4.6.tar.gz -R SethGammon/Citadel
-gh attestation verify /path/to/citadel-v1.4.6.tar.gz.manifest.json -R SethGammon/Citadel
-gh attestation verify /path/to/citadel-v1.4.6.tar.gz.sha256 -R SethGammon/Citadel
+gh attestation verify /path/to/citadel-v1.5.0.tar.gz -R SethGammon/Citadel
+gh attestation verify /path/to/citadel-v1.5.0.tar.gz.manifest.json -R SethGammon/Citadel
+gh attestation verify /path/to/citadel-v1.5.0.tar.gz.sha256 -R SethGammon/Citadel
 ```
 
 The archive, sidecar, external manifest, embedded manifest, GitHub asset digest,
@@ -117,14 +119,14 @@ Point the updater at a standalone Citadel installation, not at a target project
 that Citadel manages. The default command is a read-only plan:
 
 ```sh
-node scripts/update.js --archive /path/to/citadel-v1.4.6.tar.gz --target /path/to/Citadel
+node scripts/update.js --archive /path/to/citadel-v1.5.0.tar.gz --target /path/to/Citadel
 ```
 
 After reviewing the verified source, backup path, and rollback command, apply it
 explicitly:
 
 ```sh
-node scripts/update.js --archive /path/to/citadel-v1.4.6.tar.gz --target /path/to/Citadel --apply
+node scripts/update.js --archive /path/to/citadel-v1.5.0.tar.gz --target /path/to/Citadel --apply
 ```
 
 The updater preserves `.git/` and `.planning/`, creates a backup beside the

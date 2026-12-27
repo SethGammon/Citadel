@@ -90,6 +90,11 @@ const releaseFiles = new Set([
   'SECURITY.md',
   'PRIVACY.md',
   'CHANGELOG.md',
+  'docs/ACCOUNTS.md',
+  'docs/PROGRESS.md',
+  'docs/DEVELOPMENT_SOURCES.md',
+  'docs/DECISION_GUIDANCE.md',
+  'core/observations/sources.js',
   'docs/CLI.md',
   'docs/RELEASES.md',
   'docs/ROUTING_PREVIEW.md',
@@ -107,6 +112,9 @@ const shippedDocs = [
   ['docs/ROUTING_PREVIEW.md', ROUTING],
   ['docs/ARCHITECTURE.md', ARCHITECTURE],
   ['docs/RELEASES.md', RELEASES],
+  ...['ACCOUNTS', 'PROGRESS', 'DEVELOPMENT_SOURCES', 'DECISION_GUIDANCE'].map((name) => [
+    'docs/' + name + '.md', fs.readFileSync(path.join(ROOT, 'docs', name + '.md'), 'utf8'),
+  ]),
 ];
 assert.match(README, /\[Evaluator start here\]\(docs\/grants\/EVALUATOR_START_HERE\.md\)/, 'source README must retain its maintainer proof entry point');
 assert.doesNotMatch(RELEASE_README, /### Source-only proof program|docs\/grants\/EVALUATOR_START_HERE\.md/, 'release README leaked source-only proof instructions');
@@ -130,12 +138,12 @@ for (const [, src] of README.matchAll(/src="(assets\/[^"]+)"/g)) {
 }
 
 const cliHelp = childProcess.execFileSync(process.execPath, [path.join(ROOT, 'bin', 'citadel.js'), '--help'], { encoding: 'utf8' });
-const stableCommands = new Set(['install', 'doctor', 'update', 'rollback', 'uninstall']);
+const stableCommands = new Set(['install', 'doctor', 'update', 'rollback', 'uninstall', 'accounts', 'work', 'progress']);
 for (const command of stableCommands) {
   assert(new RegExp(`^  ${command}\\b`, 'm').test(cliHelp), `release CLI help missing documented command ${command}`);
 }
 const documentedCommands = new Set();
-for (const document of [README, INSTALL, CLI, PRIVACY, SECURITY]) {
+for (const document of [README, ...shippedDocs.map(([, source]) => source)]) {
   for (const match of document.matchAll(/\bcitadel\s+([a-z][a-z0-9-]*)/g)) documentedCommands.add(match[1]);
   for (const match of document.matchAll(/bin[\\/]citadel\.js["']?\s+([a-z][a-z0-9-]*)/g)) documentedCommands.add(match[1]);
 }
