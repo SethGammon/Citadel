@@ -46,16 +46,27 @@ function getPricing(model) {
   return PRICING[normalizeModel(model)] || PRICING._default;
 }
 
+// The folder name Claude Code uses under projects/: the resolved working directory
+// with every non-alphanumeric character replaced by "-".
+// https://code.claude.com/docs/en/sessions#where-transcripts-are-stored
 function getProjectSlug() {
-  const projectDir = process.env.CLAUDE_PROJECT_DIR || process.cwd();
-  const normalized = projectDir.replace(/\\/g, '/');
-  return normalized.replace(/^\//, '').replace(/:/g, '-').replace(/\//g, '-');
+  let projectDir = process.env.CLAUDE_PROJECT_DIR || process.cwd();
+  try { projectDir = fs.realpathSync(projectDir); } catch {}
+  // macOS can report decomposed (NFD) names; Claude Code composes them first.
+  if (process.platform === 'darwin') projectDir = projectDir.normalize('NFC');
+  const slug = projectDir.replace(/[^a-zA-Z0-9]/g, '-');
+  if (slug.length <= 200) return slug;
+  // Longer names are cut to 200 characters plus a hash of the full path, computed
+  // as in the Claude Agent SDK.
+  let hash = 0;
+  for (let i = 0; i < projectDir.length; i++) hash = (hash * 31 + projectDir.charCodeAt(i)) | 0;
+  return `${slug.slice(0, 200)}-${Math.abs(hash).toString(36)}`;
 }
 
 function getSessionsDir() {
   const home = process.env.HOME || process.env.USERPROFILE || '';
-  const slug = getProjectSlug();
-  return path.join(home, '.claude', 'projects', slug);
+  const configDir = process.env.CLAUDE_CONFIG_DIR || path.join(home, '.claude');
+  return path.join(configDir, 'projects', getProjectSlug());
 }
 
 function listSessionIds(sessionsDir) {
@@ -66,7 +77,7 @@ function listSessionIds(sessionsDir) {
     .sort();
 }
 
-function parseTokensFromFile(filePath) {
+function parseTokensFromFile(filePath, counted = new Set()) {
   if (!fs.existsSync(filePath)) return null;
 
   const totals = {
@@ -82,6 +93,10 @@ function parseTokensFromFile(filePath) {
 
   const content = fs.readFileSync(filePath, 'utf8');
   const lines = content.split('\n');
+  // Claude Code writes one line per content block, each repeating the message's usage.
+  // Early lines can hold a placeholder output count, so the last line of a message wins.
+  // https://code.claude.com/docs/en/agent-sdk/cost-tracking
+  const messages = new Map();
 
   for (const line of lines) {
     if (!line.trim()) continue;
@@ -95,14 +110,12 @@ function parseTokensFromFile(filePath) {
     const usage = entry.message?.usage;
     if (!usage) continue;
 
-    totals.input_tokens += usage.input_tokens || 0;
-    totals.output_tokens += usage.output_tokens || 0;
-    totals.cache_creation_input_tokens += usage.cache_creation_input_tokens || 0;
-    totals.cache_read_input_tokens += usage.cache_read_input_tokens || 0;
-    totals.messages++;
-
-    const model = entry.message?.model || 'unknown';
-    totals.models[model] = (totals.models[model] || 0) + 1;
+    const { id } = entry.message;
+    // Without a request ID, also compare the input counts: some gateways reuse message IDs.
+    const key = id
+      ? `${id} ${entry.requestId || [usage.input_tokens, usage.cache_creation_input_tokens, usage.cache_read_input_tokens]}`
+      : messages.size;
+    messages.set(key, entry);
 
     if (entry.timestamp) {
       if (!totals.first_timestamp || entry.timestamp < totals.first_timestamp) {
@@ -114,13 +127,29 @@ function parseTokensFromFile(filePath) {
     }
   }
 
+  for (const [key, { requestId, message }] of messages) {
+    // A subagent transcript can start with a copy of the parent's response.
+    if (requestId) {
+      if (counted.has(key)) continue;
+      counted.add(key);
+    }
+    const { usage, model = 'unknown' } = message;
+    totals.input_tokens += usage.input_tokens || 0;
+    totals.output_tokens += usage.output_tokens || 0;
+    totals.cache_creation_input_tokens += usage.cache_creation_input_tokens || 0;
+    totals.cache_read_input_tokens += usage.cache_read_input_tokens || 0;
+    totals.messages++;
+    totals.models[model] = (totals.models[model] || 0) + 1;
+  }
+
   return totals.messages > 0 ? totals : null;
 }
 
 function readSessionTokens(sessionId, sessionsDir) {
   const dir = sessionsDir || getSessionsDir();
   const mainFile = path.join(dir, `${sessionId}.jsonl`);
-  const main = parseTokensFromFile(mainFile);
+  const counted = new Set();
+  const main = parseTokensFromFile(mainFile, counted);
   if (!main) return null;
 
   const subagentDir = path.join(dir, sessionId, 'subagents');
@@ -128,7 +157,7 @@ function readSessionTokens(sessionId, sessionsDir) {
   if (fs.existsSync(subagentDir)) {
     const files = fs.readdirSync(subagentDir).filter((fileName) => fileName.endsWith('.jsonl'));
     for (const fileName of files) {
-      const tokens = parseTokensFromFile(path.join(subagentDir, fileName));
+      const tokens = parseTokensFromFile(path.join(subagentDir, fileName), counted);
       if (!tokens) continue;
       subagents.push({
         agentId: fileName.replace('.jsonl', ''),
