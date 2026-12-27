@@ -11,6 +11,7 @@ const zlib = require('zlib');
 const { execFileSync, spawnSync } = require('child_process');
 const { buildRelease, sanitizeReleaseInstructions, sha256 } = require('./release-package');
 const { parseTar, verifyRelease } = require('./release-verify');
+const { SOURCES } = require('../core/observations/sources');
 
 const ROOT = path.resolve(__dirname, '..');
 const SOURCE_VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
@@ -562,7 +563,17 @@ try {
     assert(runbookAnchors.get(runbook).has(anchor), `${relative} references missing release runbook anchor ${runbook}#${anchor}`);
   };
   for (const relative of [...productPaths].filter((item) => /\.(?:c?js|mjs|json|md|html?|svg|txt)$/i.test(item))) {
-    const content = fs.readFileSync(path.join(productRoot, ...relative.split('/')), 'utf8');
+    let content = fs.readFileSync(path.join(productRoot, ...relative.split('/')), 'utf8');
+    // The catalog names files in other repositories. Match each exact remote
+    // reference once, then check every remaining local runbook as usual.
+    if (relative === 'core/observations/sources.js' || relative === 'docs/DEVELOPMENT_SOURCES.md') {
+      for (const src of SOURCES) {
+        const remote = relative.endsWith('.js') ? `path: '${src.path}'`
+          : `https://github.com/${src.repo}/blob/${src.pin}/${src.path}`;
+        assert(content.includes(remote), `${relative} missing pinned reference for ${src.id}`);
+        content = content.replace(remote, '');
+      }
+    }
     for (const match of content.matchAll(/\b(docs\/[A-Za-z0-9._/-]+\.md)(#[A-Za-z0-9_-]+)?/g)) {
       assertRunbookReference(relative, match);
     }
@@ -977,9 +988,27 @@ try {
   ]);
   assert.deepEqual(releasePackage.citadelRelease.lifecycleCommands, ['install', 'doctor', 'update', 'rollback', 'uninstall']);
   const projectedCli = fs.readFileSync(path.join(productRoot, 'core/cli/package-cli.js'), 'utf8');
-  for (const command of ['accounts', 'work', 'progress']) {
-    assert(!projectedCli.includes("command === '" + command + "'"), 'source-only dispatch in stable archive');
-    assert(!productPaths.has('scripts/' + command + '.js'), 'source-only development tooling in stable archive');
+  assert.deepEqual(releasePackage.citadelRelease.projectCommands, ['accounts', 'work', 'progress']);
+  assert.deepEqual([...cliCommands].sort(), [...releasePackage.citadelRelease.lifecycleCommands,
+    ...releasePackage.citadelRelease.projectCommands, 'help'].sort());
+  for (const command of releasePackage.citadelRelease.projectCommands) {
+    assert(productPaths.has('scripts/' + command + '.js'), 'archive must ship ' + command);
+    const help = execFileSync(process.execPath, [productBin, command, '--help'], { cwd: productRoot, encoding: 'utf8' });
+    assert(help.includes('citadel ' + command), command + ' must expose its own help in the archive');
+  }
+  for (const command of ['progress', 'work']) {
+    const sample = JSON.parse(execFileSync(process.execPath, [productBin, command, 'demo', '--json'],
+      { cwd: productRoot, encoding: 'utf8' }));
+    assert.equal(sample.demo, true);
+    assert(command === 'progress' ? sample.trials.length > 0 : sample.jobs.length > 0);
+  }
+  for (const command of ['pack', 'journey', 'receipt', 'fork', 'adopt', 'config', 'governance',
+    'control-plane', 'trial', 'memory', 'operation']) {
+    assert(!projectedCli.includes("command === '" + command + "'"), 'unexpected archive dispatch for ' + command);
+  }
+  assert(!productPaths.has('scripts/dashboard-server.js'), 'web server is only distributed with the full checkout');
+  for (const guide of ['ACCOUNTS', 'PROGRESS', 'DEVELOPMENT_SOURCES', 'DECISION_GUIDANCE']) {
+    assert(productPaths.has('docs/' + guide + '.md'), 'archive must include ' + guide);
   }
   assert(productPaths.has('core/hooks/decision-guidance.js'), 'shipped action gate needs its guidance module');
   for (const [name, command] of Object.entries(releasePackage.scripts)) {

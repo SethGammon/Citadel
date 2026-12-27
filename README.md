@@ -77,7 +77,7 @@ Run the inspector from the full Git checkout. The slim release archive omits it.
 ## Install
 
 Use Node.js 22+ and run the commands for your agent from your Git repository.
-Both paths pin [v1.4.6](https://github.com/SethGammon/Citadel/releases/tag/v1.4.6).
+Both paths pin [v1.5.0](https://github.com/SethGammon/Citadel/releases/tag/v1.5.0).
 Reserve floating `main` for development.
 
 **Native plugin marketplaces · No npm package · [Removal instructions](INSTALL.md#update-rollback-restore-and-leave)**
@@ -85,7 +85,7 @@ Reserve floating `main` for development.
 ### OpenAI Codex
 
 ```bash
-codex plugin marketplace add SethGammon/Citadel --ref v1.4.6
+codex plugin marketplace add SethGammon/Citadel --ref v1.5.0
 codex plugin add citadel@citadel-local
 ```
 
@@ -94,7 +94,7 @@ Start a new Codex task and review Citadel's hooks through `/hooks`.
 ### Claude Code
 
 ```bash
-claude plugin marketplace add SethGammon/Citadel@v1.4.6 --scope local
+claude plugin marketplace add SethGammon/Citadel@v1.5.0 --scope local
 claude plugin install citadel@citadel-local --scope local
 ```
 
@@ -114,7 +114,7 @@ adds one /do entry point, repository-local state that survives sessions,
 guarded multi-step workflows, and reviewable evidence with explicit Needs You
 and Resume boundaries.
 
-Install Citadel v1.4.6 from https://github.com/SethGammon/Citadel using this
+Install Citadel v1.5.0 from https://github.com/SethGammon/Citadel using this
 runtime's native plugin marketplace, then enable it for this repository. Use
 project-local defaults and preserve removal evidence for every change. Do not clone main or change shared
 configuration, sandbox settings, permissions, or user-wide settings without
@@ -229,7 +229,7 @@ not tell whether the action had taken effect.
 timeout pair reversed the result. The [research notes](https://sethgammon.github.io/Citadel/research.html)
 include both successful and failed experiments.
 
-### Source-only proof program
+### Project accounts and development review
 
 **Improve Citadel on real work.** [Development review](docs/PROGRESS.md)
 separates first-attempt CI results from recoveries, tracks a small set of
@@ -237,13 +237,21 @@ upstream references and measures active human time per verified result.
 [Project profiles](docs/ACCOUNTS.md) keep coding logins separate and let you
 review a checkpoint before changing its owner.
 
-Try both offline from the source checkout. The sample uses fictional profiles
-and results. Open Mission Control at `http://127.0.0.1:4180/#/progress/demo`
-after starting the server.
+Try both offline from the verified archive or the tagged checkout. The
+samples use fictional profiles and results. Use `progress review` to
+read your local results and `progress scan` to refresh public GitHub data.
 
 ```sh
-node scripts/progress.js demo
-node scripts/work.js demo
+node bin/citadel.js progress demo
+node bin/citadel.js work demo
+```
+
+### Source-only proof program
+
+The full checkout includes the web dashboard. After starting the server,
+open Mission Control at `http://127.0.0.1:4180/#/progress/demo`.
+
+```sh
 node scripts/dashboard-server.js
 ```
 

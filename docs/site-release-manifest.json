@@ -250,7 +250,7 @@
     {
       "path": "index.html",
       "bytes": 70854,
-      "digest": "sha256:443874598bdcae298c27e2f28eea299a328ff46d4bc8b2dd0bad0491178dab63"
+      "digest": "sha256:441d7cc0fafa9bdd526753b80b0f9cdb635fc59356ea3b251e344d8f4918f08f"
     },
     {
       "path": "operation-control.html",
@@ -298,5 +298,5 @@
       "digest": "sha256:cb69ad27feed59280134a7190bafac9431a3f8b7cd88406098a86b53a8fd72d6"
     }
   ],
-  "source_digest": "sha256:c585add93c50e185efea8e5fa16849c2099b9217467ad3fa3f261dd368a00ced"
+  "source_digest": "sha256:b6717ed37ac82385fad46eb72af7aaaa4f21b1601c52007c667df9acc74e8228"
 }

@@ -5,7 +5,7 @@ require a Citadel account or send usage reports to the maintainer.
 
 ## What stays on disk
 
-- Source checkout tools keep optional profile bindings and isolated provider
+- Account commands keep optional profile bindings and isolated provider
   directories under `~/.citadel-accounts/`. Native provider files can contain
   credentials. Keep this directory private. Local work checkpoints, aliases by
   reference, sampled public metadata, artifact digests and experiment outcomes
@@ -23,7 +23,7 @@ require a Citadel account or send usage reports to the maintainer.
 
 ## When data can leave your machine
 
-- The optional source development scan requests fixed public GitHub metadata
+- The optional development scan requests fixed public GitHub metadata
   without credentials. GitHub receives the normal network request and IP address.
   Profile checks use the native provider clients. They may contact their services.
   A launched session can read the selected checkout under the provider's policies.

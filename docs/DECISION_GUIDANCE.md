@@ -47,7 +47,7 @@ for soft consent retain their existing grant flow.
 
 ## Read local evidence
 
-From a source checkout, run the following command in the project root.
+From the verified archive or a trusted checkout, run the following command in the project root.
 
 ```sh
 node -e "console.log(require('./core/hooks/decision-guidance').readDecisionSummary(process.cwd()))"
@@ -87,7 +87,7 @@ appear in the sampled window. The records may come from different runs.
 A shell-only audit leaves coverage `unconfirmed`. Neither status certifies
 that the current runtime has installed and enabled its hooks.
 
-To check the adapter in isolation, run `node scripts/test-decision-guidance.js`.
+To check the adapter in isolation, use the [decision guidance test](https://github.com/SethGammon/Citadel/blob/main/scripts/test-decision-guidance.js) in a full source checkout.
 It projects a synthetic Codex `apply_patch` through governance and post-edit
 in a disposable directory. To check an active installation, inspect the
 runtime's configured matchers, then compare fresh audit and timing counts

@@ -10,7 +10,7 @@ The root npm package is private because the unscoped `citadel` namespace is not
 owned by this project. Do not use `npm install citadel`, `npx citadel`, or a
 registry tarball as a Citadel installation source.
 
-The stable archive intentionally exposes a small package CLI:
+The stable archive includes five lifecycle commands and three project commands.
 
 ```text
 install
@@ -18,12 +18,24 @@ doctor
 update
 rollback
 uninstall
+accounts
+work
+progress
 ```
 
 Set `CITADEL_ROOT` to the absolute path of the verified, extracted release.
 Run `node "$CITADEL_ROOT/bin/citadel.js" --help` to see the commands for
 that archive. Running the same command from a full source checkout lists
 additional developer commands.
+
+Use [project accounts](ACCOUNTS.md) to choose the identity for a checkout
+and review a handoff. Use [development review](PROGRESS.md) to compare
+verified outcomes. Both demos run offline without starting a coding agent.
+
+```sh
+node "$CITADEL_ROOT/bin/citadel.js" work demo
+node "$CITADEL_ROOT/bin/citadel.js" progress demo
+```
 
 The examples below use a POSIX shell from the target project. Run each
 `plan` command separately. Review the changes, then replace `TOKEN` in the

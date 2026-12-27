@@ -6,7 +6,8 @@ select anything. Switching projects never changes the global login.
 
 ## Start a session
 
-From the source checkout, substitute `node bin/citadel.js` for `citadel`.
+From the verified archive or a tagged checkout, substitute
+`node bin/citadel.js` for `citadel`.
 Use the absolute script path and `--project-root PATH` for another checkout.
 Run these in your own terminal. Use short public-safe aliases
 such as `work` or `personal`. Choose a lowercase letter first, followed by
@@ -181,8 +182,8 @@ checkpoint is a local summary of the job id, owner, revision, changed-file
 count, effect and next step. Starting a provider does not mean the work
 passed. Verify outputs and save any new changes before finishing.
 
-These commands and [development review](PROGRESS.md) are available in
-the source distribution. The stable lifecycle CLI is separate.
+These commands and [development review](PROGRESS.md) ship with the
+release CLI. The web dashboard requires the full tagged checkout.
 
 ## Manage local state
 

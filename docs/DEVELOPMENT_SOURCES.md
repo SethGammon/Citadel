@@ -9,7 +9,7 @@ Citadel can review the last 20 runs of its main test workflow and check a small 
 - The sample contains [Citadel Tests](https://github.com/SethGammon/Citadel/actions/workflows/tests.yml) runs triggered by pushes to `main`. Each exception links to the first and latest attempt on that same SHA. The optional PR number is a commit-subject hint. Use the SHA and GitHub run links as evidence. Failure, cancellation and other non-successful job links refer to attempt one. A failed workflow can contain cancelled jobs with no failed job. A missing job list never implies that all checks passed.
 - **Complete** describes coverage of the requested sample. A complete report can contain failures. **Partial** means at least one source or outcome needs investigation. **Unavailable** means neither the workflow sample nor any upstream reference could be confirmed. Empty counts from an unavailable workflow are unsuitable for calculating rates.
 
-Check whether a repeated failure still occurs on the current revision before proposing a change. Reruns alone do not tell us the cause, who intervened, whether a deployment happened or how much effort anyone spent. Measure actual intervention time in a separate comparison. The [external owner trial](EXTERNAL_OWNER_TRIAL.md) defines the product-level standard.
+Check whether a repeated failure still occurs on the current revision before proposing a change. Reruns alone do not tell us the cause, who intervened, whether a deployment happened or how much effort anyone spent. Measure intervention time in a separate comparison. Product-level claims require an independent owner to accept the result and reproduce the evidence. See the [proof program](https://github.com/SethGammon/Citadel#source-only-proof-program) for the trial protocol.
 
 ## Watch the right change
 
@@ -31,12 +31,13 @@ GitHub reports the latest default-branch commit touching each path. On the first
 
 ## Run locally
 
-These examples run from a trusted Citadel source checkout with Node.js 22 or newer. The demo and tests need no network. The demo uses invented runs, labels the output and suppresses links for those simulated events. It cannot be used as a live baseline.
+These examples run from the verified archive or a trusted Citadel checkout with Node.js 22 or newer. The offline demo uses invented runs, labels the output and suppresses links for those simulated events. It cannot be used as a live baseline.
 
 ```sh
 node -e "const o=require('./core/observations'); console.log(JSON.stringify(o.summarize(o.demoSnapshot()),null,2))"
-node scripts/test-observations.js
 ```
+
+The [observation tests](https://github.com/SethGammon/Citadel/blob/main/scripts/test-observations.js) run offline from the full checkout.
 
 To make a single public metadata request sequence, invoke the collector explicitly. This example prints the report and leaves storage to the caller.
 

@@ -1,18 +1,17 @@
 # Improve Citadel on its own work
 
-Use this source-checkout tooling to decide which change deserves a review.
+Use these commands to decide which change deserves a review.
 The question is how much human attention it takes to produce a result the
 owner accepts and the verifier can reproduce. A new upstream commit, a green
 rerun and a low model price each tell only part of that story.
 
 These commands run once on demand. They install no listener, background job
 or repository workflow. No command here applies a patch, creates a pull
-request or grants permission to ship. The stable release CLI keeps its
-separate lifecycle contract.
+request or grants permission to ship.
 
 ## First look
 
-Run from a trusted source checkout with Node 22 or newer. The examples below
+Use the verified archive or a trusted checkout with Node 22 or newer. The examples below
 use `citadel` as shorthand for `node bin/citadel.js`. From a different
 checkout invoke the absolute path to that script. Use `--project-root PATH`
 to target another trusted project. Input file arguments are relative to your
@@ -21,8 +20,11 @@ current terminal directory.
 ```sh
 node bin/citadel.js progress demo
 node bin/citadel.js work demo
-node scripts/dashboard-server.js
 ```
+
+For the web dashboard, start Mission Control in the full tagged checkout
+using the [source instructions](https://github.com/SethGammon/Citadel#source-only-proof-program).
+The smaller release archive includes both command-line demos.
 
 Open [Progress](http://127.0.0.1:4180/#/progress/demo) and
 [Accounts](http://127.0.0.1:4180/#/accounts/demo) to explore the sample.
