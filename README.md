@@ -70,14 +70,14 @@ The command reads GitHub without changing the PR.
 node scripts/inspect-pr.js --pr https://github.com/SethGammon/Citadel/pull/373
 ```
 
-The stable v1.4.5 plugins below do not include the inspector.
+Run the inspector from the full Git checkout. The slim release archive omits it.
 
 <!-- END SOURCE-ONLY: inspect-pr -->
 
 ## Install
 
 Use Node.js 22+ and run the commands for your agent from your Git repository.
-Both paths pin [v1.4.5](https://github.com/SethGammon/Citadel/releases/tag/v1.4.5).
+Both paths pin [v1.4.6](https://github.com/SethGammon/Citadel/releases/tag/v1.4.6).
 Reserve floating `main` for development.
 
 **Native plugin marketplaces · No npm package · [Removal instructions](INSTALL.md#update-rollback-restore-and-leave)**
@@ -85,7 +85,7 @@ Reserve floating `main` for development.
 ### OpenAI Codex
 
 ```bash
-codex plugin marketplace add SethGammon/Citadel --ref v1.4.5
+codex plugin marketplace add SethGammon/Citadel --ref v1.4.6
 codex plugin add citadel@citadel-local
 ```
 
@@ -94,7 +94,7 @@ Start a new Codex task and review Citadel's hooks through `/hooks`.
 ### Claude Code
 
 ```bash
-claude plugin marketplace add SethGammon/Citadel@v1.4.5 --scope local
+claude plugin marketplace add SethGammon/Citadel@v1.4.6 --scope local
 claude plugin install citadel@citadel-local --scope local
 ```
 
@@ -114,7 +114,7 @@ adds one /do entry point, repository-local state that survives sessions,
 guarded multi-step workflows, and reviewable evidence with explicit Needs You
 and Resume boundaries.
 
-Install Citadel v1.4.5 from https://github.com/SethGammon/Citadel using this
+Install Citadel v1.4.6 from https://github.com/SethGammon/Citadel using this
 runtime's native plugin marketplace, then enable it for this repository. Use
 project-local defaults and preserve removal evidence for every change. Do not clone main or change shared
 configuration, sandbox settings, permissions, or user-wide settings without
