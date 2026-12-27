@@ -273,6 +273,7 @@ html, body {
 .stat-archon .stat-value { color: var(--archon); }
 .stat-fleet .stat-value { color: var(--fleet); }
 .stat-ok .stat-value { color: var(--ok); }
+.stat-unknown .stat-value { color: var(--muted); font-size: 16px; line-height: 33px; }
 
 /* ── Tables ── */
 
@@ -348,6 +349,8 @@ kbd {
 
 .state-unreadable { border-color: var(--danger); }
 .state-unknown { border-color: var(--warn); }
+.source-links { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 6px; }
+.source-links a { color: var(--skill); padding: 8px 0; text-underline-offset: 3px; }
 
 /* Mission Control */
 
@@ -469,7 +472,7 @@ kbd {
 
 @media (max-width: 720px) {
   body { overflow-x: hidden; }
-  .app { grid-template-columns: 1fr; }
+  .app { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); height: 100dvh; }
   .sidebar { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 8px; }
   .sidebar-foot { display: none; }
   .nav { flex-direction: row; flex-wrap: wrap; }
@@ -480,6 +483,9 @@ kbd {
 
 @media (max-width: 460px) {
   .stats { grid-template-columns: 1fr; }
+  .overview-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .overview-stats .stat { padding: 9px 10px; overflow-wrap: anywhere; }
+  .overview-stats .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .content { padding: 16px 14px 32px; }
   .main-head { padding: 14px 14px 10px; }
 }

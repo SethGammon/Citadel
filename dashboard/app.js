@@ -60,7 +60,27 @@ function forkComparisonLabel(comparison) {
   return 'Comparison unknown';
 }
 
+function overviewNotice(data) {
+  if (data.collect_error) return null; // The collector error has its own card.
+  if (!data.planning_exists) return {
+    title: 'No Citadel workspace found',
+    detail: 'This folder has no .planning directory. Check the project root before setting up Citadel.',
+  };
+  const missing = [
+    ['Campaigns', data.active.campaigns],
+    ['Fleet', data.active.fleet_sessions],
+    ['Loops', data.active.loops],
+  ].filter(([, count]) => count == null).map(([label]) => label);
+  if (!missing.length) return null;
+  return {
+    title: 'Partial overview',
+    detail: 'Some activity counts are unavailable. Check the source for each panel below.',
+    missing,
+  };
+}
+
 if (typeof module !== 'undefined') module.exports = {
+  overviewNotice,
   availableOperationActions,
   operationActionEffect,
   operationActionNeedsConfirmation,
@@ -329,11 +349,18 @@ if (typeof document !== 'undefined') (() => {
       frag.appendChild(card);
     }
 
-    const stats = el('div', 'stats');
-    stats.appendChild(stat(data.needs_you.length, 'need you', data.needs_you.length ? 'archon' : 'ok'));
-    stats.appendChild(stat(known(data.active.campaigns), 'active campaigns', 'archon'));
-    stats.appendChild(stat(known(data.active.fleet_sessions), 'fleet sessions', 'fleet'));
-    stats.appendChild(stat(known(data.active.loops), 'active loops', 'marshal'));
+    const notice = overviewNotice(data);
+    const stats = el('div', 'stats overview-stats');
+    const partial = notice || data.collect_error || data.state === 'unreadable';
+    stats.appendChild(stat(data.needs_you.length, partial ? 'found for review' : 'for review',
+      data.needs_you.length ? 'archon' : partial ? null : 'ok'));
+    for (const [count, label, kind] of [
+      [data.active.campaigns, 'active campaigns', 'archon'],
+      [data.active.fleet_sessions, 'fleet sessions', 'fleet'],
+      [data.active.loops, 'active loops', 'marshal'],
+    ]) {
+      stats.appendChild(stat(known(count), label, count == null ? 'unknown' : kind));
+    }
     if (data.cost) {
       const hasReal = typeof data.cost.real === 'number' && data.cost.real > 0;
       const value = hasReal ? data.cost.real : data.cost.estimated;
@@ -349,9 +376,25 @@ if (typeof document !== 'undefined') (() => {
     frag.appendChild(stats);
 
     const queue = section('Waiting on you');
-    if (!data.needs_you.length) {
-      queue.appendChild(emptyState('Nothing needs you. The harness is either idle or running clean.', '/do next'));
-    } else {
+    if (notice) {
+      const card = el('div', 'card state-unknown');
+      card.appendChild(el('div', 'card-title', notice.title));
+      card.appendChild(el('div', 'card-sub', notice.detail));
+      if (notice.missing) {
+        const links = el('div', 'source-links');
+        for (const name of notice.missing) {
+          const link = el('a', null, name);
+          link.href = `#/${name.toLowerCase()}`;
+          links.appendChild(link);
+        }
+        card.appendChild(links);
+      }
+      queue.appendChild(card);
+    }
+    if (!data.needs_you.length && !partial) {
+      queue.appendChild(emptyState('No items are waiting for your review.', '/do next'));
+    }
+    if (data.needs_you.length) {
       data.needs_you.forEach((item, index) => {
         const row = el('div', `row${index === selectedIndex ? ' selected' : ''}`);
         row.dataset.index = String(index);
@@ -376,7 +419,8 @@ if (typeof document !== 'undefined') (() => {
     }
     frag.appendChild(queue);
 
-    if (data.next_action && data.next_action.command) {
+    // The CLI fallback just sends the reader back to this dashboard.
+    if (data.next_action?.command && data.next_action.command !== 'node scripts/dashboard.js') {
       const next = section('Suggested next action');
       const card = el('div', 'card');
       const title = el('div', 'card-title');
