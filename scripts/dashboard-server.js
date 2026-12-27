@@ -783,7 +783,28 @@ function createServer(options) {
   }
 
   const server = http.createServer((req, res) => {
-    const url = new URL(req.url, `http://${BIND_HOST}`);
+    // Binding to loopback restricts the destination, not the browser's authority.
+    // Check the original fields (Node normally discards duplicate Host values)
+    // before any route can read state, issue a nonce or subscribe to events.
+    const hosts = req.headersDistinct.host;
+    if (hosts?.length !== 1 || !hosts[0]) {
+      json(res, 400, { outcome: 'rejected', reason_code: 'HOST_REJECTED' });
+      return;
+    }
+    const host = hosts[0].toLowerCase();
+    const port = req.socket.localPort;
+    const allowed = [BIND_HOST, 'localhost', '[::1]'].some((name) =>
+      host === `${name}:${port}` || (port === 80 && host === name));
+    if (!allowed) {
+      json(res, 403, { outcome: 'rejected', reason_code: 'HOST_REJECTED' });
+      return;
+    }
+    const origin = new URL(`http://${host}`).origin;
+    const url = URL.parse(req.url, origin);
+    if (!url || url.origin !== origin || url.username || url.password) {
+      json(res, 400, { outcome: 'rejected', reason_code: 'INVALID_REQUEST_TARGET' });
+      return;
+    }
     const route = url.pathname;
 
     if (req.method === 'POST' && (route === '/api/intents' || route === '/api/fork-selections')) {

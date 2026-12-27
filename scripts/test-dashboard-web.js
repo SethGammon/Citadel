@@ -11,6 +11,7 @@
  */
 
 const fs = require('fs');
+const http = require('http');
 const os = require('os');
 const path = require('path');
 const { EventEmitter } = require('events');
@@ -403,6 +404,39 @@ async function main() {
   const { port } = server.address();
   const base = `http://127.0.0.1:${port}`;
   try {
+    // Use the HTTP client directly so the test controls the actual Host fields.
+    function requestStatus(hosts, target = '/', method = 'GET') {
+      return new Promise((resolve, reject) => {
+        const request = http.request({
+          host: '127.0.0.1', port, path: target, method, setHost: false,
+          headers: hosts.flatMap((host) => ['Host', host]),
+        }, (response) => {
+          resolve(response.statusCode);
+          response.destroy(); // Do not leave an event stream open on regression.
+        });
+        request.on('error', reject);
+        request.end();
+      });
+    }
+    for (const name of ['127.0.0.1', 'LOCALHOST', '[::1]']) {
+      check(`http: accepts ${name} on the listening port`,
+        await requestStatus([`${name}:${port}`]) === 200);
+    }
+    const local = `127.0.0.1:${port}`;
+    const foreign = `outside.invalid:${port}`;
+    check('http: a missing Host is invalid', await requestStatus([]) === 400);
+    check('http: multiple Host fields are invalid', await requestStatus([local, foreign]) === 400);
+    check('http: rejects a mismatched port', await requestStatus(['localhost:1']) === 403);
+    check('http: rejects an inconsistent absolute target',
+      await requestStatus([local], `http://${foreign}/`) === 400);
+    for (const route of ['/', '/api/control', '/api/snapshot', '/api/events',
+      '/evidence?path=.planning/handoffs/one.md']) {
+      check(`http: rejects foreign Host before serving ${route}`,
+        await requestStatus([foreign], route) === 403);
+    }
+    check('http: host check precedes mutation routing',
+      await requestStatus([foreign], '/api/intents', 'POST') === 403);
+
     const overview = await fetch(`${base}/api/overview`).then((r) => r.json());
     check('http: /api/overview returns schema 1', overview.schema === 1);
     check('http: envelope carries generated_at', typeof overview.generated_at === 'string');

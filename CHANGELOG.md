@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.4.6 - 2026-12-27
+
+### Fixed
+
+- Validate local Mission Control requests before serving dashboard content. If you run the web dashboard from a full checkout, update and restart it. The slim archive omits the web server.
+- Find Claude Code transcripts in the configured project directory and count each response once across repeated content blocks and parent copies in subagent logs.
+- Make GitHub MCP setup optional and point the project template to the official server.
+
+### Thanks
+
+Thanks to [@kolinabir](https://github.com/SethGammon/Citadel/pull/387) for the transcript and token accounting fix and [@CodeWizard0909](https://github.com/SethGammon/Citadel/issues/376) for flagging the archived GitHub MCP server.
+
 ## 1.4.5 - 2026-11-04
 
 ### Security

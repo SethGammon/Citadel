@@ -7,7 +7,7 @@ second. A successful merge alone leaves deployment and user acceptance open.
 
 Run these commands from a Citadel source checkout with Node.js 22 or newer.
 The inspector needs no Citadel installation, project setup or model. It is a
-source tool, separate from the v1.4.5 plugin and release archive.
+source tool included in the full Git checkout and omitted from the slim release archive.
 
 ## Try a handoff offline
 
