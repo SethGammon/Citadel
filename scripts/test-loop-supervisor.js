@@ -598,11 +598,16 @@ async function main() {
 
   await test('real timeout kills owned shell descendants and spares unrelated process', async (root) => {
     const unrelated = own(root, spawn(process.execPath, ['-e', 'setTimeout(() => {}, 10000)'], { windowsHide: true }));
-    script(root, 'child', "setTimeout(() => require('fs').writeFileSync('escaped.txt', 'ran'), 1800)");
+    // The deadline includes shell startup and two Node launches. Give busy CI
+    // hosts time to start both processes before testing process-tree cleanup.
+    const timeoutMs = 2500;
+    // Allow the supervisor's two-second process-tree cleanup budget, too.
+    const effectAt = Date.now() + timeoutMs + 2300;
+    script(root, 'child', `setTimeout(() => require('fs').writeFileSync('escaped.txt', 'ran'), ${effectAt} - Date.now())`);
     const command = script(root, 'parent', `require('child_process').spawn(process.execPath, [${JSON.stringify(path.join(root, 'child.js'))}], {stdio:'inherit', windowsHide:true}); setTimeout(() => {}, 10000)`);
     {
       const start = Date.now();
-      const result = await runCommand(command, { cwd: root, timeoutMs: 700 });
+      const result = await runCommand(command, { cwd: root, timeoutMs });
       assert.equal(result.outcome, 'timeout');
       assert.equal(result.exitCode, null);
       assert.equal(result.cleanupError, null, 'Product cleanup must succeed before fixture teardown');
@@ -615,7 +620,8 @@ async function main() {
         assert(!alive(pid), `Owned process ${pid} survived timeout`);
         fixtures.get(root).pids.set(pid, { exited: true });
       }
-      await delay(1300);
+      // Wait through the same deadline even when the child starts late.
+      await delay(Math.max(0, effectAt + 200 - Date.now()));
       assert(!fs.existsSync(path.join(root, 'escaped.txt')));
       assert(alive(unrelated.pid), 'Unrelated process exited before delayed-effect check');
     }
