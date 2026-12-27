@@ -6,6 +6,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const {
+  overviewNotice,
   availableOperationActions,
   operationActionEffect,
   operationActionNeedsConfirmation,
@@ -18,6 +19,14 @@ const root = path.resolve(__dirname, '..');
 const app = fs.readFileSync(path.join(root, 'dashboard', 'app.js'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'dashboard', 'styles.css'), 'utf8');
 const html = fs.readFileSync(path.join(root, 'dashboard', 'index.html'), 'utf8');
+
+const initialized = { planning_exists: true, active: { campaigns: 0, fleet_sessions: 0, loops: 0 } };
+assert.equal(overviewNotice(initialized), null, 'observed zero is a known count');
+assert.match(overviewNotice({ planning_exists: false }).detail, /\.planning/);
+assert.equal(overviewNotice({ collect_error: 'unavailable' }), null, 'keep the specific collector error');
+const partial = overviewNotice({ ...initialized, active: { campaigns: 1, fleet_sessions: null, loops: null } });
+assert.deepEqual(partial.missing, ['Fleet', 'Loops']);
+assert.doesNotMatch(app, /idle or running clean/);
 
 assert.deepEqual(availableOperationActions({ status: 'running', capabilities: ['pause', 'stop', 'retry'] }),
   ['pause', 'stop']);
