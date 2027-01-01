@@ -24,6 +24,61 @@ For example, after an attempted release is blocked, an appropriate handoff is
 checks are ready. Once released, I can compare the published tag and checksums
 with that revision.” Only make claims supported by the evidence at hand.
 
+## Reviewing GitHub notifications in a trusted host
+
+Before attempting a shell command, a host can use `prepareNotificationRead`
+from `core/hooks/decision-guidance.js`. This is a separate owner operation.
+It never authorizes a shell command. It cannot undo a denied request or infer
+consent from a transcript. Hosts without this integration retain the owner
+handoff above.
+
+The host must keep the credential, session and decision callback outside
+agent-accessible tools and storage. Supply these dependencies directly from
+the authenticated host, never from repository data or hook JSON.
+
+- `ownerSession` is the host's unique authenticated session object. Its
+  `githubUserId` is the numeric account ID linked to the owner.
+- `isActive(session)` synchronously checks that the owner is still signed in
+  to the same session and has authority to manage this inbox.
+- `request(method, path, body)` uses a single pinned GitHub.com account
+  and returns `{ status, data }` for one REST page or write. Use the same
+  credentials throughout. Disable redirects, cache, retries and account fallback.
+  Reject incomplete pages. Never expose this transport to the model.
+
+Show the account, cutoff and full reviewable batch in a private confirmation
+view. Render GitHub values as plain text. Bind an explicit owner decision to
+that view, including for an authenticated chat approval if the host supports
+binding a direct reply to a specific prompt. Keep the original references
+on the server. Never reconstruct them from a response payload.
+
+```js
+const review = await prepareNotificationRead({ ownerSession, isActive, request });
+if (review.status !== 'pending') return review;
+const { preview, decide } = review;
+// The trusted UI associates this callback with exactly this preview.
+// The current session comes from the authenticated event dispatcher.
+return ownerUi.present(preview, (currentSession, choice) =>
+  decide(currentSession, preview, choice));
+```
+
+Only the explicit `approve` choice can submit the fixed
+[mark-as-read request](https://docs.github.com/en/rest/activity/notifications#mark-notifications-as-read).
+A declined, stale or consumed decision grants nothing. Closing the host loses
+the pending review. Never persist or queue the capability. Review expires after
+five minutes and a fresh snapshot must match the preview before the write.
+
+The entire eligible batch must consist of CI check suites or subscribed PRs
+and releases. A protected or unknown category stops the operation. The GitHub
+endpoint uses an inclusive time cutoff, so later updates are left unread.
+GitHub provides no atomic compare-and-set for a list of thread IDs. An update
+backdated to the cutoff between the final read and write could still be included.
+
+`observed-read` reports the read-back state through the cutoff. The separate
+`accepted` flag only describes the HTTP acknowledgement. A timeout or queued
+request can produce `unverified`. Reconcile with read-only checks and never
+replay the write. This operation cannot change subscriptions, notification
+delivery, workflows or account permissions.
+
 ## Reading the hook result
 
 The command-line hook still exits 2 on denial. With `CITADEL_UI=true`, an
