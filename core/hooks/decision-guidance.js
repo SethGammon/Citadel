@@ -196,4 +196,11 @@ function readDecisionSummary(projectRoot, { now = Date.now() } = {}) {
   };
 }
 
-module.exports = { terminalHandoff, readDecisionSummary };
+// A trusted host can prepare a separate, typed review before dispatch.
+// No approval flags or grants are accepted from PreToolUse input.
+module.exports = {
+  terminalHandoff,
+  readDecisionSummary,
+  prepareNotificationRead: require('./notification-read').prepareNotificationRead,
+  reviewGitHubInbox: require('./notification-read').reviewGitHubInbox,
+};
