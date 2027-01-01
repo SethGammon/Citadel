@@ -59,15 +59,20 @@ function eligible(thread) {
 
 // Call from a trusted host before dispatch. Keep decide and ownerSession
 // private. Only the reviewed data may be sent to a renderer or an agent.
-async function prepareNotificationRead({ request, ownerSession, isActive, now = Date.now }) {
+async function prepareNotificationRead({ request, ownerSession, isActive, through, expectedCount, now = Date.now }) {
   if (!ownerSession || typeof ownerSession !== 'object' || typeof request !== 'function'
       || typeof isActive !== 'function' || isActive(ownerSession) !== true) {
     throw new Error('Authenticated host session required');
   }
   const accountId = ownerSession.githubUserId;
   if (!Number.isSafeInteger(accountId) || accountId < 1) throw new Error('Expected account required');
-  const inbox = await snapshot(request, accountId);
+  if (through !== undefined) timestamp(through);
+  if (expectedCount !== undefined && (!Number.isSafeInteger(expectedCount) || expectedCount < 1)) {
+    throw new Error('Invalid expected batch size');
+  }
+  const inbox = await snapshot(request, accountId, through);
   if (!inbox || isActive(ownerSession) !== true) return { status: 'wrong-account' };
+  if (expectedCount !== undefined && inbox.threads.length !== expectedCount) return { status: 'stale' };
   if (inbox.threads.length === 0) return { status: 'empty' };
   // GitHub's cutoff is inclusive. Never silently filter a protected thread
   // out of the preview while letting the bulk endpoint mark it read.
@@ -112,4 +117,41 @@ async function prepareNotificationRead({ request, ownerSession, isActive, now = 
   return Object.freeze({ status: 'pending', preview, decide });
 }
 
-module.exports = { prepareNotificationRead };
+// The host supplies an authenticated Fetch client pinned to the owner's
+// GitHub account. Neither credentials nor endpoint overrides come from the UI.
+async function reviewGitHubInbox({ ownerSession, isActive, githubFetch, present, through, expectedCount }) {
+  if (typeof githubFetch !== 'function' || typeof present !== 'function') {
+    throw new Error('Authenticated client and private confirmation UI required');
+  }
+  async function request(method, path, body) {
+    if (isActive(ownerSession) !== true) throw new Error('Session ended');
+    const url = 'https://api.github.com' + path;
+    const options = {
+      method, redirect: 'error', cache: 'no-store', signal: AbortSignal.timeout(15000),
+      headers: { Accept: 'application/vnd.github+json' },
+    };
+    if (method === 'PUT') {
+      options.headers['Content-Type'] = 'application/json';
+      options.body = JSON.stringify(body);
+    }
+    const response = await githubFetch(url, options);
+    if (response.redirected || response.url !== url) throw new Error('Unexpected GitHub response origin');
+    if (method !== 'GET' || response.status !== 200) {
+      await response.body?.cancel();
+      return { status: response.status };
+    }
+    const data = await response.json();
+    if (Array.isArray(data) && data.length < 100 && /\brel\s*=\s*"?next\b/i.test(response.headers.get('link') || '')) {
+      throw new Error('Incomplete notification page');
+    }
+    return { status: response.status, data };
+  }
+  const review = await prepareNotificationRead({ request, ownerSession, isActive, through, expectedCount });
+  if (review.status !== 'pending') return review;
+  // The authenticated UI retains this exact preview binding server-side.
+  // Do not interpret a truthy result or free text as an approval.
+  const reply = await present(review.preview);
+  return review.decide(reply?.session, reply?.preview, reply?.choice);
+}
+
+module.exports = { prepareNotificationRead, reviewGitHubInbox };

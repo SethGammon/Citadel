@@ -79,6 +79,45 @@ request can produce `unverified`. Reconcile with read-only checks and never
 replay the write. This operation cannot change subscriptions, notification
 delivery, workflows or account permissions.
 
+### GitHub REST integration
+
+`reviewGitHubInbox` in the same module handles the request path, JSON body,
+timeout, redirect policy and read-back for a trusted host. The host supplies
+a Fetch-compatible function bound to one account at `https://api.github.com`.
+Keep the credential in that service. Never accept a token, URL, command or
+session object from the renderer. Do not use a workflow bot token or put
+personal credentials in CI. Check GitHub's
+[notification API authentication requirements](https://docs.github.com/en/rest/activity/notifications)
+before integrating.
+
+```js
+const result = await reviewGitHubInbox({
+  ownerSession, isActive, githubFetch,
+  through: reviewedCutoff, expectedCount: reviewedCount,
+  present: preview => ownerUi.confirm(preview).then(event => ({
+    session: authenticatedSessionFor(event),
+    preview,
+    choice: event.choice,
+  })),
+});
+```
+
+The host must bind the event to that exact private view. Only an explicit
+authenticated click can select `approve`. Cancel or discard the view when
+its session ends. A string reply, a copied session or a serialized preview
+does not authorize the operation. Do not expose this API as an agent tool.
+
+Optional `through` is a canonical UTC timestamp at second precision. Later
+updates are excluded even when they predate the start of the review.
+Optional `expectedCount` stops a changed batch before showing the view.
+Always inspect the newly prepared preview. Matching a count alone does not
+identify the original threads or establish approval. Without these options,
+the review covers the current unread inbox.
+
+Run `node scripts/test-notification-http.js` to exercise this integration over
+loopback with a synthetic owner and a disposable inbox. The test uses no
+GitHub credentials and makes no claim about a real account.
+
 ## Reading the hook result
 
 The command-line hook still exits 2 on denial. With `CITADEL_UI=true`, an

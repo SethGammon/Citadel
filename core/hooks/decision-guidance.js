@@ -202,4 +202,5 @@ module.exports = {
   terminalHandoff,
   readDecisionSummary,
   prepareNotificationRead: require('./notification-read').prepareNotificationRead,
+  reviewGitHubInbox: require('./notification-read').reviewGitHubInbox,
 };
