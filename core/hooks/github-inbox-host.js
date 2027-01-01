@@ -127,7 +127,7 @@ async function createHost({ site, login, through, limit }, token, transport = fe
     function send(status, html) {
       out.writeHead(status, {
         'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store, private',
-        'Referrer-Policy': 'no-referrer', 'X-Content-Type-Options': 'nosniff',
+        'Referrer-Policy': 'same-origin', 'X-Content-Type-Options': 'nosniff',
         'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
         'X-Frame-Options': 'DENY',
       });

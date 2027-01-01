@@ -148,4 +148,57 @@ async function test() {
   console.log('Private inbox host passed: owner, scope, pairing, CSRF, replay, drift, protected alerts, 128-thread write and read-back.');
 }
 
-test().catch(error => { console.error(error); process.exitCode = 1; });
+async function browserTest() {
+  const { chromium } = require('playwright');
+  const http = require('node:http');
+  const browser = await chromium.launch();
+  try {
+    for (const width of [390, 1366]) {
+      let host, page;
+      const inbox = fixture();
+      // Bind before constructing the host so the form Origin is exactly
+      // the browser's real loopback origin. Never rewrite browser headers.
+      const listener = http.createServer((req, res) => host.server.emit('request', req, res));
+      listener.listen(0, '127.0.0.1');
+      await once(listener, 'listening');
+      const site = 'http://127.0.0.1:' + listener.address().port;
+      try {
+        host = await createHost({ ...opts, site }, credential, inbox.fetch);
+        page = await browser.newPage({ viewport: { width, height: 844 }, hasTouch: width === 390 });
+        page.setDefaultTimeout(10000);
+        const hasOverflow = () => page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+        await page.goto(site);
+        await page.getByLabel('One-time code from your Codespace').fill(host.pair);
+        await page.getByRole('button', { name: 'Review inbox' }).click();
+        await page.getByRole('heading', { name: 'Review 128 unread notifications' }).waitFor();
+        await page.locator('summary').click();
+        assert.equal(await page.locator('ol li').count(), 128);
+        assert.equal(await hasOverflow(), false);
+        assert.equal(await page.locator('script').count(), 0);
+        assert.equal(await page.getByRole('link').getAttribute('href'), 'https://github.com/settings/notifications');
+        assert.equal(inbox.writes.length, 0);
+        await page.locator('summary').click();
+        const approve = width === 390;
+        await page.getByRole('button', { name: approve ? 'Mark these 128 as read' : 'Cancel' }).click();
+        await page.getByRole('heading', { name: approve ? 'Read-back verified' : 'No write made' }).waitFor();
+        assert.equal(inbox.writes.length, approve ? 1 : 0);
+        assert.equal(inbox.rows.length, approve ? 1 : 129);
+        assert.equal(inbox.rows.at(-1).reason, 'mention');
+        assert.equal(await hasOverflow(), false);
+        assert.equal((await page.context().cookies()).length, 0);
+        assert.deepEqual(inbox.errors, []);
+        console.log('Browser passed at ' + width + 'px: ' + (approve ? 'approve and read back' : 'cancel without writing'));
+      } finally {
+        host?.cancel();
+        await page?.close();
+        listener.close();
+        listener.closeAllConnections();
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+}
+
+const run = process.argv.includes('--browser') ? browserTest : test;
+run().catch(error => { console.error(error); process.exitCode = 1; });

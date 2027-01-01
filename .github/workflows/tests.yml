@@ -54,6 +54,24 @@ jobs:
           strict: "true"
           working-directory: "."
 
+  inbox-browser:
+    name: private inbox browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Install pinned browser runtime
+        run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.55.1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Verify owner approval and cancellation against a synthetic inbox
+        run: node scripts/test-github-inbox-host.js --browser
+
   repository-memory:
     name: repository memory on ${{ matrix.os }}
     # Preserve required check names while using the standard Intel macOS 26 pool.
