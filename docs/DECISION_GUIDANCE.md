@@ -114,9 +114,9 @@ Always inspect the newly prepared preview. Matching a count alone does not
 identify the original threads or establish approval. Without these options,
 the review covers the current unread inbox.
 
-Run `node scripts/test-notification-http.js` to exercise this integration over
-loopback with a synthetic owner and a disposable inbox. The test uses no
-GitHub credentials and makes no claim about a real account.
+The source test suite exercises this integration over loopback with a synthetic
+owner and a disposable inbox. It uses no GitHub credentials. Verify the live
+result separately with an authenticated read of the intended account.
 
 ## Reading the hook result
 
