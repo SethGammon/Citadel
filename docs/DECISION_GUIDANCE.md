@@ -118,6 +118,49 @@ The source test suite exercises this integration over loopback with a synthetic
 owner and a disposable inbox. It uses no GitHub credentials. Verify the live
 result separately with an authenticated read of the intended account.
 
+## Private Codespaces inbox host
+
+The source checkout includes a private, single-review host for GitHub Codespaces.
+It is an owner action. It never starts on install, checkout, CI or hook invocation.
+The [GitHub Actions delivery control](https://github.com/settings/notifications)
+is separate. Under **System → Actions**, choose **Don't notify** and save.
+Leave participating, mentions, review requests and security settings as they are.
+Changing this personal delivery setting leaves repository checks running.
+
+1. Start a fresh private Codespace from a trusted Citadel revision in your own
+   account. Use Node 22 or later. Keep agents and other untrusted processes
+   out of that Codespace. Stop if the terminal is shared or recorded.
+2. Use a short-lived classic personal access token with **only** the
+   [notifications scope](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps).
+   This scope also permits subscription changes. The host permits only user
+   identity, inbox listing and a bounded mark-as-read request. The integration
+   rejects missing or broader scopes and verifies the Codespace owner.
+   Keep the credential out of chat, files, command arguments, URLs, CI and
+   the browser form.
+3. In the private Bash terminal, use the following command from the repository
+   root. Replace the two example arguments with the UTC cutoff and maximum
+   number of threads you intend to review. The hidden prompt supplies the token
+   to this process only. The subshell closes on exit.
+
+```bash
+( read -rs -p 'Notifications-only token: ' key && printf '\n' && CITADEL_INBOX_TOKEN="$key" node core/hooks/github-inbox-host.js 2026-01-01T12:00:00Z 50 )
+```
+
+4. Verify port 4617 is **Private** in the Ports panel. Open its HTTPS address
+   in a separate browser tab and enter the one-time pairing code shown in the
+   terminal. Never share the code or make the port public. Pairing is limited to
+   five attempts. The host expires after ten minutes and the review after five.
+5. Check the account, inclusive cutoff, count and individual thread list.
+   Fewer items than the maximum may remain if some were already read or
+   updated. Only the current preview can be approved. Cancel if anything
+   differs from your intent. A changed, mixed or oversized batch cannot write.
+6. Check the result, close the tab, revoke the dedicated token and delete
+   the Codespace. A queued or uncertain write calls for a read-only check
+   of the [GitHub inbox](https://github.com/notifications). Never replay it.
+
+No repository permissions, saved account selection, watch settings, delivery
+preferences or standing command approvals are changed by the host.
+
 ## Reading the hook result
 
 The command-line hook still exits 2 on denial. With `CITADEL_UI=true`, an

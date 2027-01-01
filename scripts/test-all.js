@@ -141,6 +141,7 @@ const UNLOCK_TESTS = Object.freeze([
   ['Decision guidance', 'test-decision-guidance.js'],
   ['Scoped notification review', 'test-notification-read.js'],
   ['Notification HTTP integration', 'test-notification-http.js'],
+  ['Private inbox host', 'test-github-inbox-host.js'],
   ['Development observations', 'test-observations.js'],
   ['Progress comparisons', 'test-progress.js'],
   ['Signed progress evidence', 'test-progress-receipts.js'],
